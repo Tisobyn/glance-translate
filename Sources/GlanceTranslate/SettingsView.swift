@@ -941,7 +941,7 @@ private struct UpdatesCard: View {
         switch updater.state {
         case .checking: return "Checking…"
         case .upToDate: return "You have the latest version."
-        case .available: return "You have \(updater.currentVersion). After the update, you may need to allow Accessibility again."
+        case .available: return "You have \(updater.currentVersion)."
         case .failed(let msg): return msg
         case .downloading(let p): return "\(Int(p * 100))%"
         case .installing: return "Replacing the app."

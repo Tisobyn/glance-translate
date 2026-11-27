@@ -75,7 +75,13 @@ The app lives in the menu bar. On first launch, open **Settings → General** an
 ### Updates
 
 The app checks GitHub Releases once a day. Use **Check for Updates…** in the menu bar, or **Settings → General → Updates**, then click **Install & Restart**.
-After an update you may need to allow Accessibility again, because the app is not signed with a Developer ID.
+Accessibility stays allowed across updates, because every version is signed with the same certificate.
+The update is installed only if it's signed by that same certificate.
+
+### Signing
+
+`build.sh` signs with a self-signed certificate named **Glance Translate** from your login keychain, if it's there. Otherwise it signs ad-hoc, and macOS asks for Accessibility again after every build.
+Keep this certificate (export it from Keychain Access as a backup). Releases signed with a different certificate can't update older ones in place.
 
 To publish an update: raise `CFBundleShortVersionString` in `Info.plist`, run `./build.sh dmg`, and create a GitHub release with a tag like `v1.1` that includes the DMG.
 

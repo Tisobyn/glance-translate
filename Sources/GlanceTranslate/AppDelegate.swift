@@ -9,6 +9,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var updateItem: NSMenuItem!
     private let popup = PopupController()
     private let triggers = SelectionTriggers()
+    private let notice = NoticePanel()
     private var settingsWindow: NSWindow?
     private var cancellables = Set<AnyCancellable>()
 
@@ -34,7 +35,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Translate button after selecting, and ⌘C twice.
         triggers.onTranslate = { [weak self] text, anchor in
             guard let self else { return }
-            guard Settings.shared.isConfigured else { self.openSettings(); return }
+            guard self.readyToTranslate() else { return }
             let app = NSWorkspace.shared.frontmostApplication
             if let text {
                 self.popup.show(Selection(text: text, rect: anchor), sourceApp: app)
@@ -49,11 +50,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         Updater.shared.checkInBackgroundIfDue()
 
-        // No system prompts at launch. If something is missing, show the page with the button to fix it.
-        if !TextIO.isTrusted(prompt: false) {
-            openSettings(pane: .general)
-        } else if !Settings.shared.isConfigured {
-            openSettings(pane: .ai)
+        // Settings opens by itself only on the very first launch. After that, a missing permission
+        // or API key shows a small notice when you try to translate.
+        // (Already set up from an older version → not a first launch.)
+        if !UserDefaults.standard.bool(forKey: "didFirstLaunch") {
+            UserDefaults.standard.set(true, forKey: "didFirstLaunch")
+            if !Settings.shared.isConfigured {
+                openSettings(pane: TextIO.isTrusted(prompt: false) ? .ai : .general)
+            }
         }
     }
 
@@ -114,7 +118,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc func translateService(_ pboard: NSPasteboard, userData: String?, error: AutoreleasingUnsafeMutablePointer<NSString>) {
         guard let text = pboard.string(forType: .string),
               !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
-        guard Settings.shared.isConfigured else { openSettings(); return }
+        guard readyToTranslate(needsAccessibility: false) else { return }
         let formatted = RichText.markdown(from: pboard) ?? text
         popup.show(Selection(text: formatted, rect: nil), sourceApp: NSWorkspace.shared.frontmostApplication)
     }
@@ -132,14 +136,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func translateSelection() {
-        guard TextIO.isTrusted(prompt: false) else {
-            openSettings(pane: .general)
-            return
-        }
-        guard Settings.shared.isConfigured else {
-            openSettings()
-            return
-        }
+        guard readyToTranslate() else { return }
         // Remember which app the text came from, so Replace can paste back into it.
         let sourceApp = NSWorkspace.shared.frontmostApplication
         Task {
@@ -149,6 +146,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
             popup.show(selection, sourceApp: sourceApp)
         }
+    }
+
+    /// Shows a small notice (not the Settings window) when something is missing.
+    private func readyToTranslate(needsAccessibility: Bool = true) -> Bool {
+        if needsAccessibility && !TextIO.isTrusted(prompt: false) {
+            notice.show(title: "Allow Accessibility",
+                        message: "Glance Translate needs it to read the selected text.",
+                        button: "Open Settings") { [weak self] in self?.openSettings(pane: .general) }
+            return false
+        }
+        if !Settings.shared.isConfigured {
+            notice.show(title: "Set up an AI provider",
+                        message: "Choose a provider and add a key to start translating.",
+                        button: "Open Settings") { [weak self] in self?.openSettings(pane: .ai) }
+            return false
+        }
+        return true
     }
 
     /// Opening the app again (Finder, Spotlight, Launchpad) shows Settings.

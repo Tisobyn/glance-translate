@@ -23,8 +23,17 @@ cp "$BIN" "$APP/Contents/MacOS/"
 cp Info.plist "$APP/Contents/"
 cp Icon/AppIcon.icns "$APP/Contents/Resources/"
 
-# Sign with your Developer ID if SIGN_ID is set, otherwise ad-hoc.
-codesign --force --sign "${SIGN_ID:--}" "$APP"
+# Signing: SIGN_ID if set, else the "Glance Translate" certificate if it's in the keychain, else ad-hoc.
+# A stable certificate keeps the Accessibility permission across updates; ad-hoc loses it on every build.
+if [[ -z "${SIGN_ID:-}" ]]; then
+    if security find-identity -p codesigning | grep -q '"Glance Translate"'; then
+        SIGN_ID="Glance Translate"
+    else
+        SIGN_ID="-"
+        echo "Note: no \"Glance Translate\" signing certificate; signing ad-hoc (Accessibility resets on each build)."
+    fi
+fi
+codesign --force --sign "$SIGN_ID" "$APP"
 echo "Built $APP"
 
 if [[ "${1:-}" == "install" ]]; then
@@ -43,7 +52,7 @@ elif [[ "${1:-}" == "dmg" ]]; then
     cp -R "$APP" "$STAGE/"
     ln -s /Applications "$STAGE/Applications"   # drag the app onto this to install
     hdiutil create -quiet -volname "Glance Translate" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
-    codesign --force --sign "${SIGN_ID:--}" "$DMG"
+    codesign --force --sign "$SIGN_ID" "$DMG"
     rm -rf "$STAGE"
     echo "Made $DMG"
 elif [[ "${1:-}" == "build" ]]; then

@@ -1,5 +1,6 @@
 import AppKit
 import Foundation
+import Security
 
 /// Checks GitHub Releases for a newer version and installs it in place.
 /// The release must have a `.dmg` asset that contains `Glance Translate.app`.
@@ -142,7 +143,10 @@ final class Updater: ObservableObject {
 
             state = .installing
             let target = Bundle.main.bundleURL
-            try await Task.detached { try Self.replaceApp(at: target, fromDMG: dmg, work: work) }.value
+            let requirement = Self.ownRequirement()
+            try await Task.detached {
+                try Self.replaceApp(at: target, fromDMG: dmg, work: work, requirement: requirement)
+            }.value
             relaunch()
         } catch {
             try? FileManager.default.removeItem(at: work)
@@ -179,7 +183,22 @@ final class Updater: ObservableObject {
     }
 
     /// Mounts the DMG, checks the app inside, and swaps it in for the running copy.
-    nonisolated private static func replaceApp(at target: URL, fromDMG dmg: URL, work: URL) throws {
+    /// This app's designated requirement, e.g. `identifier "…" and certificate leaf = H"…"`.
+    /// nil when ad-hoc signed (the requirement is then a cdhash that no new build can match).
+    private static func ownRequirement() -> String? {
+        var code: SecCode?
+        var staticCode: SecStaticCode?
+        var req: SecRequirement?
+        var text: CFString?
+        guard SecCodeCopySelf([], &code) == errSecSuccess, let code,
+              SecCodeCopyStaticCode(code, [], &staticCode) == errSecSuccess, let staticCode,
+              SecCodeCopyDesignatedRequirement(staticCode, [], &req) == errSecSuccess, let req,
+              SecRequirementCopyString(req, [], &text) == errSecSuccess, let text else { return nil }
+        let s = text as String
+        return s.contains("cdhash") ? nil : s
+    }
+
+    nonisolated private static func replaceApp(at target: URL, fromDMG dmg: URL, work: URL, requirement: String?) throws {
         let mount = work.appendingPathComponent("mnt")
         try FileManager.default.createDirectory(at: mount, withIntermediateDirectories: true)
         try run("/usr/bin/hdiutil", ["attach", dmg.path, "-nobrowse", "-readonly", "-noautoopen", "-mountpoint", mount.path])
@@ -192,7 +211,14 @@ final class Updater: ObservableObject {
         guard Bundle(url: newApp)?.bundleIdentifier == Bundle.main.bundleIdentifier else {
             throw UpdateError("The download is a different app.")
         }
-        try run("/usr/bin/codesign", ["--verify", "--deep", "--strict", newApp.path])
+        // Must be signed by the same certificate as this copy (when this copy has one).
+        var verify = ["--verify", "--deep", "--strict"]
+        if let requirement { verify.append("-R=\(requirement)") }
+        do {
+            try run("/usr/bin/codesign", verify + [newApp.path])
+        } catch {
+            throw UpdateError("The download isn't signed like this app, so it wasn't installed.")
+        }
 
         // Copy out of the read-only image first, then swap in one step.
         let staged = work.appendingPathComponent(target.lastPathComponent)
