@@ -52,11 +52,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         // Settings opens by itself only on the very first launch. After that, a missing permission
         // or API key shows a small notice when you try to translate.
-        // (Already set up from an older version → not a first launch.)
         if !UserDefaults.standard.bool(forKey: "didFirstLaunch") {
             UserDefaults.standard.set(true, forKey: "didFirstLaunch")
-            if !Settings.shared.isConfigured {
-                openSettings(pane: TextIO.isTrusted(prompt: false) ? .ai : .general)
+            if !TextIO.isTrusted(prompt: false) {
+                openSettings(pane: .general)
+            } else if !Settings.shared.isConfigured {
+                openSettings(pane: .ai)
             }
         }
     }

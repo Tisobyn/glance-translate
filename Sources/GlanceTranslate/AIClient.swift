@@ -41,6 +41,17 @@ enum AIClient {
 
     // MARK: - Apple Intelligence (on-device, free, offline)
 
+    /// True when this Mac can run the Apple model (it may still need turning on or downloading).
+    static func appleSupported() -> Bool {
+        #if canImport(FoundationModels)
+        if #available(macOS 26.0, *) {
+            if case .unavailable(.deviceNotEligible) = SystemLanguageModel.default.availability { return false }
+            return true
+        }
+        #endif
+        return false
+    }
+
     /// nil when the on-device model is ready, otherwise a reason to show the user.
     static func appleUnavailableReason() -> String? {
         #if canImport(FoundationModels)

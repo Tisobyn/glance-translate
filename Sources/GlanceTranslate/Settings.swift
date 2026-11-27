@@ -193,7 +193,9 @@ final class Settings: ObservableObject {
     static let defaultLocalURL = "http://localhost:11434/v1"
 
     private init() {
-        provider = Provider(rawValue: d.string(forKey: "provider") ?? "") ?? .gemini
+        // New installs use Apple's on-device model when this Mac supports it: free, private, no key.
+        provider = Provider(rawValue: d.string(forKey: "provider") ?? "")
+            ?? (AIClient.appleSupported() ? .apple : .gemini)
         targetLanguage = d.string(forKey: "targetLanguage") ?? "English"
         recentLanguages = d.stringArray(forKey: "recentLanguages") ?? []
         fallbackLanguage = d.string(forKey: "fallbackLanguage") ?? "English"
