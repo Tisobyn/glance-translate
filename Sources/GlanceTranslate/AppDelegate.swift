@@ -6,6 +6,7 @@ import SwiftUI
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem!
     private var translateItem: NSMenuItem!
+    private var updateItem: NSMenuItem!
     private let popup = PopupController()
     private let triggers = SelectionTriggers()
     private var settingsWindow: NSWindow?
@@ -43,6 +44,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         triggers.start()
 
+        Updater.shared.onAvailable = { [weak self] release in
+            self?.updateItem.title = "Update to \(release.version)…"
+        }
+        Updater.shared.checkInBackgroundIfDue()
+
         // No system prompts at launch. If something is missing, show the page with the button to fix it.
         if !TextIO.isTrusted(prompt: false) {
             openSettings(pane: .general)
@@ -63,6 +69,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let settingsItem = NSMenuItem(title: "Settings…", action: #selector(openSettings as () -> Void), keyEquivalent: ",")
         settingsItem.target = self
         menu.addItem(settingsItem)
+        updateItem = NSMenuItem(title: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "")
+        updateItem.target = self
+        menu.addItem(updateItem)
         menu.addItem(NSMenuItem(title: "Quit Glance Translate", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         statusItem.menu = menu
     }
@@ -108,6 +117,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard Settings.shared.isConfigured else { openSettings(); return }
         let formatted = RichText.markdown(from: pboard) ?? text
         popup.show(Selection(text: formatted, rect: nil), sourceApp: NSWorkspace.shared.frontmostApplication)
+    }
+
+    @objc private func checkForUpdates() {
+        openSettings(pane: .general)
+        if Updater.shared.available == nil {
+            Task { await Updater.shared.check() }
+        }
     }
 
     @objc private func menuTranslate() {

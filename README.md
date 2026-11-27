@@ -72,6 +72,13 @@ Go to **System Settings → Privacy & Security**, scroll down and click **Open A
 
 The app lives in the menu bar. On first launch, open **Settings → General** and click **Grant Access**. The app needs Accessibility permission to read the text you select and paste the result back.
 
+### Updates
+
+The app checks GitHub Releases once a day. Use **Check for Updates…** in the menu bar, or **Settings → General → Updates**, then click **Install & Restart**.
+After an update you may need to allow Accessibility again, because the app is not signed with a Developer ID.
+
+To publish an update: raise `CFBundleShortVersionString` in `Info.plist`, run `./build.sh dmg`, and create a GitHub release with a tag like `v1.1` that includes the DMG.
+
 Then pick an AI in **Settings → AI Provider**. For Gemini or Claude, paste your own API key.
 
 ## Notes

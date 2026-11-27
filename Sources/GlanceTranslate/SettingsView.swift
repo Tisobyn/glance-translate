@@ -863,6 +863,8 @@ private struct GeneralPane: View {
                     }
             }
 
+            UpdatesCard()
+
             Card(title: "Permissions") {
                 HStack(spacing: 10) {
                     Image(systemName: trusted ? "checkmark.shield.fill" : "exclamationmark.shield.fill")
@@ -884,6 +886,84 @@ private struct GeneralPane: View {
             }
         }
         .onReceive(timer) { _ in trusted = TextIO.isTrusted(prompt: false) }
+    }
+}
+
+private struct UpdatesCard: View {
+    @ObservedObject var updater = Updater.shared
+
+    var body: some View {
+        Card(title: "Updates") {
+            HStack(spacing: 10) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.system(size: 13, weight: .medium))
+                    Text(detail)
+                        .font(.system(size: 11))
+                        .foregroundStyle(isError ? Color.red : Color.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer()
+                actions
+            }
+            if case .downloading(let progress) = updater.state {
+                ProgressView(value: progress)
+            }
+            if let release = updater.available, !release.notes.isEmpty {
+                ScrollView {
+                    Text(RichText.display(release.notes))
+                        .font(.system(size: 11))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .textSelection(.enabled)
+                }
+                .frame(maxHeight: 90)
+            }
+            Divider()
+            Toggle("Check for updates automatically", isOn: $updater.autoCheck)
+                .toggleStyle(.switch)
+        }
+    }
+
+    private var isError: Bool {
+        if case .failed = updater.state { return true }
+        return false
+    }
+
+    private var title: String {
+        switch updater.state {
+        case .available(let r): return "Version \(r.version) is available"
+        case .downloading: return "Downloading update…"
+        case .installing: return "Installing… the app will restart"
+        default: return "Glance Translate \(updater.currentVersion)"
+        }
+    }
+
+    private var detail: String {
+        switch updater.state {
+        case .checking: return "Checking…"
+        case .upToDate: return "You have the latest version."
+        case .available: return "You have \(updater.currentVersion). After the update, you may need to allow Accessibility again."
+        case .failed(let msg): return msg
+        case .downloading(let p): return "\(Int(p * 100))%"
+        case .installing: return "Replacing the app."
+        case .idle:
+            if let last = updater.lastChecked {
+                return "Last checked \(last.formatted(.relative(presentation: .named)))."
+            }
+            return "Not checked yet."
+        }
+    }
+
+    @ViewBuilder private var actions: some View {
+        switch updater.state {
+        case .available(let r):
+            Button("Release Notes") { NSWorkspace.shared.open(r.pageURL) }
+            Button("Install & Restart") { Task { await updater.install() } }
+                .buttonStyle(.borderedProminent)
+        case .checking, .downloading, .installing:
+            ProgressView().controlSize(.small)
+        default:
+            Button("Check Now") { Task { await updater.check() } }
+        }
     }
 }
 
