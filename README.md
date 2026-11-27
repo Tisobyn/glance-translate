@@ -1,0 +1,87 @@
+<p align="center">
+  <img src="Icon/AppIcon.png" width="128" alt="Glance Translate icon">
+</p>
+
+<h1 align="center">Glance Translate</h1>
+
+<p align="center">
+  Select text in any Mac app and see the translation in a popup.<br>
+  Make it shorter, simpler, formal or casual, then paste it back with one key.
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/popup.png" width="560" alt="Translation popup">
+</p>
+
+## Features
+
+- **Works everywhere.** Safari, Chrome, Arc, Notes, Mail, Slack, PDFs and more.
+- **Many ways to start.** A small Translate button after you select text, ⌘C twice, a keyboard shortcut (⌥T by default), or right-click → Services.
+- **Keeps formatting.** Bold, italic, links and lists stay the same in the translation, and when you copy or paste it.
+- **Live text.** The translation appears word by word as the AI writes it.
+- **Rewrite buttons.** Shorter, Simpler, Formal, Casual and Explain. You can edit every prompt.
+- **Replace.** Press ⌘↩ to paste the result over the text you selected.
+- **Reader view for long text.** The original and the translation side by side.
+- **Choose your AI.**
+  - Google Gemini: free tier available.
+  - Anthropic Claude.
+  - Apple Intelligence: on your Mac, free and private.
+  - A local model through Ollama or LM Studio.
+- **Private by design.** Translations are never saved. Your text goes only to the AI you choose.
+
+<p align="center">
+  <img src="docs/screenshots/reader.png" width="720" alt="Reader view with original and translation side by side">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/popup-dark.png" width="560" alt="Popup in dark mode">
+</p>
+
+## Settings
+
+| AI provider | Languages |
+| --- | --- |
+| <img src="docs/screenshots/settings-ai.png" alt="AI provider settings"> | <img src="docs/screenshots/settings-languages.png" alt="Language settings"> |
+
+| Prompts | General |
+| --- | --- |
+| <img src="docs/screenshots/settings-prompts.png" alt="Prompt settings"> | <img src="docs/screenshots/settings-general.png" alt="General settings"> |
+
+## Requirements
+
+- macOS 14 or later.
+- Apple Intelligence needs macOS 26 on an Apple silicon Mac.
+- Swift 5.10+ (Xcode or the Command Line Tools) to build.
+
+## Build and run
+
+```bash
+./build.sh            # build and run from the project folder
+./build.sh build      # build only
+./build.sh install    # copy to /Applications (needed for the right-click Services menu)
+```
+
+The app lives in the menu bar. On first launch, open **Settings → General** and click **Grant Access**. The app needs Accessibility permission to read the text you select and paste the result back.
+
+Then pick an AI in **Settings → AI Provider**. For Gemini or Claude, paste your own API key.
+
+## Notes
+
+- **API keys** are saved on your Mac in `~/Library/Application Support/Glance Translate/keys.json`, which only your user account can read. They are sent only to the provider you choose.
+- **Rebuilds and permission.** Builds are signed ad hoc, so macOS may ask for Accessibility permission again after a rebuild. To keep the permission, sign with your own certificate: `SIGN_ID="Apple Development: …" ./build.sh`.
+- **App icon.** The icon is drawn in code. To change it, edit `Icon/make_icon.swift` and run `swift Icon/make_icon.swift`.
+
+## Project layout
+
+```
+Sources/GlanceTranslate/
+  AppDelegate.swift        menu bar, shortcut, Services menu
+  SelectionTriggers.swift  Translate button and ⌘C twice
+  TextIO.swift             reads the selection, pastes results
+  RichText.swift           keeps bold/italic/links (Markdown ⇄ rich text)
+  AIClient.swift           Gemini, Claude, Apple and local models
+  AIStream.swift           live (streaming) answers
+  Popup.swift              the translation popup
+  Settings*.swift          settings data and window
+  HotKey.swift             global keyboard shortcut
+```

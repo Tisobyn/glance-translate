@@ -1,0 +1,163 @@
+import AppKit
+import Combine
+import SwiftUI
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    private var statusItem: NSStatusItem!
+    private var translateItem: NSMenuItem!
+    private let popup = PopupController()
+    private let triggers = SelectionTriggers()
+    private var settingsWindow: NSWindow?
+    private var cancellables = Set<AnyCancellable>()
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        setupMenu()
+        setupMainMenu()
+        popup.onOpenSettings = { [weak self] in self?.openSettings() }
+
+        // Right-click → Services → "Translate with Glance Translate" (works in browsers too).
+        NSApp.servicesProvider = self
+        NSUpdateDynamicServices()
+
+        HotKeyManager.shared.onPress = { [weak self] in
+            MainActor.assumeIsolated { self?.translateSelection() }
+        }
+        Settings.shared.$shortcut
+            .sink { [weak self] shortcut in
+                HotKeyManager.shared.register(shortcut)
+                self?.translateItem.title = "Translate Selection  \(shortcut.display)"
+            }
+            .store(in: &cancellables)
+
+        // Translate button after selecting, and ⌘C twice.
+        triggers.onTranslate = { [weak self] text, anchor in
+            guard let self else { return }
+            guard Settings.shared.isConfigured else { self.openSettings(); return }
+            let app = NSWorkspace.shared.frontmostApplication
+            if let text {
+                self.popup.show(Selection(text: text, rect: anchor), sourceApp: app)
+            } else {
+                self.translateSelection()
+            }
+        }
+        triggers.start()
+
+        // No system prompts at launch. If something is missing, show the page with the button to fix it.
+        if !TextIO.isTrusted(prompt: false) {
+            openSettings(pane: .general)
+        } else if !Settings.shared.isConfigured {
+            openSettings(pane: .ai)
+        }
+    }
+
+    private func setupMenu() {
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        statusItem.button?.image = NSImage(systemSymbolName: "character.bubble", accessibilityDescription: "Glance Translate")
+
+        let menu = NSMenu()
+        translateItem = NSMenuItem(title: "Translate Selection", action: #selector(menuTranslate), keyEquivalent: "")
+        translateItem.target = self
+        menu.addItem(translateItem)
+        menu.addItem(.separator())
+        let settingsItem = NSMenuItem(title: "Settings…", action: #selector(openSettings as () -> Void), keyEquivalent: ",")
+        settingsItem.target = self
+        menu.addItem(settingsItem)
+        menu.addItem(NSMenuItem(title: "Quit Glance Translate", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        statusItem.menu = menu
+    }
+
+    /// Menu-bar-only apps have no menu bar, so ⌘V/⌘C/⌘A do nothing in text fields
+    /// unless we install an (invisible) Edit menu that maps those keys to actions.
+    private func setupMainMenu() {
+        let main = NSMenu()
+
+        let appItem = NSMenuItem()
+        let appMenu = NSMenu()
+        appMenu.addItem(NSMenuItem(title: "Quit Glance Translate", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        appItem.submenu = appMenu
+        main.addItem(appItem)
+
+        let editItem = NSMenuItem()
+        let edit = NSMenu(title: "Edit")
+        edit.addItem(NSMenuItem(title: "Undo", action: Selector(("undo:")), keyEquivalent: "z"))
+        let redo = NSMenuItem(title: "Redo", action: Selector(("redo:")), keyEquivalent: "z")
+        redo.keyEquivalentModifierMask = [.command, .shift]
+        edit.addItem(redo)
+        edit.addItem(.separator())
+        edit.addItem(NSMenuItem(title: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x"))
+        edit.addItem(NSMenuItem(title: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c"))
+        edit.addItem(NSMenuItem(title: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v"))
+        edit.addItem(NSMenuItem(title: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a"))
+        editItem.submenu = edit
+        main.addItem(editItem)
+
+        let windowItem = NSMenuItem()
+        let windowMenu = NSMenu(title: "Window")
+        windowMenu.addItem(NSMenuItem(title: "Close", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w"))
+        windowItem.submenu = windowMenu
+        main.addItem(windowItem)
+
+        NSApp.mainMenu = main
+    }
+
+    /// Called by macOS from the right-click Services menu. Name must match NSMessage in Info.plist.
+    @objc func translateService(_ pboard: NSPasteboard, userData: String?, error: AutoreleasingUnsafeMutablePointer<NSString>) {
+        guard let text = pboard.string(forType: .string),
+              !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        guard Settings.shared.isConfigured else { openSettings(); return }
+        let formatted = RichText.markdown(from: pboard) ?? text
+        popup.show(Selection(text: formatted, rect: nil), sourceApp: NSWorkspace.shared.frontmostApplication)
+    }
+
+    @objc private func menuTranslate() {
+        // Give the menu time to close so the previous app is focused again.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in self?.translateSelection() }
+    }
+
+    func translateSelection() {
+        guard TextIO.isTrusted(prompt: false) else {
+            openSettings(pane: .general)
+            return
+        }
+        guard Settings.shared.isConfigured else {
+            openSettings()
+            return
+        }
+        // Remember which app the text came from, so Replace can paste back into it.
+        let sourceApp = NSWorkspace.shared.frontmostApplication
+        Task {
+            guard let selection = await TextIO.readSelection() else {
+                NSSound.beep()
+                return
+            }
+            popup.show(selection, sourceApp: sourceApp)
+        }
+    }
+
+    /// Opening the app again (Finder, Spotlight, Launchpad) shows Settings.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        openSettings()
+        return true
+    }
+
+    func openSettings(pane: SettingsPane) {
+        SettingsNavigation.shared.pane = pane
+        openSettings()
+    }
+
+    @objc func openSettings() {
+        if settingsWindow == nil {
+            let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView()))
+            window.title = "Glance Translate Settings"
+            window.styleMask = [.titled, .closable, .miniaturizable, .fullSizeContentView]
+            window.titlebarAppearsTransparent = true
+            window.titleVisibility = .hidden
+            window.isReleasedWhenClosed = false
+            window.center()
+            settingsWindow = window
+        }
+        NSApp.activate()
+        settingsWindow?.makeKeyAndOrderFront(nil)
+    }
+}
