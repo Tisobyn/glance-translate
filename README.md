@@ -59,7 +59,16 @@
 ./build.sh            # build and run from the project folder
 ./build.sh build      # build only
 ./build.sh install    # copy to /Applications (needed for the right-click Services menu)
+./build.sh dmg        # make dist/GlanceTranslate-<version>.dmg for Apple silicon and Intel Macs
 ```
+
+### Installing from the DMG
+
+Open the DMG and drag **Glance Translate** onto **Applications**.
+
+The app is not notarized by Apple, so the first time you open it macOS says it can't check it.
+Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only need to do this once.
+(Notarizing needs a paid Apple Developer account. With one, set `SIGN_ID` to your Developer ID and notarize the DMG with `xcrun notarytool`.)
 
 The app lives in the menu bar. On first launch, open **Settings → General** and click **Grant Access**. The app needs Accessibility permission to read the text you select and paste the result back.
 

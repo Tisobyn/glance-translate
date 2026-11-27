@@ -3,15 +3,23 @@
 #   ./build.sh           build and run from the project folder
 #   ./build.sh build     build only, don't run
 #   ./build.sh install   build and copy to /Applications (needed for the right-click Services menu)
+#   ./build.sh dmg       build for Apple silicon + Intel and make dist/GlanceTranslate-<version>.dmg
 set -euo pipefail
 cd "$(dirname "$0")"
 
-swift build -c release
+if [[ "${1:-}" == "dmg" ]]; then
+    # Universal binary so the download runs on every Mac.
+    ARCHS=(--arch arm64 --arch x86_64)
+else
+    ARCHS=()
+fi
+swift build -c release ${ARCHS[@]+"${ARCHS[@]}"}
+BIN="$(swift build -c release ${ARCHS[@]+"${ARCHS[@]}"} --show-bin-path)/GlanceTranslate"
 
 APP="build.noindex/Glance Translate.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp .build/release/GlanceTranslate "$APP/Contents/MacOS/"
+cp "$BIN" "$APP/Contents/MacOS/"
 cp Info.plist "$APP/Contents/"
 cp Icon/AppIcon.icns "$APP/Contents/Resources/"
 
@@ -26,6 +34,18 @@ if [[ "${1:-}" == "install" ]]; then
     /System/Library/CoreServices/pbs -update   # refresh the Services menu
     open "/Applications/Glance Translate.app"
     echo "Installed to /Applications"
+elif [[ "${1:-}" == "dmg" ]]; then
+    VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" Info.plist)
+    DMG="dist/GlanceTranslate-$VERSION.dmg"
+    STAGE="build.noindex/dmg"
+    rm -rf "$STAGE" "$DMG"
+    mkdir -p "$STAGE" dist
+    cp -R "$APP" "$STAGE/"
+    ln -s /Applications "$STAGE/Applications"   # drag the app onto this to install
+    hdiutil create -quiet -volname "Glance Translate" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
+    codesign --force --sign "${SIGN_ID:--}" "$DMG"
+    rm -rf "$STAGE"
+    echo "Made $DMG"
 elif [[ "${1:-}" == "build" ]]; then
     echo "Run:  open \"$APP\""
 else
