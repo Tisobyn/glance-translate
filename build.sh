@@ -22,6 +22,14 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/"
 cp Info.plist "$APP/Contents/"
 cp Icon/AppIcon.icns "$APP/Contents/Resources/"
+# Translations: Localization/translations/*.txt -> .lproj folders (see Localization/generate.py)
+python3 Localization/generate.py
+cp -R Localization/lproj/*.lproj "$APP/Contents/Resources/"
+# Tell macOS which languages the app has.
+PB=/usr/libexec/PlistBuddy
+"$PB" -c "Add :CFBundleLocalizations array" "$APP/Contents/Info.plist"
+i=0
+while read -r lang; do "$PB" -c "Add :CFBundleLocalizations:$i string $lang" "$APP/Contents/Info.plist"; i=$((i+1)); done < Localization/languages.txt
 
 # Signing: SIGN_ID if set, else the "Glance Translate" certificate if it's in the keychain, else ad-hoc.
 # A stable certificate keeps the Accessibility permission across updates; ad-hoc loses it on every build.

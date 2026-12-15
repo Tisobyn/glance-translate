@@ -41,6 +41,12 @@
   <img src="docs/screenshots/popup-dark.png" width="560" alt="Popup in dark mode">
 </p>
 
+## What's new in 1.4
+
+- **28 languages.** The app follows your Mac's language: Arabic, Chinese (Simplified and Traditional), Czech, Dutch, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Kazakh, Korean, Polish, Portuguese (Brazil and Portugal), Romanian, Russian, Spanish (Spain and Latin America), Swedish, Thai, Turkish, Ukrainian and Vietnamese. The translations were written by an AI and may need a native check. To fix one, edit its file in `Localization/translations/`.
+- **Apple Translation is separate from AI models.** The new **Translation** page in Settings has two choices. You pick the languages to download, and nothing downloads on its own.
+- **Faster screenshot translate.** The popup opens at once with a loader while the text is read.
+
 ## What's new in 1.3
 
 - **Translate a screenshot.** Press ⇧⌥T (you can change it in Settings → General), drag a box around any text on the screen and it is translated. Needs the Screen Recording permission. The text is read on your Mac with Apple's text recognition.
@@ -98,7 +104,7 @@ Keep this certificate (export it from Keychain Access as a backup). Releases sig
 
 To publish an update: raise `CFBundleShortVersionString` in `Info.plist`, run `./build.sh dmg`, and create a GitHub release with a tag like `v1.1` that includes the DMG.
 
-Then pick an AI in **Settings → AI Provider**. For Gemini or Claude, paste your own API key.
+Then pick an AI in **Settings → Translation**. For Gemini or Claude, paste your own API key.
 
 ## Notes
 

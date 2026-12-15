@@ -18,7 +18,7 @@ extension AIClient {
                     case .gemini: try await streamGemini(prompt, key: key, model: s.currentModel, emit: emit)
                     case .claude: try await streamClaude(prompt, key: key, model: s.currentModel, emit: emit)
                     case .apple: try await streamApple(prompt, emit: emit)
-                    case .appleTranslate: throw AIError.api("Apple Translation only translates. Pick an AI provider to rewrite text.")
+                    case .appleTranslate: throw AIError.api(L("Apple Translation only translates. Pick an AI provider to rewrite text."))
                     case .local: try await streamLocal(prompt, baseURL: s.localBaseURL, model: s.currentModel, emit: emit)
                     case .openai: try await streamLocal(prompt, baseURL: openAIBaseURL, model: s.currentModel, key: key, emit: emit)
                     }
@@ -100,7 +100,7 @@ extension AIClient {
             case "message_delta":
                 let delta = json["delta"] as? [String: Any]
                 if (delta?["stop_reason"] as? String) == "refusal" {
-                    throw AIError.api("Claude declined to process this text.")
+                    throw AIError.api(L("Claude declined to process this text."))
                 }
             case "error":
                 let err = json["error"] as? [String: Any]
@@ -154,12 +154,12 @@ extension AIClient {
         do {
             if model.isEmpty {
                 guard let first = try await localModels(baseURL: baseURL).first else {
-                    throw AIError.api("No models found on the local server. Run `ollama pull <model>` first.")
+                    throw AIError.api(L("No models found on the local server. Run `ollama pull <model>` first."))
                 }
                 model = first
             }
             guard let url = URL(string: trimSlash(baseURL) + "/chat/completions") else {
-                throw AIError.api("Bad server URL.")
+                throw AIError.api(L("Bad server URL."))
             }
             var req = URLRequest(url: url, timeoutInterval: 300)
             req.httpMethod = "POST"
@@ -194,7 +194,7 @@ extension AIClient {
             }
             if stripThinking(raw).isEmpty { throw AIError.empty }
         } catch let error as URLError where error.code == .cannotConnectToHost || error.code == .timedOut {
-            throw AIError.api("Can't reach the local server at \(baseURL). Is Ollama or LM Studio running?")
+            throw AIError.api(Lf("Can't reach the local server at %@. Is Ollama or LM Studio running?", baseURL))
         }
     }
 

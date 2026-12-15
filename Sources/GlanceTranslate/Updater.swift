@@ -156,7 +156,7 @@ final class Updater: ObservableObject {
 
     private func download(_ url: URL, to dest: URL) async throws -> URL {
         let (bytes, response) = try await URLSession.shared.bytes(from: url)
-        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw UpdateError("Download failed.") }
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw UpdateError(L("Download failed.")) }
         let total = Double(response.expectedContentLength)
         FileManager.default.createFile(atPath: dest.path, contents: nil)
         let handle = try FileHandle(forWritingTo: dest)
@@ -206,10 +206,10 @@ final class Updater: ObservableObject {
 
         let items = try FileManager.default.contentsOfDirectory(at: mount, includingPropertiesForKeys: nil)
         guard let newApp = items.first(where: { $0.pathExtension == "app" }) else {
-            throw UpdateError("The download has no app inside.")
+            throw UpdateError(L("The download has no app inside."))
         }
         guard Bundle(url: newApp)?.bundleIdentifier == Bundle.main.bundleIdentifier else {
-            throw UpdateError("The download is a different app.")
+            throw UpdateError(L("The download is a different app."))
         }
         // Must be signed by the same certificate as this copy (when this copy has one).
         var verify = ["--verify", "--deep", "--strict"]
@@ -217,7 +217,7 @@ final class Updater: ObservableObject {
         do {
             try run("/usr/bin/codesign", verify + [newApp.path])
         } catch {
-            throw UpdateError("The download isn't signed like this app, so it wasn't installed.")
+            throw UpdateError(L("The download isn't signed like this app, so it wasn't installed."))
         }
 
         // Copy out of the read-only image first, then swap in one step.

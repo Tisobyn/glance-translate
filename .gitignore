@@ -4,3 +4,6 @@ build.noindex/
 .DS_Store
 Icon/AppIcon.iconset/
 dist/
+
+Localization/lproj/
+Localization/languages.txt

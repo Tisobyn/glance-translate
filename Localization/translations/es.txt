@@ -1,0 +1,223 @@
+1|Añade tu clave de API de %@ en Ajustes.
+2|El modelo no devolvió ningún texto.
+3|Apple Translation solo traduce. Elige un proveedor de IA para reescribir texto.
+4|Este Mac no es compatible con Apple Intelligence.
+5|Activa Apple Intelligence en Ajustes del Sistema.
+6|El modelo de Apple aún se está descargando. Inténtalo de nuevo en un momento.
+7|Apple Intelligence no está disponible ahora mismo.
+8|Apple Intelligence requiere macOS 26 o posterior.
+9|URL del servidor no válida.
+10|No se encontraron modelos en el servidor local. Ejecuta antes `ollama pull <model>`.
+11|No se puede conectar con el servidor local en %@. ¿Están en marcha Ollama o LM Studio?
+12|Claude se negó a procesar este texto.
+13|Traducir selección
+14|Traducir captura de pantalla
+15|Actualizar a %@…
+16|Ajustes…
+17|Historial…
+18|Buscar actualizaciones…
+19|Salir de Glance Translate
+20|Edición
+21|Deshacer
+22|Rehacer
+23|Cortar
+24|Copiar
+25|Pegar
+26|Seleccionar todo
+27|Ventana
+28|Cerrar
+29|No se puede traducir esto
+30|OK
+31|Permite la grabación de pantalla
+32|Glance Translate la necesita para leer el texto de la pantalla. Actívala, cierra la app y ábrela de nuevo.
+33|Abrir Ajustes
+34|No se puede leer la pantalla
+35|Permite la accesibilidad
+36|Glance Translate la necesita para leer el texto seleccionado.
+37|Configura un proveedor de IA
+38|Elige un proveedor y añade una clave para empezar a traducir.
+39|Ajustes de Glance Translate
+40|Apple Translation requiere macOS 15 o posterior.
+41|Apple Translation no admite «%@». Elige otro proveedor en Ajustes.
+42|Apple Translation no puede traducir este texto a «%@». Elige otro proveedor en Ajustes.
+43|Los idiomas de esta traducción aún no se han descargado. Abre Ajustes → Traducción → Apple Translation y descárgalos.
+44|Apple Translation
+45|No se pudo descargar %@: %@
+46|Preparando Apple Translation…
+47|No se puede leer texto de «%@».
+48|Ahora no
+49|Traducir
+50|Más corto
+51|Más simple
+52|Formal
+53|Informal
+54|Explicar
+55|Original
+56|Texto más pequeño
+57|Texto más grande
+58|Vista compacta
+59|Ampliar: lector en paralelo
+60|Reescribir con IA…
+61|Volver a la versión anterior
+62|Mostrar texto original
+63|Detener
+64|Traducir de nuevo
+65|%lld caracteres
+66|Copiado
+67|Recientes
+68|Todos los idiomas
+69|Reintentar
+70|Reemplazar
+71|Suelta texto o un archivo para traducir
+72|Pegar sobre el texto seleccionado (⌘↩)
+73|Arrastra para cambiar el tamaño
+74|No se encuentra la pantalla que capturar.
+75|No se encontró texto en el área seleccionada.
+76|Apple Intelligence (en el dispositivo)
+77|Apple Translation (en el dispositivo, solo traduce)
+78|Modelo local (Ollama / LM Studio)
+79|Local
+80|Apple en el dispositivo
+81|Modelo local
+82|Centro de la pantalla
+83|Junto a la selección
+84|Traducción
+85|Idiomas
+86|Prompts
+87|Historial
+88|General
+89|Configurar %@
+90|Nube de Google · requiere clave de API
+91|Nube de Anthropic · requiere clave de API
+92|En este Mac · privado · sin conexión
+93|En este Mac · sin configurar · solo traduce
+94|Ollama o LM Studio · privado
+95|Nube de OpenAI · requiere clave de API
+96|(free) funciona con una clave gratuita de AI Studio, dentro de los límites diarios. ($) requiere facturación activada.
+97|OpenAI se paga por uso. Elige «Custom» para escribir cualquier ID de modelo.
+98|Claude se paga por uso. Haiku es el más barato y rápido.
+99|Esto no parece una clave de %@. Empieza por «%@».
+100|El modelo de Apple en el dispositivo está listo
+101|Elige los idiomas que necesites y descárgalos. Funcionan sin conexión y se quedan en este Mac. No se descarga nada hasta que pulses Descargar. Solo traduce: para Más corto, Formal y los demás botones de reescritura, usa un modelo de IA.
+102|Descargar selección (%lld)
+103|Descargando…
+104|Para quitar idiomas, abre Ajustes del Sistema → General → Idioma y región → Idiomas de traducción. macOS no permite que las apps los quiten.
+105|El servidor funciona pero no tiene modelos. Ejecuta `ollama pull gemma3`.
+106|No se puede conectar con el servidor. Inicia Ollama o LM Studio y pulsa recargar.
+107|Envía «Hello! How are you today?» a %@.
+108|Preguntando a %@…
+109|Funciona · %.1f s
+110|Ningún idioma coincide con «%@».
+111|Cuando el texto ya está en %@
+112|Útil si lees en dos idiomas: elige inglés para obtener %1$@, elige %1$@ para obtener %2$@.
+113|Tus últimas %lld traducciones, guardadas en este Mac.
+114|Aún no hay nada. Tus traducciones aparecerán aquí.
+115|El historial está desactivado. Actívalo para conservar tus traducciones.
+116|Acceso de accesibilidad concedido
+117|Se necesita acceso de accesibilidad
+118|La versión %@ está disponible
+119|Descargando actualización…
+120|Instalando… la app se reiniciará
+121|Comprobando…
+122|Tienes la última versión.
+123|Tienes la %@.
+124|Reemplazando la app.
+125|Última comprobación: %@.
+126|Aún sin comprobar.
+127|pulsa el botón Traducir
+128|pulsa ⌘C dos veces
+129|pulsa %@
+130|clic derecho → Servicios → Traducir con Glance Translate
+131|Añade ⌘, ⌥ o ⌃ a la tecla
+132|Clave de API
+133|Obtener clave de API de %@ →
+134|Modelo
+135|Nivel gratuito
+136|De pago
+137|ID de modelo personalizado…
+138|ID del modelo
+139|Guardada
+140|Guardada en este Mac
+141|Cambiar
+142|Quitar
+143|Pega tu clave de API de %@
+144|Cancelar
+145|Guardar
+146|Sin clave, sin internet. Tu texto nunca sale de este Mac. La calidad es menor que la de los modelos en la nube.
+147|Seleccionar todo
+148|Borrar
+149|Quitar idiomas…
+150|Descargado
+151|No descargado
+152|No disponible
+153|Servidor
+154|Primero disponible
+155|Obtener Ollama →
+156|Probar conexión
+157|No funciona
+158|Buscar idiomas
+159|Traducir a
+160|Buscar
+161|Borrar todo…
+162|Eliminar todo
+163|Sin coincidencias.
+164|Se aplica a todos los botones.
+165|Restablecer
+166|Marcadores:
+167|Falta un paso: permite la accesibilidad
+168|Glance Translate la necesita para leer el texto que seleccionas y pegar las traducciones. Pulsa el botón y activa Glance Translate en la lista.
+169|Conceder acceso
+170|Atajo de teclado
+171|Haz clic en el cuadro y pulsa las teclas que quieras.
+172|Atajos rápidos:
+173|Traducir una captura de pantalla
+174|Pulsa las teclas y arrastra un recuadro sobre cualquier texto de la pantalla (imágenes, vídeos, PDF). Requiere el permiso de grabación de pantalla.
+175|Menú contextual
+176|Clic derecho en el texto seleccionado → Servicios → Traducir con Glance Translate. Siempre activo.
+177|Dónde se abre la ventana
+178|Siempre puedes arrastrar la ventana por su fondo.
+179|Abrir al iniciar sesión
+180|Permite que la app lea tu texto seleccionado y pegue el resultado.
+181|Buscar actualizaciones automáticamente
+182|Notas de la versión
+183|Instalar y reiniciar
+184|Comprobar ahora
+185|Pulsa las teclas…
+186|Esc para cancelar
+187|macOS quita idiomas en Ajustes del Sistema → General → Idioma y región → Idiomas de traducción
+188|Recargar modelos del servidor
+189|Elige cómo se traduce tu texto.
+190|Sin IA · en este Mac · gratis · solo traduce
+191|Modelo de IA
+192|Traduce, reescribe, explica · elige un proveedor
+193|Prueba
+194|Elige el idioma en el que quieres leer. También puedes cambiarlo en la ventana.
+195|Traducir a
+196|Guardar historial de traducciones
+197|Se guarda solo en este Mac en un archivo privado. Nunca se envía a ningún sitio. Desactívalo para dejar de guardar.
+198|Copiar traducción
+199|Abrir en la ventana
+200|Las instrucciones exactas que se envían a la IA. Edítalas para cambiar su estilo.
+201|Reglas para cada petición
+202|Prompts de los botones
+203|Cómo usar la app, atajo y permisos.
+204|Cómo traducir
+205|Selecciona texto
+206|En cualquier app: Safari, Chrome, Notas, Mail, PDF…
+207|Empieza a traducir con cualquiera de estas formas:
+208|Usa la ventana
+209|Más corto, Más simple, Formal… · ⌘↩ reemplaza el texto seleccionado · Esc cierra.
+210|Formas de traducir
+211|Botón Traducir tras seleccionar
+212|Aparece un botoncito junto al texto seleccionado. Haz clic para traducir.
+213|Pulsar ⌘C dos veces
+214|Copia el texto y vuelve a pulsar ⌘C enseguida.
+215|Ventana
+216|Inicio
+217|Permisos
+218|Actualizaciones
+219|Error en la descarga.
+220|La descarga no contiene ninguna app.
+221|La descarga es otra app.
+222|La descarga no está firmada como esta app, así que no se instaló.
+223|Traducir con Glance Translate

@@ -1,0 +1,223 @@
+1|Füge in den Einstellungen deinen %@-API-Schlüssel hinzu.
+2|Das Modell hat keinen Text zurückgegeben.
+3|Apple Translation übersetzt nur. Wähle einen KI-Anbieter, um Text umzuschreiben.
+4|Dieser Mac unterstützt Apple Intelligence nicht.
+5|Aktiviere Apple Intelligence in den Systemeinstellungen.
+6|Das Apple-Modell wird noch geladen. Versuche es gleich noch einmal.
+7|Apple Intelligence ist derzeit nicht verfügbar.
+8|Apple Intelligence benötigt macOS 26 oder neuer.
+9|Ungültige Server-URL.
+10|Auf dem lokalen Server wurden keine Modelle gefunden. Führe zuerst `ollama pull <model>` aus.
+11|Der lokale Server unter %@ ist nicht erreichbar. Laufen Ollama oder LM Studio?
+12|Claude hat die Verarbeitung dieses Textes abgelehnt.
+13|Auswahl übersetzen
+14|Bildschirmfoto übersetzen
+15|Auf %@ aktualisieren…
+16|Einstellungen…
+17|Verlauf…
+18|Nach Updates suchen…
+19|Glance Translate beenden
+20|Bearbeiten
+21|Widerrufen
+22|Wiederholen
+23|Ausschneiden
+24|Kopieren
+25|Einsetzen
+26|Alles auswählen
+27|Fenster
+28|Schließen
+29|Übersetzung nicht möglich
+30|OK
+31|Bildschirmaufnahme erlauben
+32|Glance Translate braucht das, um Text vom Bildschirm zu lesen. Aktiviere es, beende dann die App und öffne sie erneut.
+33|Einstellungen öffnen
+34|Bildschirm kann nicht gelesen werden
+35|Bedienungshilfen erlauben
+36|Glance Translate braucht das, um den ausgewählten Text zu lesen.
+37|KI-Anbieter einrichten
+38|Wähle einen Anbieter und füge einen Schlüssel hinzu, um zu übersetzen.
+39|Glance Translate – Einstellungen
+40|Apple Translation benötigt macOS 15 oder neuer.
+41|Apple Translation unterstützt „%@“ nicht. Wähle in den Einstellungen einen anderen Anbieter.
+42|Apple Translation kann diesen Text nicht ins Ziel „%@“ übersetzen. Wähle in den Einstellungen einen anderen Anbieter.
+43|Die Sprachen für diese Übersetzung sind noch nicht geladen. Öffne Einstellungen → Übersetzung → Apple Translation und lade sie herunter.
+44|Apple Translation
+45|%@ konnte nicht geladen werden: %@
+46|Apple Translation wird vorbereitet…
+47|Text aus „%@“ kann nicht gelesen werden.
+48|Nicht jetzt
+49|Übersetzen
+50|Kürzer
+51|Einfacher
+52|Formell
+53|Locker
+54|Erklären
+55|Original
+56|Kleinerer Text
+57|Größerer Text
+58|Kompakte Ansicht
+59|Erweitern: Leseansicht nebeneinander
+60|Mit KI umschreiben…
+61|Zurück zur vorherigen Version
+62|Originaltext anzeigen
+63|Stopp
+64|Erneut übersetzen
+65|%lld Zeichen
+66|Kopiert
+67|Zuletzt
+68|Alle Sprachen
+69|Erneut versuchen
+70|Ersetzen
+71|Text oder Datei zum Übersetzen hier ablegen
+72|Über den ausgewählten Text einfügen (⌘↩)
+73|Zum Ändern der Größe ziehen
+74|Der aufzunehmende Bildschirm wurde nicht gefunden.
+75|Im ausgewählten Bereich wurde kein Text gefunden.
+76|Apple Intelligence (auf dem Gerät)
+77|Apple Translation (auf dem Gerät, nur Übersetzung)
+78|Lokales Modell (Ollama / LM Studio)
+79|Lokal
+80|Apple auf dem Gerät
+81|Lokales Modell
+82|Bildschirmmitte
+83|Neben der Auswahl
+84|Übersetzung
+85|Sprachen
+86|Prompts
+87|Verlauf
+88|Allgemein
+89|%@ einrichten
+90|Google-Cloud · API-Schlüssel nötig
+91|Anthropic-Cloud · API-Schlüssel nötig
+92|Auf diesem Mac · privat · offline
+93|Auf diesem Mac · ohne Einrichtung · nur Übersetzung
+94|Ollama oder LM Studio · privat
+95|OpenAI-Cloud · API-Schlüssel nötig
+96|(free) funktioniert mit einem kostenlosen AI-Studio-Schlüssel im Rahmen der Tageslimits. ($) erfordert aktivierte Abrechnung.
+97|OpenAI wird nach Nutzung bezahlt. Wähle „Custom“, um eine beliebige Modell-ID einzugeben.
+98|Claude wird nach Nutzung bezahlt. Haiku ist das günstigste und schnellste Modell.
+99|Das sieht nicht wie ein %@-Schlüssel aus. Er beginnt mit „%@“.
+100|Das Apple-Modell auf dem Gerät ist bereit
+101|Wähle die benötigten Sprachen und lade sie herunter. Sie funktionieren offline und bleiben auf diesem Mac. Es wird nichts geladen, bis du auf „Laden“ klickst. Das ist nur Übersetzung: Für „Kürzer“, „Formell“ und die anderen Umschreib-Tasten nutze ein KI-Modell.
+102|Auswahl laden (%lld)
+103|Wird geladen…
+104|Um Sprachen zu entfernen, öffne Systemeinstellungen → Allgemein → Sprache & Region → Übersetzungssprachen. macOS erlaubt Apps nicht, sie zu entfernen.
+105|Der Server läuft, hat aber keine Modelle. Führe `ollama pull gemma3` aus.
+106|Server nicht erreichbar. Starte Ollama oder LM Studio und tippe dann auf „Neu laden“.
+107|Sendet „Hello! How are you today?“ an %@.
+108|%@ wird gefragt…
+109|Funktioniert · %.1f s
+110|Keine Sprache passt zu „%@“.
+111|Wenn der Text bereits auf %@ ist
+112|Praktisch, wenn du zwei Sprachen liest: Wähle Englisch, um %1$@ zu erhalten, und wähle %1$@, um %2$@ zu erhalten.
+113|Deine letzten %lld Übersetzungen, auf diesem Mac gespeichert.
+114|Noch nichts da. Deine Übersetzungen erscheinen hier.
+115|Der Verlauf ist aus. Schalte ihn ein, um Übersetzungen zu speichern.
+116|Zugriff auf Bedienungshilfen erteilt
+117|Zugriff auf Bedienungshilfen nötig
+118|Version %@ ist verfügbar
+119|Update wird geladen…
+120|Installation… die App startet neu
+121|Prüfe…
+122|Du hast die neueste Version.
+123|Du hast %@.
+124|App wird ersetzt.
+125|Zuletzt geprüft: %@.
+126|Noch nicht geprüft.
+127|auf die Taste „Übersetzen“ klicken
+128|zweimal ⌘C drücken
+129|%@ drücken
+130|Rechtsklick → Dienste → Mit Glance Translate übersetzen
+131|Füge ⌘, ⌥ oder ⌃ zur Taste hinzu
+132|API-Schlüssel
+133|%@-API-Schlüssel holen →
+134|Modell
+135|Kostenlose Stufe
+136|Kostenpflichtig
+137|Eigene Modell-ID…
+138|Modell-ID
+139|Gesichert
+140|Auf diesem Mac gesichert
+141|Ändern
+142|Entfernen
+143|%@-API-Schlüssel einfügen
+144|Abbrechen
+145|Sichern
+146|Kein Schlüssel, kein Internet. Dein Text verlässt diesen Mac nie. Die Qualität ist geringer als bei Cloud-Modellen.
+147|Alle auswählen
+148|Leeren
+149|Sprachen entfernen…
+150|Geladen
+151|Nicht geladen
+152|Nicht verfügbar
+153|Server
+154|Erstes verfügbares
+155|Ollama holen →
+156|Verbindung testen
+157|Funktioniert nicht
+158|Sprachen suchen
+159|Übersetzen in
+160|Suchen
+161|Alles löschen…
+162|Alles löschen
+163|Keine Treffer.
+164|Gilt für alle Tasten.
+165|Auf Standard zurücksetzen
+166|Platzhalter:
+167|Noch ein Schritt: Bedienungshilfen erlauben
+168|Glance Translate braucht das, um den ausgewählten Text zu lesen und Übersetzungen einzufügen. Klicke auf die Taste und aktiviere Glance Translate in der Liste.
+169|Zugriff erlauben
+170|Tastenkombination
+171|Klicke auf das Feld und drücke die gewünschten Tasten.
+172|Schnellauswahl:
+173|Bildschirmfoto übersetzen
+174|Drücke die Tasten und ziehe einen Rahmen um beliebigen Text auf dem Bildschirm (Bilder, Videos, PDFs). Erfordert die Berechtigung „Bildschirmaufnahme“.
+175|Kontextmenü
+176|Ausgewählten Text per Rechtsklick → Dienste → Mit Glance Translate übersetzen. Immer aktiv.
+177|Wo das Fenster erscheint
+178|Du kannst das Fenster jederzeit am Hintergrund beliebig verschieben.
+179|Beim Anmelden öffnen
+180|Erlaubt der App, den ausgewählten Text zu lesen und das Ergebnis einzufügen.
+181|Automatisch nach Updates suchen
+182|Versionshinweise
+183|Installieren und neu starten
+184|Jetzt prüfen
+185|Tasten drücken…
+186|Esc zum Abbrechen
+187|macOS entfernt Sprachen in den Systemeinstellungen → Allgemein → Sprache & Region → Übersetzungssprachen
+188|Modelle vom Server neu laden
+189|Wähle, wie dein Text übersetzt wird.
+190|Keine KI · auf diesem Mac · kostenlos · nur Übersetzung
+191|KI-Modell
+192|Übersetzen, umschreiben, erklären · Anbieter wählen
+193|Test
+194|Wähle die Sprache, in der du lesen möchtest. Du kannst sie auch im Fenster wechseln.
+195|Übersetzen in
+196|Übersetzungsverlauf sichern
+197|Wird nur auf diesem Mac in einer privaten Datei gespeichert. Wird nirgendwohin gesendet. Zum Beenden ausschalten.
+198|Übersetzung kopieren
+199|Im Fenster öffnen
+200|Die genauen Anweisungen, die an die KI gesendet werden. Ändere sie, um den Stil anzupassen.
+201|Regeln für jede Anfrage
+202|Prompts der Tasten
+203|So nutzt du die App, Tastenkombination und Berechtigungen.
+204|So übersetzt du
+205|Text auswählen
+206|In jeder App – Safari, Chrome, Notizen, Mail, PDFs…
+207|Übersetzung starten – auf eine dieser Arten:
+208|Das Fenster nutzen
+209|Kürzer, Einfacher, Formell… · ⌘↩ ersetzt den ausgewählten Text · Esc schließt.
+210|Wege zum Übersetzen
+211|Übersetzen-Taste nach dem Auswählen
+212|Neben dem ausgewählten Text erscheint eine kleine Taste. Klicke darauf, um zu übersetzen.
+213|Zweimal ⌘C drücken
+214|Kopiere den Text und drücke schnell noch einmal ⌘C.
+215|Fenster
+216|Start
+217|Berechtigungen
+218|Updates
+219|Download fehlgeschlagen.
+220|Der Download enthält keine App.
+221|Der Download ist eine andere App.
+222|Der Download ist nicht wie diese App signiert und wurde deshalb nicht installiert.
+223|Mit Glance Translate übersetzen

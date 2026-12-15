@@ -11,17 +11,17 @@ enum SettingsPane: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .ai: return "AI Provider"
-        case .languages: return "Languages"
-        case .prompts: return "Prompts"
-        case .history: return "History"
-        case .general: return "General"
+        case .ai: return L("Translation")
+        case .languages: return L("Languages")
+        case .prompts: return L("Prompts")
+        case .history: return L("History")
+        case .general: return L("General")
         }
     }
 
     var icon: String {
         switch self {
-        case .ai: return "sparkles"
+        case .ai: return "character.bubble"
         case .languages: return "globe"
         case .prompts: return "text.quote"
         case .history: return "clock.arrow.circlepath"
@@ -150,8 +150,8 @@ private struct PaneHeader: View {
     let subtitle: String
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(title).font(.system(size: 22, weight: .bold))
-            Text(subtitle).font(.system(size: 13)).foregroundStyle(.secondary)
+            Text(L(title)).font(.system(size: 22, weight: .bold))
+            Text(L(subtitle)).font(.system(size: 13)).foregroundStyle(.secondary)
         }
         .padding(.bottom, 18)
     }
@@ -164,7 +164,7 @@ private struct Card<Content: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             if let title {
-                Text(title.uppercased())
+                Text(L(title).uppercased())
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.secondary)
             }
@@ -182,7 +182,7 @@ private struct Badge: View {
     let text: String
     let color: Color
     var body: some View {
-        Text(text)
+        Text(L(text))
             .font(.system(size: 10, weight: .semibold))
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
@@ -198,21 +198,37 @@ private struct AIPane: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            PaneHeader(title: "AI Provider", subtitle: "Choose which AI translates your text.")
+            PaneHeader(title: "Translation", subtitle: "Choose how your text is translated.")
 
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
-                ForEach(Provider.allCases) { p in
-                    ProviderCard(provider: p, selected: settings.provider == p) { settings.provider = p }
-                }
+            HStack(spacing: 10) {
+                EngineCard(icon: "character.bubble", color: .indigo, title: "Apple Translation",
+                           tagline: "Not AI · on this Mac · free · translate only",
+                           selected: settings.provider == .appleTranslate,
+                           enabled: AppleTranslation.isSupported) { settings.provider = .appleTranslate }
+                EngineCard(icon: "sparkles", color: .purple, title: "AI model",
+                           tagline: "Translate, rewrite, explain · pick a provider",
+                           selected: settings.provider != .appleTranslate,
+                           enabled: true) { settings.provider = settings.lastAIProvider }
             }
             .padding(.bottom, 22)
 
-            Card(title: "\(settings.provider.shortName) setup") {
-                switch settings.provider {
-                case .gemini, .claude, .openai: CloudSetup(provider: settings.provider).id(settings.provider)
-                case .apple: AppleSetup()
-                case .appleTranslate: AppleTranslationSetup()
-                case .local: LocalSetup()
+            if settings.provider == .appleTranslate {
+                Card(title: "Languages") { AppleTranslationSetup() }
+            } else {
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                    ForEach(Provider.allCases.filter { $0 != .appleTranslate }) { p in
+                        ProviderCard(provider: p, selected: settings.provider == p) { settings.provider = p }
+                    }
+                }
+                .padding(.bottom, 22)
+
+                Card(title: Lf("%@ setup", settings.provider.shortName)) {
+                    switch settings.provider {
+                    case .gemini, .claude, .openai: CloudSetup(provider: settings.provider).id(settings.provider)
+                    case .apple: AppleSetup()
+                    case .local: LocalSetup()
+                    case .appleTranslate: EmptyView()
+                    }
                 }
             }
 
@@ -220,6 +236,48 @@ private struct AIPane: View {
                 TestConnectionRow().id(settings.provider)
             }
         }
+    }
+}
+
+/// The first choice: Apple Translation (not AI) or an AI model.
+private struct EngineCard: View {
+    let icon: String
+    let color: Color
+    let title: String
+    let tagline: String
+    let selected: Bool
+    let enabled: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Image(systemName: icon)
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 36, height: 36)
+                    .background(RoundedRectangle(cornerRadius: 9).fill(color.gradient))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(L(title)).font(.system(size: 13, weight: .semibold))
+                    Text(L(enabled ? tagline : "Needs macOS 15 or later"))
+                        .font(.system(size: 11)).foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 16))
+                    .foregroundStyle(selected ? Color.accentColor : Color.secondary.opacity(0.4))
+            }
+            .padding(12)
+            .background(RoundedRectangle(cornerRadius: 10).fill(Color(nsColor: .controlBackgroundColor)))
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .strokeBorder(selected ? Color.accentColor : Color.primary.opacity(0.08), lineWidth: selected ? 2 : 1)
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .opacity(enabled ? 1 : 0.5)
     }
 }
 
@@ -251,12 +309,12 @@ private struct ProviderCard: View {
     }
     private var tagline: String {
         switch provider {
-        case .gemini: return "Google cloud · needs API key"
-        case .claude: return "Anthropic cloud · needs API key"
-        case .apple: return "On this Mac · private · offline"
-        case .appleTranslate: return "On this Mac · no setup · translate only"
-        case .local: return "Ollama or LM Studio · private"
-        case .openai: return "OpenAI cloud · needs API key"
+        case .gemini: return L("Google cloud · needs API key")
+        case .claude: return L("Anthropic cloud · needs API key")
+        case .apple: return L("On this Mac · private · offline")
+        case .appleTranslate: return L("On this Mac · no setup · translate only")
+        case .local: return L("Ollama or LM Studio · private")
+        case .openai: return L("OpenAI cloud · needs API key")
         }
     }
 
@@ -380,10 +438,10 @@ private struct CloudSetup: View {
                     .frame(maxWidth: 320)
             }
             Text(provider == .gemini
-                 ? "(free) works with a free AI Studio key, within daily limits. ($) needs billing on."
+                 ? L("(free) works with a free AI Studio key, within daily limits. ($) needs billing on.")
                  : provider == .openai
-                 ? "OpenAI is paid per use. Pick “Custom” to type any model ID."
-                 : "Claude is paid per use. Haiku is the cheapest and fastest.")
+                 ? L("OpenAI is paid per use. Pick “Custom” to type any model ID.")
+                 : L("Claude is paid per use. Haiku is the cheapest and fastest."))
                 .font(.system(size: 11))
                 .foregroundStyle(.secondary)
         }
@@ -447,7 +505,7 @@ private struct CloudSetup: View {
         guard !k.isEmpty else { return nil }
         let prefix = provider == .gemini ? "AIza" : provider == .openai ? "sk-" : "sk-ant-"
         if k.contains(" ") || !k.hasPrefix(prefix) {
-            return "This doesn't look like a \(provider.shortName) key. They start with “\(prefix)”."
+            return Lf("This doesn't look like a %@ key. They start with “%@”.", provider.shortName, prefix)
         }
         return nil
     }
@@ -466,7 +524,7 @@ private struct AppleSetup: View {
                 .font(.system(size: 18))
                 .foregroundStyle(reason == nil ? .green : .orange)
             VStack(alignment: .leading, spacing: 2) {
-                Text(reason ?? "Apple on-device model is ready")
+                Text(reason ?? L("Apple on-device model is ready"))
                     .font(.system(size: 13, weight: .medium))
                 Text("No key, no internet. Your text never leaves this Mac. Quality is lower than cloud models.")
                     .font(.system(size: 11))
@@ -476,21 +534,110 @@ private struct AppleSetup: View {
     }
 }
 
+/// Choose which languages to download for Apple Translation. Nothing downloads until you press the button.
 private struct AppleTranslationSetup: View {
+    @ObservedObject var langs = TranslationLanguages.shared
+    @State private var selected: Set<String> = []
+
     var body: some View {
-        let supported = AppleTranslation.isSupported
-        HStack(spacing: 10) {
-            Image(systemName: supported ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                .font(.system(size: 18))
-                .foregroundStyle(supported ? .green : .orange)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(supported ? "Apple Translation is ready" : "Apple Translation needs macOS 15 or later.")
-                    .font(.system(size: 13, weight: .medium))
-                Text("No key, no account. The first time you use a language, macOS asks to download it. "
-                     + "It only translates: Shorter, Formal and the other rewrite buttons need an AI provider.")
-                    .font(.system(size: 11))
-                    .foregroundStyle(.secondary)
+        if !AppleTranslation.isSupported {
+            Label("Apple Translation needs macOS 15 or later.", systemImage: "exclamationmark.triangle.fill")
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(.orange)
+        } else {
+            content
+                .task { await langs.refresh() }
+        }
+    }
+
+    private var content: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(L("Pick the languages you need, then download them. They work offline and stay on this Mac. Nothing is downloaded until you press Download. It translates only: for Shorter, Formal and the other rewrite buttons, use an AI model."))
+                .font(.system(size: 11)).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            ScrollView {
+                LazyVStack(spacing: 0) {
+                    ForEach(languages) { language in
+                        row(language)
+                        Divider()
+                    }
+                }
             }
+            .frame(height: 260)
+            .background(RoundedRectangle(cornerRadius: 8).fill(Color.primary.opacity(0.03)))
+            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Color.primary.opacity(0.1)))
+
+            HStack(spacing: 8) {
+                Button(langs.downloading.isEmpty ? Lf("Download selected (%lld)", selected.count) : L("Downloading…")) {
+                    let names = languages.map(\.name).filter { selected.contains($0) }
+                    selected.removeAll()
+                    Task { await langs.download(names) }
+                }
+                .disabled(selected.isEmpty || !langs.downloading.isEmpty)
+                Button("Select all") { selected = Set(notDownloaded) }
+                    .disabled(notDownloaded.isEmpty || !langs.downloading.isEmpty)
+                Button("Clear") { selected.removeAll() }
+                    .disabled(selected.isEmpty)
+                Spacer()
+                Button("Remove languages…") { NSWorkspace.shared.open(AppleTranslation.languageSettingsURL) }
+                    .help("macOS removes languages in System Settings → General → Language & Region → Translation Languages")
+            }
+            .controlSize(.small)
+
+            if let message = langs.message {
+                Text(message).font(.system(size: 11)).foregroundStyle(.orange)
+            }
+            Text(L("To remove languages, open System Settings → General → Language & Region → Translation Languages. macOS does not let apps remove them."))
+                .font(.system(size: 10)).foregroundStyle(.secondary)
+        }
+    }
+
+    private var notDownloaded: [String] {
+        languages.map(\.name).filter { langs.states?[$0] == .notDownloaded }
+    }
+
+    private func row(_ language: Language) -> some View {
+        let state = langs.states?[language.name]
+        let isDownloading = langs.downloading.contains(language.name)
+        return HStack(spacing: 10) {
+            if state == .notDownloaded && !isDownloading {
+                Toggle("", isOn: Binding(
+                    get: { selected.contains(language.name) },
+                    set: { on in if on { selected.insert(language.name) } else { selected.remove(language.name) } }))
+                    .toggleStyle(.checkbox)
+                    .labelsHidden()
+                    .disabled(!langs.downloading.isEmpty)
+            } else {
+                Color.clear.frame(width: 16, height: 16)
+            }
+            Text(language.flag)
+            Text(language.name).font(.system(size: 12, weight: .medium))
+            Text(language.native).font(.system(size: 11)).foregroundStyle(.secondary)
+            Spacer()
+            if isDownloading {
+                ProgressView().controlSize(.small)
+                Text("Downloading…").font(.system(size: 11)).foregroundStyle(.secondary)
+            } else {
+                switch state {
+                case nil:
+                    Text("Checking…").font(.system(size: 11)).foregroundStyle(.secondary)
+                case .downloaded:
+                    Label("Downloaded", systemImage: "checkmark.circle.fill")
+                        .font(.system(size: 11)).foregroundStyle(.green)
+                case .notDownloaded:
+                    Text("Not downloaded").font(.system(size: 11)).foregroundStyle(.secondary)
+                case .unavailable:
+                    Text("Not available").font(.system(size: 11)).foregroundStyle(.tertiary)
+                }
+            }
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            guard state == .notDownloaded, langs.downloading.isEmpty else { return }
+            if selected.contains(language.name) { selected.remove(language.name) } else { selected.insert(language.name) }
         }
     }
 }
@@ -547,10 +694,10 @@ private struct LocalSetup: View {
         defer { loading = false }
         do {
             models = try await AIClient.localModels(baseURL: settings.localBaseURL)
-            status = models.isEmpty ? "Server is running but has no models. Run `ollama pull gemma3`." : nil
+            status = models.isEmpty ? L("Server is running but has no models. Run `ollama pull gemma3`.") : nil
         } catch {
             models = []
-            status = "Can't reach the server. Start Ollama or LM Studio, then press reload."
+            status = L("Can't reach the server. Start Ollama or LM Studio, then press reload.")
         }
     }
 }
@@ -579,16 +726,16 @@ private struct TestConnectionRow: View {
             Group {
                 switch status {
                 case .idle:
-                    Text("Sends “Hello! How are you today?” to \(settings.provider.displayName(for: settings.currentModel)).")
+                    Text(Lf("Sends “Hello! How are you today?” to %@.", settings.provider.displayName(for: settings.currentModel)))
                         .foregroundStyle(.secondary)
                 case .running:
                     HStack(spacing: 6) {
                         ProgressView().controlSize(.small)
-                        Text("Asking \(settings.provider.shortName)…").foregroundStyle(.secondary)
+                        Text(Lf("Asking %@…", settings.provider.shortName)).foregroundStyle(.secondary)
                     }
                 case .ok(let text, let seconds):
                     VStack(alignment: .leading, spacing: 3) {
-                        Label(String(format: "Working · %.1fs", seconds), systemImage: "checkmark.circle.fill")
+                        Label(Lf("Working · %.1fs", seconds), systemImage: "checkmark.circle.fill")
                             .foregroundStyle(.green)
                             .font(.system(size: 12, weight: .semibold))
                         Text(text).lineLimit(3).textSelection(.enabled)
@@ -666,11 +813,11 @@ private struct LanguagesPane: View {
                     }
                 }
                 if filtered.isEmpty {
-                    Text("No language matches “\(search)”.").foregroundStyle(.secondary).font(.system(size: 12))
+                    Text(Lf("No language matches “%@”.", search)).foregroundStyle(.secondary).font(.system(size: 12))
                 }
             }
 
-            Card(title: "When text is already in \(settings.targetLanguage)") {
+            Card(title: Lf("When text is already in %@", settings.targetLanguage)) {
                 HStack {
                     Text("Translate it into")
                     Picker("", selection: $settings.fallbackLanguage) {
@@ -680,7 +827,7 @@ private struct LanguagesPane: View {
                     .frame(maxWidth: 220)
                     Spacer()
                 }
-                Text("Handy if you read two languages: select English to get \(settings.targetLanguage), select \(settings.targetLanguage) to get \(settings.fallbackLanguage).")
+                Text(Lf("Handy if you read two languages: select English to get %1$@, select %1$@ to get %2$@.", settings.targetLanguage, settings.fallbackLanguage))
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
             }
@@ -742,7 +889,7 @@ private struct HistoryPane: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            PaneHeader(title: "History", subtitle: "Your last \(HistoryStore.maxEntries) translations, saved on this Mac.")
+            PaneHeader(title: "History", subtitle: Lf("Your last %lld translations, saved on this Mac.", HistoryStore.maxEntries))
 
             Card {
                 OptionRow(icon: "clock.arrow.circlepath", color: .teal,
@@ -753,8 +900,8 @@ private struct HistoryPane: View {
 
             if store.entries.isEmpty {
                 Card {
-                    Text(settings.saveHistory ? "Nothing here yet. Translations you make will show up here."
-                                              : "History is off. Turn it on to keep your translations.")
+                    Text(settings.saveHistory ? L("Nothing here yet. Translations you make will show up here.")
+                                              : L("History is off. Turn it on to keep your translations."))
                         .font(.system(size: 12))
                         .foregroundStyle(.secondary)
                 }
@@ -792,10 +939,9 @@ private struct HistoryRow: View {
                 Text("\(flag(for: entry.language))  \(entry.language)")
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(Color.accentColor)
-                Text(entry.date, style: .relative)
+                Text(entry.date.formatted(.relative(presentation: .named)))
                     .font(.system(size: 11))
                     .foregroundStyle(.tertiary)
-                + Text(" ago").font(.system(size: 11)).foregroundStyle(.tertiary)
                 Spacer()
                 IconButton(systemName: copied ? "checkmark" : "doc.on.doc", help: "Copy translation") {
                     RichText.write(entry.result, to: NSPasteboard.general)
@@ -1029,7 +1175,7 @@ private struct GeneralPane: View {
                         .font(.system(size: 20))
                         .foregroundStyle(trusted ? .green : .orange)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(trusted ? "Accessibility access granted" : "Accessibility access needed")
+                        Text(trusted ? L("Accessibility access granted") : L("Accessibility access needed"))
                             .font(.system(size: 13, weight: .medium))
                         Text("Lets the app read your selected text and paste the result back.")
                             .font(.system(size: 11))
@@ -1054,8 +1200,8 @@ private struct UpdatesCard: View {
         Card(title: "Updates") {
             HStack(spacing: 10) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.system(size: 13, weight: .medium))
-                    Text(detail)
+                    Text(L(title)).font(.system(size: 13, weight: .medium))
+                    Text(L(detail))
                         .font(.system(size: 11))
                         .foregroundStyle(isError ? Color.red : Color.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -1088,26 +1234,26 @@ private struct UpdatesCard: View {
 
     private var title: String {
         switch updater.state {
-        case .available(let r): return "Version \(r.version) is available"
-        case .downloading: return "Downloading update…"
-        case .installing: return "Installing… the app will restart"
-        default: return "Glance Translate \(updater.currentVersion)"
+        case .available(let r): return Lf("Version %@ is available", r.version)
+        case .downloading: return L("Downloading update…")
+        case .installing: return L("Installing… the app will restart")
+        default: return Lf("Glance Translate %@", updater.currentVersion)
         }
     }
 
     private var detail: String {
         switch updater.state {
-        case .checking: return "Checking…"
-        case .upToDate: return "You have the latest version."
-        case .available: return "You have \(updater.currentVersion)."
+        case .checking: return L("Checking…")
+        case .upToDate: return L("You have the latest version.")
+        case .available: return Lf("You have %@.", updater.currentVersion)
         case .failed(let msg): return msg
         case .downloading(let p): return "\(Int(p * 100))%"
-        case .installing: return "Replacing the app."
+        case .installing: return L("Replacing the app.")
         case .idle:
             if let last = updater.lastChecked {
-                return "Last checked \(last.formatted(.relative(presentation: .named)))."
+                return Lf("Last checked %@.", last.formatted(.relative(presentation: .named)))
             }
-            return "Not checked yet."
+            return L("Not checked yet.")
         }
     }
 
@@ -1135,10 +1281,10 @@ private extension GeneralPane {
 
     var howToDetail: String {
         var ways: [String] = []
-        if settings.selectionButton { ways.append("click the Translate button") }
-        if settings.doubleCopy { ways.append("press ⌘C twice") }
-        ways.append("press \(settings.shortcut.display)")
-        ways.append("right-click → Services → Translate with Glance Translate")
+        if settings.selectionButton { ways.append(L("click the Translate button")) }
+        if settings.doubleCopy { ways.append(L("press ⌘C twice")) }
+        ways.append(Lf("press %@", settings.shortcut.display))
+        ways.append(L("right-click → Services → Translate with Glance Translate"))
         return ways.joined(separator: " · ")
     }
 }
@@ -1166,8 +1312,8 @@ private struct OptionRow: View {
         HStack(spacing: 12) {
             OptionIcon(icon: icon, color: color)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 13, weight: .medium))
-                Text(detail).font(.system(size: 11)).foregroundStyle(.secondary)
+                Text(L(title)).font(.system(size: 13, weight: .medium))
+                Text(L(detail)).font(.system(size: 11)).foregroundStyle(.secondary)
             }
             Spacer()
             Toggle("", isOn: $isOn).toggleStyle(.switch).labelsHidden()
@@ -1229,7 +1375,7 @@ struct ShortcutRecorder: View {
                 shortcut = new
                 stop()
             } else {
-                hint = "Add ⌘, ⌥ or ⌃ to the key"
+                hint = L("Add ⌘, ⌥ or ⌃ to the key")
             }
             return nil
         }
@@ -1286,8 +1432,8 @@ private struct Step: View {
                 .frame(width: 22, height: 22)
                 .background(Circle().fill(Color.accentColor))
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 13, weight: .semibold))
-                Text(detail).font(.system(size: 12)).foregroundStyle(.secondary)
+                Text(L(title)).font(.system(size: 13, weight: .semibold))
+                Text(L(detail)).font(.system(size: 12)).foregroundStyle(.secondary)
             }
         }
     }
