@@ -48,10 +48,16 @@ enum PromptAction: String, CaseIterable, Identifiable {
         }
     }
 
+    /// The language to use when the text is already in the target language.
+    static func fallback(for language: String) -> String {
+        let fallback = Settings.shared.fallbackLanguage
+        if fallback == language { return language == "English" ? "Spanish" : "English" }
+        return fallback
+    }
+
     func prompt(text: String, language: String) -> String {
         let s = Settings.shared
-        var fallback = s.fallbackLanguage
-        if fallback == language { fallback = language == "English" ? "Spanish" : "English" }
+        let fallback = Self.fallback(for: language)
         var p = s.template(for: self)
             .replacingOccurrences(of: "{language}", with: language)
             .replacingOccurrences(of: "{fallback}", with: fallback)
@@ -85,7 +91,11 @@ final class PopupModel: ObservableObject {
     @Published var error: String?
     @Published var showOriginal = false
     @Published var copied = false
+    /// The language you picked.
     @Published var language: String
+    /// The language of the text on screen. Differs from `language` when the text was already
+    /// in the picked language, so we used the fallback language instead.
+    @Published var resultLanguage: String
     /// Large side-by-side reader instead of the compact popup.
     @Published var expanded: Bool
     @Published var fontSize: CGFloat {
@@ -107,6 +117,7 @@ final class PopupModel: ObservableObject {
         self.source = source
         self.screenFrame = screenFrame
         self.language = Settings.shared.targetLanguage
+        self.resultLanguage = Settings.shared.targetLanguage
         self.fontSize = CGFloat(Settings.shared.popupFontSize)
         self.expanded = source.count > Self.autoExpandLength
     }
@@ -116,13 +127,24 @@ final class PopupModel: ObservableObject {
         // Rewrites work on the current translation; translate/explain work on the original.
         let input = (action == .translate || action == .explain || result.isEmpty) ? source : result
         let previous = result
+        var target = language
+        if input == source {
+            // Decide on the Mac whether the text is already in the picked language.
+            // We only use this to pick the target; the AI still sees the plain text.
+            if action == .translate, LanguageDetector.detect(source) == language {
+                target = PromptAction.fallback(for: language)
+            }
+        } else {
+            target = resultLanguage // rewriting the translation: keep its language
+        }
+        if action == .translate { resultLanguage = target }
         isLoading = true
         waitingForFirstChunk = true
         error = nil
         task = Task {
             do {
                 var started = false
-                for try await text in AIClient.stream(action.prompt(text: input, language: language)) {
+                for try await text in AIClient.stream(action.prompt(text: input, language: target)) {
                     guard !Task.isCancelled else { return }
                     if !started {
                         started = true
@@ -146,6 +168,7 @@ final class PopupModel: ObservableObject {
 
     func changeLanguage(_ lang: String) {
         language = lang
+        resultLanguage = lang
         Settings.shared.targetLanguage = lang
         history.removeAll()
         run(.translate)
@@ -303,7 +326,7 @@ struct PopupView: View {
                         .textSelection(.enabled)
                 }
                 Divider().opacity(0.6)
-                readerColumn(title: "\(flag(for: model.language))  \(model.language)") {
+                readerColumn(title: "\(flag(for: model.resultLanguage))  \(model.resultLanguage)") {
                     if let error = model.error {
                         errorBox(error)
                     } else if model.result.isEmpty {
@@ -376,8 +399,8 @@ struct PopupView: View {
                 }
             } label: {
                 HStack(spacing: 5) {
-                    Text(flag(for: model.language))
-                    Text(model.language)
+                    Text(flag(for: model.resultLanguage))
+                    Text(model.resultLanguage)
                     Image(systemName: "chevron.down").font(.system(size: 8, weight: .bold))
                 }
                 .font(.system(size: 12, weight: .semibold))
