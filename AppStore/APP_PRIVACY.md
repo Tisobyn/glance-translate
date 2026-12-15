@@ -15,6 +15,8 @@ Answer **None** to every question (violence, sexual content, profanity, horror, 
 Answer **No** to unrestricted web access and user-generated content.
 Result: **4+**.
 
+Apple added new age rating questions. They must be answered by **12 January 2027**. Answer "None" or "No" to the new ones too.
+
 ## Other fields
 
 | Field | Value |
