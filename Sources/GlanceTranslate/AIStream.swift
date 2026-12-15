@@ -18,6 +18,7 @@ extension AIClient {
                     case .gemini: try await streamGemini(prompt, key: key, model: s.currentModel, emit: emit)
                     case .claude: try await streamClaude(prompt, key: key, model: s.currentModel, emit: emit)
                     case .apple: try await streamApple(prompt, emit: emit)
+                    case .appleTranslate: throw AIError.api("Apple Translation only translates. Pick an AI provider to rewrite text.")
                     case .local: try await streamLocal(prompt, baseURL: s.localBaseURL, model: s.currentModel, emit: emit)
                     case .openai: try await streamLocal(prompt, baseURL: openAIBaseURL, model: s.currentModel, key: key, emit: emit)
                     }

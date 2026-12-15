@@ -211,6 +211,7 @@ private struct AIPane: View {
                 switch settings.provider {
                 case .gemini, .claude, .openai: CloudSetup(provider: settings.provider).id(settings.provider)
                 case .apple: AppleSetup()
+                case .appleTranslate: AppleTranslationSetup()
                 case .local: LocalSetup()
                 }
             }
@@ -233,6 +234,7 @@ private struct ProviderCard: View {
         case .gemini: return "sparkle"
         case .claude: return "asterisk"
         case .apple: return "apple.logo"
+        case .appleTranslate: return "translate"
         case .local: return "desktopcomputer"
         case .openai: return "circle.hexagongrid.fill"
         }
@@ -242,6 +244,7 @@ private struct ProviderCard: View {
         case .gemini: return .blue
         case .claude: return .orange
         case .apple: return .pink
+        case .appleTranslate: return .indigo
         case .local: return .green
         case .openai: return .teal
         }
@@ -251,6 +254,7 @@ private struct ProviderCard: View {
         case .gemini: return "Google cloud · needs API key"
         case .claude: return "Anthropic cloud · needs API key"
         case .apple: return "On this Mac · private · offline"
+        case .appleTranslate: return "On this Mac · no setup · translate only"
         case .local: return "Ollama or LM Studio · private"
         case .openai: return "OpenAI cloud · needs API key"
         }
@@ -271,7 +275,7 @@ private struct ProviderCard: View {
                         case .gemini: Badge(text: "FREE + $", color: .green)
                         case .claude: Badge(text: "$", color: .orange)
                         case .openai: Badge(text: "$", color: .orange)
-                        case .apple, .local: Badge(text: "FREE", color: .green)
+                        case .apple, .appleTranslate, .local: Badge(text: "FREE", color: .green)
                         }
                     }
                     Text(tagline).font(.system(size: 11)).foregroundStyle(.secondary)
@@ -472,6 +476,25 @@ private struct AppleSetup: View {
     }
 }
 
+private struct AppleTranslationSetup: View {
+    var body: some View {
+        let supported = AppleTranslation.isSupported
+        HStack(spacing: 10) {
+            Image(systemName: supported ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+                .font(.system(size: 18))
+                .foregroundStyle(supported ? .green : .orange)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(supported ? "Apple Translation is ready" : "Apple Translation needs macOS 15 or later.")
+                    .font(.system(size: 13, weight: .medium))
+                Text("No key, no account. The first time you use a language, macOS asks to download it. "
+                     + "It only translates: Shorter, Formal and the other rewrite buttons need an AI provider.")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
 private struct LocalSetup: View {
     @ObservedObject var settings = Settings.shared
     @State private var models: [String] = []
@@ -590,8 +613,14 @@ private struct TestConnectionRow: View {
         status = .running
         let start = Date()
         do {
-            let prompt = PromptAction.translate.prompt(text: "Hello! How are you today?", language: settings.targetLanguage)
-            let text = try await AIClient.generate(prompt)
+            let text: String
+            if settings.provider == .appleTranslate {
+                let target = settings.targetLanguage == "English" ? "Spanish" : settings.targetLanguage
+                text = try await AppleTranslation.translate("Hello! How are you today?", to: target)
+            } else {
+                let prompt = PromptAction.translate.prompt(text: "Hello! How are you today?", language: settings.targetLanguage)
+                text = try await AIClient.generate(prompt)
+            }
             status = .ok(text: text.trimmingCharacters(in: .whitespacesAndNewlines),
                          seconds: Date().timeIntervalSince(start))
         } catch {
@@ -944,6 +973,17 @@ private struct GeneralPane: View {
                 }
                 Divider()
                 HStack(spacing: 12) {
+                    OptionIcon(icon: "viewfinder", color: .blue)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Translate a screenshot").font(.system(size: 13, weight: .medium))
+                        Text("Press the keys, drag a box around any text on the screen (images, videos, PDFs). Needs Screen Recording permission.")
+                            .font(.system(size: 11)).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    ShortcutRecorder(shortcut: $settings.screenshotShortcut, manager: .screenshot)
+                }
+                Divider()
+                HStack(spacing: 12) {
                     OptionIcon(icon: "contextualmenu.and.cursorarrow", color: .green)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Right-click menu").font(.system(size: 13, weight: .medium))
@@ -1138,6 +1178,7 @@ private struct OptionRow: View {
 /// Click, then press a key combination to set the global shortcut.
 struct ShortcutRecorder: View {
     @Binding var shortcut: Shortcut
+    var manager: HotKeyManager = .shared
     @State private var recording = false
     @State private var monitor: Any?
     @State private var hint: String?
@@ -1181,7 +1222,7 @@ struct ShortcutRecorder: View {
     private func start() {
         hint = nil
         recording = true
-        HotKeyManager.shared.unregister() // so the old shortcut doesn't fire while recording
+        manager.unregister() // so the old shortcut doesn't fire while recording
         monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
             if event.keyCode == UInt16(kVK_Escape) { stop(); return nil }
             if let new = Shortcut(event: event) {
@@ -1198,7 +1239,7 @@ struct ShortcutRecorder: View {
         if let monitor { NSEvent.removeMonitor(monitor) }
         monitor = nil
         recording = false
-        HotKeyManager.shared.register(shortcut)
+        manager.register(shortcut)
     }
 }
 

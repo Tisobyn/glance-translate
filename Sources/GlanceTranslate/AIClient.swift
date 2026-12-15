@@ -35,6 +35,7 @@ enum AIClient {
         case .gemini: return try await gemini(prompt, key: key, model: s.currentModel)
         case .claude: return try await claude(prompt, key: key, model: s.currentModel)
         case .apple: return try await apple(prompt)
+        case .appleTranslate: throw AIError.api("Apple Translation only translates. Pick an AI provider to rewrite text.")
         case .local: return try await local(prompt, baseURL: s.localBaseURL, model: s.currentModel)
         case .openai: return try await local(prompt, baseURL: openAIBaseURL, model: s.currentModel, key: key)
         }

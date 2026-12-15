@@ -6,6 +6,7 @@ import SwiftUI
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem!
     private var translateItem: NSMenuItem!
+    private var screenshotItem: NSMenuItem!
     private var updateItem: NSMenuItem!
     private let popup = PopupController()
     private let triggers = SelectionTriggers()
@@ -32,6 +33,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .sink { [weak self] shortcut in
                 HotKeyManager.shared.register(shortcut)
                 self?.translateItem.title = "Translate Selection  \(shortcut.display)"
+            }
+            .store(in: &cancellables)
+
+        HotKeyManager.screenshot.onPress = { [weak self] in
+            MainActor.assumeIsolated { self?.translateScreenshot() }
+        }
+        Settings.shared.$screenshotShortcut
+            .sink { [weak self] shortcut in
+                HotKeyManager.screenshot.register(shortcut)
+                self?.screenshotItem.title = "Translate Screenshot  \(shortcut.display)"
             }
             .store(in: &cancellables)
 
@@ -79,6 +90,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         translateItem = NSMenuItem(title: "Translate Selection", action: #selector(menuTranslate), keyEquivalent: "")
         translateItem.target = self
         menu.addItem(translateItem)
+        screenshotItem = NSMenuItem(title: "Translate Screenshot", action: #selector(menuScreenshot), keyEquivalent: "")
+        screenshotItem.target = self
+        menu.addItem(screenshotItem)
         menu.addItem(.separator())
         let settingsItem = NSMenuItem(title: "Settings…", action: #selector(openSettings as () -> Void), keyEquivalent: ",")
         settingsItem.target = self
@@ -162,6 +176,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func menuTranslate() {
         // Give the menu time to close so the previous app is focused again.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in self?.translateSelection() }
+    }
+
+    @objc private func menuScreenshot() {
+        // Let the menu close first so it isn't in the picture.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in self?.translateScreenshot() }
+    }
+
+    /// Drag a rectangle on the screen, read the text in it, translate it.
+    func translateScreenshot() {
+        guard readyToTranslate(needsAccessibility: false) else { return }
+        guard ScreenOCR.hasPermission() else {
+            ScreenOCR.requestPermission()
+            notice.show(title: "Allow Screen Recording",
+                        message: "Glance Translate needs it to read text from the screen. Turn it on, then quit and open the app again.",
+                        button: "Open Settings") { ScreenOCR.openPermissionSettings() }
+            return
+        }
+        Task {
+            do {
+                guard let text = try await ScreenOCR.readTextFromSelection() else { return } // Esc
+                popup.show(Selection(text: text, rect: nil), sourceApp: nil)
+            } catch {
+                notice.show(title: "Can't read the screen", message: error.localizedDescription, button: "OK") {}
+            }
+        }
     }
 
     func translateSelection() {

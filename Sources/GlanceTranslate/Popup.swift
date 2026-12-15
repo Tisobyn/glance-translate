@@ -152,7 +152,10 @@ final class PopupModel: ObservableObject {
         task = Task {
             do {
                 var started = false
-                for try await text in AIClient.stream(action.prompt(text: input, language: target)) {
+                let stream = Settings.shared.provider == .appleTranslate
+                    ? AppleTranslation.stream(input, to: target)
+                    : AIClient.stream(action.prompt(text: input, language: target))
+                for try await text in stream {
                     guard !Task.isCancelled else { return }
                     if !started {
                         started = true
@@ -493,13 +496,18 @@ struct PopupView: View {
         .background(RoundedRectangle(cornerRadius: 8).fill(Color.orange.opacity(0.1)))
     }
 
-    private var chips: some View {
-        HStack(spacing: 6) {
-            ForEach(PromptAction.allCases.filter { $0 != .translate }) { action in
-                ChipButton(title: action.title, systemName: action.icon) { model.run(action) }
+    @ViewBuilder private var chips: some View {
+        if Settings.shared.provider.canRewrite {
+            HStack(spacing: 6) {
+                ForEach(PromptAction.allCases.filter { $0 != .translate }) { action in
+                    ChipButton(title: action.title, systemName: action.icon) { model.run(action) }
+                }
             }
+            .disabled(model.isLoading)
+        } else {
+            // Apple Translation can't rewrite. Point to the providers that can.
+            ChipButton(title: "Rewrite with AI…", systemName: "sparkles") { model.onOpenSettings() }
         }
-        .disabled(model.isLoading)
     }
 
     private var footer: some View {
