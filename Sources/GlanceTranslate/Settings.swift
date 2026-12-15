@@ -180,6 +180,8 @@ final class Settings: ObservableObject {
     @Published var doubleCopy: Bool { didSet { d.set(doubleCopy, forKey: "doubleCopy") } }
     /// Show a small Translate button after selecting text with the mouse.
     @Published var selectionButton: Bool { didSet { d.set(selectionButton, forKey: "selectionButton") } }
+    /// Keep past translations on this Mac (see HistoryStore).
+    @Published var saveHistory: Bool { didSet { d.set(saveHistory, forKey: "saveHistory") } }
     @Published var geminiModel: String { didSet { d.set(geminiModel, forKey: "geminiModel") } }
     @Published var claudeModel: String { didSet { d.set(claudeModel, forKey: "claudeModel") } }
     @Published var localBaseURL: String { didSet { d.set(localBaseURL, forKey: "localBaseURL") } }
@@ -206,6 +208,7 @@ final class Settings: ObservableObject {
         shortcut = d.data(forKey: "shortcut").flatMap { try? JSONDecoder().decode(Shortcut.self, from: $0) } ?? .optT
         doubleCopy = d.object(forKey: "doubleCopy") as? Bool ?? true
         selectionButton = d.object(forKey: "selectionButton") as? Bool ?? true
+        saveHistory = d.object(forKey: "saveHistory") as? Bool ?? true
         let savedGemini = d.string(forKey: "geminiModel")
         // Old builds defaulted to an alias; move those users to the new default.
         geminiModel = (savedGemini == nil || savedGemini == "gemini-flash-latest")

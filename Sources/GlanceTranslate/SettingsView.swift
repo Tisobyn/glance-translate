@@ -6,7 +6,7 @@ import SwiftUI
 // MARK: - Shell
 
 enum SettingsPane: String, CaseIterable, Identifiable {
-    case ai, languages, prompts, general
+    case ai, languages, prompts, history, general
     var id: String { rawValue }
 
     var title: String {
@@ -14,6 +14,7 @@ enum SettingsPane: String, CaseIterable, Identifiable {
         case .ai: return "AI Provider"
         case .languages: return "Languages"
         case .prompts: return "Prompts"
+        case .history: return "History"
         case .general: return "General"
         }
     }
@@ -23,6 +24,7 @@ enum SettingsPane: String, CaseIterable, Identifiable {
         case .ai: return "sparkles"
         case .languages: return "globe"
         case .prompts: return "text.quote"
+        case .history: return "clock.arrow.circlepath"
         case .general: return "gearshape"
         }
     }
@@ -32,6 +34,7 @@ enum SettingsPane: String, CaseIterable, Identifiable {
         case .ai: return .purple
         case .languages: return .blue
         case .prompts: return .orange
+        case .history: return .teal
         case .general: return .gray
         }
     }
@@ -61,6 +64,7 @@ struct SettingsView: View {
                     case .ai: AIPane()
                     case .languages: LanguagesPane()
                     case .prompts: PromptsPane()
+                    case .history: HistoryPane()
                     case .general: GeneralPane()
                     }
                 }
@@ -678,6 +682,106 @@ private struct LanguageTile: View {
 }
 
 // MARK: - Prompts pane
+
+private struct HistoryPane: View {
+    @ObservedObject var settings = Settings.shared
+    @ObservedObject var store = HistoryStore.shared
+    @State private var search = ""
+    @State private var confirmClear = false
+
+    private var shown: [HistoryEntry] {
+        let q = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else { return store.entries }
+        return store.entries.filter {
+            $0.source.localizedCaseInsensitiveContains(q) || $0.result.localizedCaseInsensitiveContains(q)
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            PaneHeader(title: "History", subtitle: "Your last \(HistoryStore.maxEntries) translations, saved on this Mac.")
+
+            Card {
+                OptionRow(icon: "clock.arrow.circlepath", color: .teal,
+                          title: "Save translation history",
+                          detail: "Kept only on this Mac in a private file. Never sent anywhere. Turn off to stop saving.",
+                          isOn: $settings.saveHistory)
+            }
+
+            if store.entries.isEmpty {
+                Card {
+                    Text(settings.saveHistory ? "Nothing here yet. Translations you make will show up here."
+                                              : "History is off. Turn it on to keep your translations.")
+                        .font(.system(size: 12))
+                        .foregroundStyle(.secondary)
+                }
+            } else {
+                HStack(spacing: 8) {
+                    TextField("Search", text: $search)
+                        .textFieldStyle(.roundedBorder)
+                    Button("Clear All…", role: .destructive) { confirmClear = true }
+                }
+                .padding(.bottom, 12)
+                .confirmationDialog("Delete all saved translations?", isPresented: $confirmClear) {
+                    Button("Delete All", role: .destructive) { store.clear() }
+                }
+
+                if shown.isEmpty {
+                    Text("No matches.").font(.system(size: 12)).foregroundStyle(.secondary)
+                } else {
+                    LazyVStack(spacing: 8) {
+                        ForEach(shown) { entry in HistoryRow(entry: entry) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private struct HistoryRow: View {
+    let entry: HistoryEntry
+    @State private var hover = false
+    @State private var copied = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                Text("\(flag(for: entry.language))  \(entry.language)")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(Color.accentColor)
+                Text(entry.date, style: .relative)
+                    .font(.system(size: 11))
+                    .foregroundStyle(.tertiary)
+                + Text(" ago").font(.system(size: 11)).foregroundStyle(.tertiary)
+                Spacer()
+                IconButton(systemName: copied ? "checkmark" : "doc.on.doc", help: "Copy translation") {
+                    RichText.write(entry.result, to: NSPasteboard.general)
+                    copied = true
+                    Task { try? await Task.sleep(nanoseconds: 1_200_000_000); copied = false }
+                }
+                IconButton(systemName: "arrow.up.forward.square", help: "Open in popup") {
+                    HistoryStore.shared.onOpen(entry)
+                }
+                IconButton(systemName: "trash", help: "Delete") {
+                    HistoryStore.shared.delete(id: entry.id)
+                }
+            }
+            Text(RichText.display(entry.source))
+                .font(.system(size: 12))
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+            Text(RichText.display(entry.result))
+                .font(.system(size: 13))
+                .lineLimit(3)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 10).fill(Color(nsColor: .controlBackgroundColor)))
+        .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Color.primary.opacity(hover ? 0.18 : 0.08)))
+        .onHover { hover = $0 }
+        .textSelection(.enabled)
+    }
+}
 
 private struct PromptsPane: View {
     @ObservedObject var settings = Settings.shared

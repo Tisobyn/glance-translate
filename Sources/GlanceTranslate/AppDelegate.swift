@@ -17,6 +17,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         setupMenu()
         setupMainMenu()
         popup.onOpenSettings = { [weak self] in self?.openSettings() }
+        HistoryStore.shared.onOpen = { [weak self] entry in
+            self?.popup.show(Selection(text: entry.source, rect: nil), sourceApp: nil, saved: entry)
+        }
 
         // Right-click → Services → "Translate with Glance Translate" (works in browsers too).
         NSApp.servicesProvider = self
@@ -80,6 +83,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let settingsItem = NSMenuItem(title: "Settings…", action: #selector(openSettings as () -> Void), keyEquivalent: ",")
         settingsItem.target = self
         menu.addItem(settingsItem)
+        let historyItem = NSMenuItem(title: "History…", action: #selector(openHistory), keyEquivalent: "")
+        historyItem.target = self
+        menu.addItem(historyItem)
         updateItem = NSMenuItem(title: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "")
         updateItem.target = self
         menu.addItem(updateItem)
@@ -140,6 +146,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             notice.show(title: "Can't translate this", message: error.localizedDescription, button: "OK") {}
             return true
         }
+    }
+
+    @objc private func openHistory() {
+        openSettings(pane: .history)
     }
 
     @objc private func checkForUpdates() {
