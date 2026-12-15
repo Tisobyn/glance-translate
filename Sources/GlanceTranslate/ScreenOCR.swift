@@ -16,13 +16,29 @@ enum ScreenOCR {
         }
     }
 
-    /// Lets the user drag a rectangle, then returns the text in it. nil if they pressed Esc.
-    static func readTextFromSelection() async throws -> String? {
+    /// Lets the user drag a rectangle, then returns a picture of it. nil if they pressed Esc.
+    static func selectImage() async throws -> CGImage? {
         guard let (rect, screen) = await RegionPicker().pick() else { return nil }
         // Give the overlay a moment to disappear so it isn't in the picture.
         try? await Task.sleep(nanoseconds: 150_000_000)
-        let image = try await capture(rect, on: screen)
-        return try await recognize(image)
+        return try await capture(rect, on: screen)
+    }
+
+    /// The first text reading after launch is slow (the system loads its models). Do it early, quietly.
+    static func warmUp() {
+        Task.detached(priority: .background) {
+            let size = 64
+            guard let context = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
+                                          space: CGColorSpaceCreateDeviceRGB(),
+                                          bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return }
+            context.setFillColor(CGColor(gray: 1, alpha: 1))
+            context.fill(CGRect(x: 0, y: 0, width: size, height: size))
+            guard let image = context.makeImage() else { return }
+            let request = VNRecognizeTextRequest()
+            request.recognitionLevel = .accurate
+            request.automaticallyDetectsLanguage = true
+            try? VNImageRequestHandler(cgImage: image).perform([request])
+        }
     }
 
     // MARK: Capture

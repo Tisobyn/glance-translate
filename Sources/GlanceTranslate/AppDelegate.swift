@@ -58,6 +58,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
         triggers.start()
+        ScreenOCR.warmUp()
 
         Updater.shared.onAvailable = { [weak self] release in
             self?.updateItem.title = "Update to \(release.version)…"
@@ -194,11 +195,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
         Task {
+            var popupShown = false
             do {
-                guard let text = try await ScreenOCR.readTextFromSelection() else { return } // Esc
-                popup.show(Selection(text: text, rect: nil), sourceApp: nil)
+                guard let image = try await ScreenOCR.selectImage() else { return } // Esc
+                popup.showReading() // right away, with a loader
+                popupShown = true
+                let text = try await ScreenOCR.recognize(image)
+                popup.finishReading(text)
             } catch {
-                notice.show(title: "Can't read the screen", message: error.localizedDescription, button: "OK") {}
+                if popupShown {
+                    popup.failReading(error.localizedDescription)
+                } else {
+                    notice.show(title: "Can't read the screen", message: error.localizedDescription, button: "OK") {}
+                }
             }
         }
     }

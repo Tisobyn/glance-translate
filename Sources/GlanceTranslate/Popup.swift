@@ -182,6 +182,15 @@ final class PopupModel: ObservableObject {
         }
     }
 
+    /// Waiting for the text of a screenshot to be read.
+    func startReading() {
+        canReplace = false
+        result = ""
+        isLoading = true
+        waitingForFirstChunk = true
+        error = nil
+    }
+
     /// Translates text (or a file's text) that was dropped on the popup.
     func drop(_ text: String) {
         task?.cancel()
@@ -820,7 +829,8 @@ final class PopupController {
     private var didDrop = false
 
     /// `saved`: show this saved translation instead of translating again.
-    func show(_ selection: Selection, sourceApp: NSRunningApplication?, saved: HistoryEntry? = nil) {
+    /// `reading`: the text is not known yet (screenshot). Show the popup with a loader; `finishReading` fills it in.
+    func show(_ selection: Selection, sourceApp: NSRunningApplication?, saved: HistoryEntry? = nil, reading: Bool = false) {
         close()
         anchor = selection.rect ?? CGRect(origin: NSEvent.mouseLocation, size: .zero)
         // Some apps (e.g. Arc) report odd selection bounds, so fall back to the mouse's screen.
@@ -931,8 +941,16 @@ final class PopupController {
             ctx.duration = 0.12
             panel.animator().alphaValue = 1
         }
-        model.run(.translate)
+        if reading { model.startReading() } else { model.run(.translate) }
     }
+
+    /// Screenshot taken: open the popup at once, while the text is still being read.
+    func showReading() { show(Selection(text: "", rect: nil), sourceApp: nil, reading: true) }
+
+    /// The text was read: translate it.
+    func finishReading(_ text: String) { model?.drop(text) }
+
+    func failReading(_ message: String) { model?.showDropError(message) }
 
     private var dragPasteboardChanged: Bool {
         let drag = NSPasteboard(name: .drag)
