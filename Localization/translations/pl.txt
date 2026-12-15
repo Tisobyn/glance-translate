@@ -246,3 +246,5 @@
 246|Zezwól
 247|Nie zezwalaj
 248|Nic nie wysłano. %@ nie ma zgody na otrzymywanie Twojego tekstu.
+249|Zamknij (Esc)
+250|Glance Translate %@

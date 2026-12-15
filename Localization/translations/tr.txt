@@ -246,3 +246,5 @@
 246|İzin Ver
 247|İzin Verme
 248|Hiçbir şey gönderilmedi. %@ metninizi almak için izinli değil.
+249|Kapat (Esc)
+250|Glance Translate %@

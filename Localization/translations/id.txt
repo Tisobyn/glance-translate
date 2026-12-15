@@ -246,3 +246,5 @@
 246|Izinkan
 247|Jangan Izinkan
 248|Tidak ada yang dikirim. %@ tidak diizinkan menerima teks Anda.
+249|Tutup (Esc)
+250|Glance Translate %@

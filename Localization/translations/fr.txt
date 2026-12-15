@@ -246,3 +246,5 @@
 246|Autoriser
 247|Ne pas autoriser
 248|Rien n'a été envoyé. %@ n'est pas autorisé à recevoir votre texte.
+249|Fermer (Échap)
+250|Glance Translate %@

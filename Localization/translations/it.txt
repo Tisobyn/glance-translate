@@ -246,3 +246,5 @@
 246|Consenti
 247|Non consentire
 248|Non è stato inviato nulla. %@ non può ricevere il tuo testo.
+249|Chiudi (Esc)
+250|Glance Translate %@

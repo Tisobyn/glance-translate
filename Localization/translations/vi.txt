@@ -246,3 +246,5 @@
 246|Cho phép
 247|Không cho phép
 248|Chưa gửi gì cả. %@ không được phép nhận văn bản của bạn.
+249|Đóng (Esc)
+250|Glance Translate %@

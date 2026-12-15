@@ -246,3 +246,5 @@
 246|Permite
 247|Nu permite
 248|Nu s-a trimis nimic. %@ nu are voie să primească textul tău.
+249|Închide (Esc)
+250|Glance Translate %@

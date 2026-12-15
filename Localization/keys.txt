@@ -246,3 +246,5 @@
 246|Allow
 247|Don't Allow
 248|Nothing was sent. %@ is not allowed to receive your text.
+249|Close (Esc)
+250|Glance Translate %@

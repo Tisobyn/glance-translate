@@ -246,3 +246,5 @@
 246|Engedélyezés
 247|Tiltás
 248|Nem lett elküldve semmi. A(z) %@ nem kaphatja meg a szöveget.
+249|Bezárás (Esc)
+250|Glance Translate %@

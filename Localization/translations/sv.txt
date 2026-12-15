@@ -246,3 +246,5 @@
 246|Tillåt
 247|Tillåt inte
 248|Inget skickades. %@ får inte ta emot din text.
+249|Stäng (Esc)
+250|Glance Translate %@

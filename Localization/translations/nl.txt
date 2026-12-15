@@ -246,3 +246,5 @@
 246|Sta toe
 247|Sta niet toe
 248|Er is niets verzonden. %@ mag je tekst niet ontvangen.
+249|Sluiten (Esc)
+250|Glance Translate %@

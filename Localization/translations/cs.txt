@@ -246,3 +246,5 @@
 246|Povolit
 247|Nepovolit
 248|Nic nebylo odesláno. Služba %@ nemá povoleno přijímat váš text.
+249|Zavřít (Esc)
+250|Glance Translate %@
