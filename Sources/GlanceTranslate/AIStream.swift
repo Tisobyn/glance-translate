@@ -121,6 +121,8 @@ extension AIClient {
             for try await snapshot in session.streamResponse(to: prompt) {
                 try Task.checkCancellation()
                 last = snapshot.content // full text so far
+                // The small model can fall into a loop on some languages. Stop it and cut the loop.
+                if let clean = trimmingRunaway(last) { last = clean; emit(last); break }
                 emit(last)
             }
             if last.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { throw AIError.empty }
@@ -128,6 +130,19 @@ extension AIClient {
         }
         #endif
         throw AIError.empty
+    }
+
+    /// Returns the text without its repeating tail if the model is looping, else nil.
+    private static func trimmingRunaway(_ text: String) -> String? {
+        let words = text.split(whereSeparator: { $0.isWhitespace })
+        guard words.count >= 16 else { return nil }
+        let tail = words.suffix(12)
+        guard Set(tail.map { $0.lowercased() }).count <= 2 else { return nil }
+        // Keep the text up to where the repeated words begin.
+        let loop = Set(tail.map { $0.lowercased() })
+        var keep = words.count
+        while keep > 0, loop.contains(words[keep - 1].lowercased()) { keep -= 1 }
+        return words.prefix(keep).joined(separator: " ")
     }
 
     // MARK: Local server (OpenAI-compatible SSE)

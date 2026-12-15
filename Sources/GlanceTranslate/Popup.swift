@@ -224,6 +224,13 @@ final class PopupModel: ObservableObject {
 
     func cancel() { task?.cancel() }
 
+    /// Stops a running translation and keeps what has arrived so far.
+    func stop() {
+        task?.cancel()
+        isLoading = false
+        waitingForFirstChunk = false
+    }
+
     // MARK: Sizing rules
 
     /// Compact popup width grows with the amount of text.
@@ -503,8 +510,11 @@ struct PopupView: View {
                 IconButton(systemName: model.showOriginal ? "doc.text.fill" : "doc.text",
                            help: "Show original text") { model.showOriginal.toggle() }
             }
-            IconButton(systemName: "arrow.clockwise", help: "Translate again") { model.run(.translate) }
-                .disabled(model.isLoading)
+            if model.isLoading {
+                IconButton(systemName: "stop.fill", help: "Stop") { model.stop() }
+            } else {
+                IconButton(systemName: "arrow.clockwise", help: "Translate again") { model.run(.translate) }
+            }
 
             if !model.result.isEmpty {
                 Text("\(RichText.plain(model.result).count) characters")
