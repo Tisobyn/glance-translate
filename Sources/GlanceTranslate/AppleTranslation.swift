@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 import Translation
 
-/// Apple's built-in translation (macOS 15+): on this Mac, free, no key.
+/// Apple's built-in translation (macOS 15+): on this Mac, free, no key. It is not an AI model.
 /// It only translates. It can't rewrite text (shorter, formal…), so those buttons are hidden for it.
 enum AppleTranslation {
     static var isSupported: Bool {
@@ -23,6 +23,8 @@ enum AppleTranslation {
     ]
 
     static func code(for language: String) -> String? { codes[language] }
+
+    static let languageSettingsURL = URL(string: "x-apple.systempreferences:com.apple.Localization-Settings.extension")!
 
     /// Streams the translation: each value is the whole text so far.
     static func stream(_ text: String, to language: String) -> AsyncThrowingStream<String, Error> {
@@ -53,8 +55,8 @@ enum AppleTranslation {
 // MARK: - Hidden host for the system translation session
 
 /// Apple only hands out a translation session to a SwiftUI view (`.translationTask`), so we keep a
-/// tiny invisible window with one. If a language still has to be downloaded, the window is shown
-/// so the system's download sheet can appear.
+/// small window with one. It stays invisible while translating. It is shown only when the user
+/// downloads languages, so the system's download sheet has a place to appear.
 @available(macOS 15.0, *)
 @MainActor
 private final class TranslationHostModel: ObservableObject {
@@ -67,20 +69,19 @@ private struct TranslationHostView: View {
     @ObservedObject var model: TranslationHostModel
 
     var body: some View {
-        // Only seen when a language must be downloaded: the system sheet opens on top of this.
         VStack(spacing: 8) {
             Image(systemName: "character.bubble").font(.system(size: 28)).foregroundStyle(.secondary)
             Text("Getting Apple Translation ready…").font(.system(size: 13)).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .translationTask(model.configuration) { session in
-                let job = await MainActor.run { () -> ((TranslationSession) async -> Void)? in
-                    let j = model.job
-                    model.job = nil
-                    return j
-                }
-                await job?(session)
+        .translationTask(model.configuration) { session in
+            let job = await MainActor.run { () -> ((TranslationSession) async -> Void)? in
+                let j = model.job
+                model.job = nil
+                return j
             }
+            await job?(session)
+        }
     }
 }
 
@@ -93,6 +94,8 @@ final class TranslationHost {
     private var window: NSWindow?
     /// Lets us end a job that never started when a newer one replaces it.
     private var cancelPending: (() -> Void)?
+
+    // MARK: Translate
 
     func translate(_ text: String, to targetName: String, emit: @escaping (String) -> Void) async throws {
         guard let targetCode = AppleTranslation.code(for: targetName) else {
@@ -110,8 +113,15 @@ final class TranslationHost {
         } else {
             status = (try? await availability.status(for: text, to: target)) ?? .supported
         }
-        if status == .unsupported {
+        switch status {
+        case .unsupported:
             throw AIError.api("Apple Translation can't translate this text into \(targetName). Choose another provider in Settings.")
+        case .supported:
+            // Not downloaded. We never start a download by ourselves: the user picks languages in Settings.
+            throw AIError.api("The languages for this translation are not downloaded yet. "
+                              + "Open Settings → Translation → Apple Translation and download them.")
+        default:
+            break
         }
 
         // Keep the line breaks. Empty lines stay empty and are not sent.
@@ -130,8 +140,29 @@ final class TranslationHost {
             }.joined(separator: "\n")
         }
 
-        // A language that is not downloaded yet needs the window, so the system can ask to download it.
-        showWindow(visible: status == .supported)
+        try await run(source: source, target: target, visible: false) { session in
+            for try await response in session.translate(batch: requests) {
+                guard let id = response.clientIdentifier.flatMap(Int.init) else { continue }
+                done[id] = response.targetText
+                emit(render())
+            }
+        }
+    }
+
+    // MARK: Download
+
+    /// Downloads the languages for a pair. The system shows its own download sheet.
+    func download(from source: Locale.Language, to target: Locale.Language) async throws {
+        try await run(source: source, target: target, visible: true) { session in
+            try await session.prepareTranslation()
+        }
+    }
+
+    // MARK: Session plumbing
+
+    private func run(source: Locale.Language?, target: Locale.Language, visible: Bool,
+                     work: @escaping (TranslationSession) async throws -> Void) async throws {
+        showWindow(visible: visible)
         defer { hideWindow() }
 
         try await withTaskCancellationHandler {
@@ -146,11 +177,7 @@ final class TranslationHost {
                 cancelPending = { finish(CancellationError()) }
                 model.job = { session in
                     do {
-                        for try await response in session.translate(batch: requests) {
-                            guard let id = response.clientIdentifier.flatMap(Int.init) else { continue }
-                            done[id] = response.targetText
-                            emit(render())
-                        }
+                        try await work(session)
                         finish(nil)
                     } catch {
                         finish(error)
@@ -201,5 +228,71 @@ final class TranslationHost {
 
     private func hideWindow() {
         window?.orderOut(nil)
+    }
+}
+
+// MARK: - Which languages are on this Mac
+
+enum LanguageState: Equatable {
+    case downloaded, notDownloaded, unavailable
+}
+
+/// What the Settings screen shows: the state of every language, and downloading.
+/// macOS has no way for an app to delete a language, so removing is done in System Settings.
+@MainActor
+final class TranslationLanguages: ObservableObject {
+    static let shared = TranslationLanguages()
+
+    /// nil until the first check finishes.
+    @Published private(set) var states: [String: LanguageState]?
+    /// Languages waiting for or in the middle of a download.
+    @Published private(set) var downloading: [String] = []
+    @Published var message: String?
+
+    /// English is the pivot: a language counts as downloaded when English → it works.
+    /// For English itself we look at Spanish → English.
+    private static let pivot = "English"
+    private static let pivotPartner = "Spanish"
+
+    func refresh() async {
+        guard #available(macOS 15.0, *) else {
+            states = Dictionary(uniqueKeysWithValues: languages.map { ($0.name, LanguageState.unavailable) })
+            return
+        }
+        let availability = LanguageAvailability()
+        var result: [String: LanguageState] = [:]
+        for language in languages {
+            guard let code = AppleTranslation.code(for: language.name) else { result[language.name] = .unavailable; continue }
+            let partner = language.name == Self.pivot ? Self.pivotPartner : Self.pivot
+            let from = Locale.Language(identifier: AppleTranslation.code(for: partner)!)
+            switch await availability.status(from: from, to: Locale.Language(identifier: code)) {
+            case .installed: result[language.name] = .downloaded
+            case .supported: result[language.name] = .notDownloaded
+            default: result[language.name] = .unavailable
+            }
+        }
+        states = result
+    }
+
+    /// Downloads the chosen languages one after another. Each one opens the system download sheet.
+    func download(_ names: [String]) async {
+        guard #available(macOS 15.0, *), downloading.isEmpty else { return }
+        downloading = names
+        message = nil
+        for name in names {
+            guard let code = AppleTranslation.code(for: name) else { continue }
+            let partner = name == Self.pivot ? Self.pivotPartner : Self.pivot
+            do {
+                try await TranslationHost.shared.download(
+                    from: Locale.Language(identifier: AppleTranslation.code(for: partner)!),
+                    to: Locale.Language(identifier: code))
+            } catch {
+                if !(error is CancellationError) { message = "Could not download \(name): \(error.localizedDescription)" }
+                break
+            }
+            downloading.removeAll { $0 == name }
+        }
+        downloading = []
+        await refresh()
     }
 }

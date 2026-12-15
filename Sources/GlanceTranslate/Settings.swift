@@ -175,7 +175,17 @@ final class Settings: ObservableObject {
     static let shared = Settings()
     private let d = UserDefaults.standard
 
-    @Published var provider: Provider { didSet { d.set(provider.rawValue, forKey: "provider") } }
+    @Published var provider: Provider {
+        didSet {
+            d.set(provider.rawValue, forKey: "provider")
+            if provider != .appleTranslate { d.set(provider.rawValue, forKey: "lastAIProvider") }
+        }
+    }
+    /// The AI provider to go back to when you switch from Apple Translation to an AI model.
+    var lastAIProvider: Provider {
+        Provider(rawValue: d.string(forKey: "lastAIProvider") ?? "").flatMap { $0 == .appleTranslate ? nil : $0 }
+            ?? (AIClient.appleSupported() ? .apple : .gemini)
+    }
     @Published var targetLanguage: String {
         didSet {
             d.set(targetLanguage, forKey: "targetLanguage")

@@ -70,7 +70,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             UserDefaults.standard.set(true, forKey: "didFirstLaunch")
             if !TextIO.isTrusted(prompt: false) {
                 openSettings(pane: .general)
-            } else if !Settings.shared.isConfigured {
+            } else if !Settings.shared.isConfigured || Settings.shared.provider == .appleTranslate {
                 openSettings(pane: .ai)
             }
         }
