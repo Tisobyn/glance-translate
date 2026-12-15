@@ -1,0 +1,223 @@
+1|Add your %@ API key in Settings.
+2|The model returned no text.
+3|Apple Translation only translates. Pick an AI provider to rewrite text.
+4|This Mac does not support Apple Intelligence.
+5|Turn on Apple Intelligence in System Settings.
+6|The Apple model is still downloading. Try again soon.
+7|Apple Intelligence is not available right now.
+8|Apple Intelligence needs macOS 26 or later.
+9|Bad server URL.
+10|No models found on the local server. Run `ollama pull <model>` first.
+11|Can't reach the local server at %@. Is Ollama or LM Studio running?
+12|Claude declined to process this text.
+13|Translate Selection
+14|Translate Screenshot
+15|Update to %@…
+16|Settings…
+17|History…
+18|Check for Updates…
+19|Quit Glance Translate
+20|Edit
+21|Undo
+22|Redo
+23|Cut
+24|Copy
+25|Paste
+26|Select All
+27|Window
+28|Close
+29|Can't translate this
+30|OK
+31|Allow Screen Recording
+32|Glance Translate needs it to read text from the screen. Turn it on, then quit and open the app again.
+33|Open Settings
+34|Can't read the screen
+35|Allow Accessibility
+36|Glance Translate needs it to read the selected text.
+37|Set up an AI provider
+38|Choose a provider and add a key to start translating.
+39|Glance Translate Settings
+40|Apple Translation needs macOS 15 or later.
+41|Apple Translation doesn't support %@. Choose another provider in Settings.
+42|Apple Translation can't translate this text into %@. Choose another provider in Settings.
+43|The languages for this translation are not downloaded yet. Open Settings → Translation → Apple Translation and download them.
+44|Apple Translation
+45|Could not download %@: %@
+46|Getting Apple Translation ready…
+47|Can't read text from "%@".
+48|Not Now
+49|Translate
+50|Shorter
+51|Simpler
+52|Formal
+53|Casual
+54|Explain
+55|Original
+56|Smaller text
+57|Larger text
+58|Compact view
+59|Expand: side-by-side reader
+60|Rewrite with AI…
+61|Back to previous version
+62|Show original text
+63|Stop
+64|Translate again
+65|%lld characters
+66|Copied
+67|Recent
+68|All languages
+69|Try again
+70|Replace
+71|Drop text or a file to translate
+72|Paste over the selected text (⌘↩)
+73|Drag to resize
+74|Can't find the screen to capture.
+75|No text found in the selected area.
+76|Apple Intelligence (on-device)
+77|Apple Translation (on-device, translate only)
+78|Local model (Ollama / LM Studio)
+79|Local
+80|Apple on-device
+81|Local model
+82|Center of screen
+83|Next to selection
+84|Translation
+85|Languages
+86|Prompts
+87|History
+88|General
+89|%@ setup
+90|Google cloud · needs API key
+91|Anthropic cloud · needs API key
+92|On this Mac · private · offline
+93|On this Mac · no setup · translate only
+94|Ollama or LM Studio · private
+95|OpenAI cloud · needs API key
+96|(free) works with a free AI Studio key, within daily limits. ($) needs billing on.
+97|OpenAI is paid per use. Pick “Custom” to type any model ID.
+98|Claude is paid per use. Haiku is the cheapest and fastest.
+99|This doesn't look like a %@ key. They start with “%@”.
+100|Apple on-device model is ready
+101|Pick the languages you need, then download them. They work offline and stay on this Mac. Nothing is downloaded until you press Download. It translates only: for Shorter, Formal and the other rewrite buttons, use an AI model.
+102|Download selected (%lld)
+103|Downloading…
+104|To remove languages, open System Settings → General → Language & Region → Translation Languages. macOS does not let apps remove them.
+105|Server is running but has no models. Run `ollama pull gemma3`.
+106|Can't reach the server. Start Ollama or LM Studio, then press reload.
+107|Sends “Hello! How are you today?” to %@.
+108|Asking %@…
+109|Working · %.1fs
+110|No language matches “%@”.
+111|When text is already in %@
+112|Handy if you read two languages: select English to get %1$@, select %1$@ to get %2$@.
+113|Your last %lld translations, saved on this Mac.
+114|Nothing here yet. Translations you make will show up here.
+115|History is off. Turn it on to keep your translations.
+116|Accessibility access granted
+117|Accessibility access needed
+118|Version %@ is available
+119|Downloading update…
+120|Installing… the app will restart
+121|Checking…
+122|You have the latest version.
+123|You have %@.
+124|Replacing the app.
+125|Last checked %@.
+126|Not checked yet.
+127|click the Translate button
+128|press ⌘C twice
+129|press %@
+130|right-click → Services → Translate with Glance Translate
+131|Add ⌘, ⌥ or ⌃ to the key
+132|API key
+133|Get a %@ API key →
+134|Model
+135|Free tier
+136|Paid
+137|Custom model ID…
+138|Model ID
+139|Saved
+140|Saved on this Mac
+141|Change
+142|Remove
+143|Paste your %@ API key
+144|Cancel
+145|Save
+146|No key, no internet. Your text never leaves this Mac. Quality is lower than cloud models.
+147|Select all
+148|Clear
+149|Remove languages…
+150|Downloaded
+151|Not downloaded
+152|Not available
+153|Server
+154|First available
+155|Get Ollama →
+156|Test connection
+157|Not working
+158|Search languages
+159|Translate it into
+160|Search
+161|Clear All…
+162|Delete All
+163|No matches.
+164|Applies to all buttons.
+165|Reset to default
+166|Placeholders:
+167|One step left: allow Accessibility
+168|Glance Translate needs it to read the text you select and paste translations back. Click the button, then turn on Glance Translate in the list.
+169|Grant Access
+170|Keyboard shortcut
+171|Click the box and press the keys you want.
+172|Quick picks:
+173|Translate a screenshot
+174|Press the keys, drag a box around any text on the screen (images, videos, PDFs). Needs Screen Recording permission.
+175|Right-click menu
+176|Right-click selected text → Services → Translate with Glance Translate. Always on.
+177|Where the popup opens
+178|You can always drag the popup anywhere by its background.
+179|Open at login
+180|Lets the app read your selected text and paste the result back.
+181|Check for updates automatically
+182|Release Notes
+183|Install & Restart
+184|Check Now
+185|Press keys…
+186|Esc to cancel
+187|macOS removes languages in System Settings → General → Language & Region → Translation Languages
+188|Reload models from the server
+189|Choose how your text is translated.
+190|Not AI · on this Mac · free · translate only
+191|AI model
+192|Translate, rewrite, explain · pick a provider
+193|Check
+194|Pick the language you want to read. You can also switch it in the popup.
+195|Translate into
+196|Save translation history
+197|Kept only on this Mac in a private file. Never sent anywhere. Turn off to stop saving.
+198|Copy translation
+199|Open in popup
+200|The exact instructions sent to the AI. Edit them to change its style.
+201|Rules for every request
+202|Button prompts
+203|How to use the app, shortcut and permissions.
+204|How to translate
+205|Select text
+206|In any app — Safari, Chrome, Notes, Mail, PDFs…
+207|Start translating — any of these:
+208|Use the popup
+209|Shorter, Simpler, Formal… · ⌘↩ replaces the selected text · Esc closes.
+210|Ways to translate
+211|Translate button after selecting
+212|A small button appears next to selected text. Click it to translate.
+213|Press ⌘C twice
+214|Copy the text, then press ⌘C again quickly.
+215|Popup
+216|Startup
+217|Permissions
+218|Updates
+219|Download failed.
+220|The download has no app inside.
+221|The download is a different app.
+222|The download isn't signed like this app, so it wasn't installed.
+223|Translate with Glance Translate

@@ -10,9 +10,9 @@ enum AIError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .missingKey(let p): return "Add your \(p.title) API key in Settings."
+        case .missingKey(let p): return Lf("Add your %@ API key in Settings.", p.title)
         case .api(let msg): return msg
-        case .empty: return "The model returned no text."
+        case .empty: return L("The model returned no text.")
         }
     }
 }
@@ -35,7 +35,7 @@ enum AIClient {
         case .gemini: return try await gemini(prompt, key: key, model: s.currentModel)
         case .claude: return try await claude(prompt, key: key, model: s.currentModel)
         case .apple: return try await apple(prompt)
-        case .appleTranslate: throw AIError.api("Apple Translation only translates. Pick an AI provider to rewrite text.")
+        case .appleTranslate: throw AIError.api(L("Apple Translation only translates. Pick an AI provider to rewrite text."))
         case .local: return try await local(prompt, baseURL: s.localBaseURL, model: s.currentModel)
         case .openai: return try await local(prompt, baseURL: openAIBaseURL, model: s.currentModel, key: key)
         }
@@ -60,16 +60,16 @@ enum AIClient {
         if #available(macOS 26.0, *) {
             if case .unavailable(let reason) = SystemLanguageModel.default.availability {
                 switch reason {
-                case .deviceNotEligible: return "This Mac does not support Apple Intelligence."
-                case .appleIntelligenceNotEnabled: return "Turn on Apple Intelligence in System Settings."
-                case .modelNotReady: return "The Apple model is still downloading. Try again soon."
-                @unknown default: return "Apple Intelligence is not available right now."
+                case .deviceNotEligible: return L("This Mac does not support Apple Intelligence.")
+                case .appleIntelligenceNotEnabled: return L("Turn on Apple Intelligence in System Settings.")
+                case .modelNotReady: return L("The Apple model is still downloading. Try again soon.")
+                @unknown default: return L("Apple Intelligence is not available right now.")
                 }
             }
             return nil
         }
         #endif
-        return "Apple Intelligence needs macOS 26 or later."
+        return L("Apple Intelligence needs macOS 26 or later.")
     }
 
     static func apple(_ prompt: String) async throws -> String {
@@ -89,7 +89,7 @@ enum AIClient {
     // MARK: - Local server (Ollama, LM Studio, … — OpenAI-compatible API)
 
     static func localModels(baseURL: String) async throws -> [String] {
-        guard let url = URL(string: trimSlash(baseURL) + "/models") else { throw AIError.api("Bad server URL.") }
+        guard let url = URL(string: trimSlash(baseURL) + "/models") else { throw AIError.api(L("Bad server URL.")) }
         let json = try await send(URLRequest(url: url, timeoutInterval: 5))
         let list = json["data"] as? [[String: Any]] ?? []
         return list.compactMap { $0["id"] as? String }.sorted()
@@ -103,12 +103,12 @@ enum AIClient {
             if model.isEmpty {
                 // No model chosen yet: use the first one the server has.
                 guard let first = try await localModels(baseURL: baseURL).first else {
-                    throw AIError.api("No models found on the local server. Run `ollama pull <model>` first.")
+                    throw AIError.api(L("No models found on the local server. Run `ollama pull <model>` first."))
                 }
                 model = first
             }
             guard let url = URL(string: trimSlash(baseURL) + "/chat/completions") else {
-                throw AIError.api("Bad server URL.")
+                throw AIError.api(L("Bad server URL."))
             }
             var req = URLRequest(url: url, timeoutInterval: 180)
             req.httpMethod = "POST"
@@ -131,7 +131,7 @@ enum AIClient {
             guard !text.isEmpty else { throw AIError.empty }
             return text
         } catch let error as URLError where error.code == .cannotConnectToHost || error.code == .timedOut {
-            throw AIError.api("Can't reach the local server at \(baseURL). Is Ollama or LM Studio running?")
+            throw AIError.api(Lf("Can't reach the local server at %@. Is Ollama or LM Studio running?", baseURL))
         }
     }
 
@@ -213,7 +213,7 @@ enum AIClient {
 
         let json = try await send(req)
         if (json["stop_reason"] as? String) == "refusal" {
-            throw AIError.api("Claude declined to process this text.")
+            throw AIError.api(L("Claude declined to process this text."))
         }
         let blocks = json["content"] as? [[String: Any]] ?? []
         let text = blocks

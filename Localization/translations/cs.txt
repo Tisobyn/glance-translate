@@ -1,0 +1,223 @@
+1|V Nastavení přidejte svůj klíč API %@.
+2|Model nevrátil žádný text.
+3|Apple Translation jen překládá. Pro přepisování textu vyberte poskytovatele AI.
+4|Tento Mac nepodporuje Apple Intelligence.
+5|Zapněte Apple Intelligence v Nastavení systému.
+6|Model Apple se stále stahuje. Zkuste to za chvíli znovu.
+7|Apple Intelligence momentálně není dostupná.
+8|Apple Intelligence vyžaduje macOS 26 nebo novější.
+9|Neplatná adresa serveru.
+10|Na místním serveru nebyly nalezeny žádné modely. Nejprve spusťte `ollama pull <model>`.
+11|Nelze se připojit k místnímu serveru na %@. Běží Ollama nebo LM Studio?
+12|Claude odmítl tento text zpracovat.
+13|Přeložit výběr
+14|Přeložit snímek obrazovky
+15|Aktualizovat na %@…
+16|Nastavení…
+17|Historie…
+18|Zkontrolovat aktualizace…
+19|Ukončit Glance Translate
+20|Úpravy
+21|Zpět
+22|Znovu
+23|Vyjmout
+24|Kopírovat
+25|Vložit
+26|Vybrat vše
+27|Okno
+28|Zavřít
+29|Toto nelze přeložit
+30|OK
+31|Povolte nahrávání obrazovky
+32|Glance Translate to potřebuje ke čtení textu z obrazovky. Zapněte to, pak aplikaci ukončete a znovu otevřete.
+33|Otevřít Nastavení
+34|Obrazovku nelze přečíst
+35|Povolte zpřístupnění
+36|Glance Translate to potřebuje ke čtení vybraného textu.
+37|Nastavte poskytovatele AI
+38|Vyberte poskytovatele a přidejte klíč, abyste mohli začít překládat.
+39|Nastavení Glance Translate
+40|Apple Translation vyžaduje macOS 15 nebo novější.
+41|Apple Translation nepodporuje „%@“. Vyberte v Nastavení jiného poskytovatele.
+42|Apple Translation nemůže tento text přeložit do jazyka „%@“. Vyberte v Nastavení jiného poskytovatele.
+43|Jazyky pro tento překlad ještě nejsou stažené. Otevřete Nastavení → Překlad → Apple Translation a stáhněte je.
+44|Apple Translation
+45|Nelze stáhnout %@: %@
+46|Připravuje se Apple Translation…
+47|Z „%@“ nelze přečíst text.
+48|Teď ne
+49|Přeložit
+50|Kratší
+51|Jednodušší
+52|Formální
+53|Neformální
+54|Vysvětlit
+55|Originál
+56|Menší text
+57|Větší text
+58|Kompaktní zobrazení
+59|Rozbalit: čtečka vedle sebe
+60|Přepsat pomocí AI…
+61|Zpět na předchozí verzi
+62|Zobrazit původní text
+63|Zastavit
+64|Přeložit znovu
+65|Počet znaků: %lld
+66|Zkopírováno
+67|Nedávné
+68|Všechny jazyky
+69|Zkusit znovu
+70|Nahradit
+71|Přetáhněte sem text nebo soubor k překladu
+72|Vložit přes vybraný text (⌘↩)
+73|Tažením změníte velikost
+74|Nelze najít obrazovku k zachycení.
+75|Ve vybrané oblasti nebyl nalezen žádný text.
+76|Apple Intelligence (v zařízení)
+77|Apple Translation (v zařízení, jen překlad)
+78|Místní model (Ollama / LM Studio)
+79|Místní
+80|Apple v zařízení
+81|Místní model
+82|Střed obrazovky
+83|Vedle výběru
+84|Překlad
+85|Jazyky
+86|Prompty
+87|Historie
+88|Obecné
+89|Nastavení: %@
+90|Cloud Google · vyžaduje klíč API
+91|Cloud Anthropic · vyžaduje klíč API
+92|Na tomto Macu · soukromě · offline
+93|Na tomto Macu · bez nastavení · jen překlad
+94|Ollama nebo LM Studio · soukromě
+95|Cloud OpenAI · vyžaduje klíč API
+96|(free) funguje s bezplatným klíčem AI Studio v rámci denních limitů. ($) vyžaduje zapnuté fakturování.
+97|OpenAI se platí podle využití. Zvolte „Custom“ a zadejte libovolné ID modelu.
+98|Claude se platí podle využití. Haiku je nejlevnější a nejrychlejší.
+99|Nevypadá to jako klíč %@. Začíná na „%@“.
+100|Model Apple v zařízení je připraven
+101|Vyberte potřebné jazyky a stáhněte je. Fungují offline a zůstanou na tomto Macu. Nic se nestahuje, dokud nestisknete Stáhnout. Toto pouze překládá: pro Kratší, Formální a další tlačítka přepisu použijte model AI.
+102|Stáhnout vybrané (%lld)
+103|Stahování…
+104|Chcete-li jazyky odebrat, otevřete Nastavení systému → Obecné → Jazyk a region → Jazyky překladu. macOS aplikacím jejich odebírání neumožňuje.
+105|Server běží, ale nemá žádné modely. Spusťte `ollama pull gemma3`.
+106|Nelze se připojit k serveru. Spusťte Ollama nebo LM Studio a stiskněte načíst znovu.
+107|Odešle „Hello! How are you today?“ poskytovateli %@.
+108|Dotaz na %@…
+109|Funguje · %.1f s
+110|Žádný jazyk neodpovídá „%@“.
+111|Když je text již v jazyce %@
+112|Hodí se, pokud čtete ve dvou jazycích: vyberte angličtinu pro %1$@, vyberte %1$@ pro %2$@.
+113|Vašich posledních %lld překladů, uložených na tomto Macu.
+114|Zatím tu nic není. Zde se zobrazí vaše překlady.
+115|Historie je vypnutá. Zapněte ji, aby se překlady uchovávaly.
+116|Přístup ke zpřístupnění udělen
+117|Je potřeba přístup ke zpřístupnění
+118|K dispozici je verze %@
+119|Stahování aktualizace…
+120|Instalace… aplikace se restartuje
+121|Kontrola…
+122|Máte nejnovější verzi.
+123|Máte verzi %@.
+124|Nahrazuje se aplikace.
+125|Naposledy zkontrolováno: %@.
+126|Zatím nezkontrolováno.
+127|klikněte na tlačítko Přeložit
+128|stiskněte dvakrát ⌘C
+129|stiskněte %@
+130|klikněte pravým tlačítkem → Služby → Přeložit pomocí Glance Translate
+131|Přidejte ke klávese ⌘, ⌥ nebo ⌃
+132|Klíč API
+133|Získat klíč API %@ →
+134|Model
+135|Bezplatná úroveň
+136|Placené
+137|Vlastní ID modelu…
+138|ID modelu
+139|Uloženo
+140|Uloženo na tomto Macu
+141|Změnit
+142|Odebrat
+143|Vložte svůj klíč API %@
+144|Zrušit
+145|Uložit
+146|Bez klíče, bez internetu. Váš text tento Mac nikdy neopustí. Kvalita je nižší než u cloudových modelů.
+147|Vybrat vše
+148|Vymazat
+149|Odebrat jazyky…
+150|Staženo
+151|Nestaženo
+152|Nedostupné
+153|Server
+154|První dostupný
+155|Získat Ollama →
+156|Otestovat připojení
+157|Nefunguje
+158|Hledat jazyky
+159|Přeložit do
+160|Hledat
+161|Vymazat vše…
+162|Smazat vše
+163|Žádné shody.
+164|Platí pro všechna tlačítka.
+165|Obnovit výchozí
+166|Zástupné symboly:
+167|Zbývá jeden krok: povolte zpřístupnění
+168|Glance Translate to potřebuje ke čtení vybraného textu a vkládání překladů. Klikněte na tlačítko a v seznamu zapněte Glance Translate.
+169|Udělit přístup
+170|Klávesová zkratka
+171|Klikněte do pole a stiskněte požadované klávesy.
+172|Rychlý výběr:
+173|Přeložit snímek obrazovky
+174|Stiskněte klávesy a rámečkem obtáhněte libovolný text na obrazovce (obrázky, videa, PDF). Vyžaduje oprávnění k nahrávání obrazovky.
+175|Kontextová nabídka
+176|Klikněte pravým tlačítkem na vybraný text → Služby → Přeložit pomocí Glance Translate. Vždy zapnuto.
+177|Kde se okno otevře
+178|Okno můžete vždy přetáhnout kamkoli za jeho pozadí.
+179|Otevřít při přihlášení
+180|Umožní aplikaci číst vybraný text a vložit výsledek zpět.
+181|Kontrolovat aktualizace automaticky
+182|Poznámky k verzi
+183|Nainstalovat a restartovat
+184|Zkontrolovat nyní
+185|Stiskněte klávesy…
+186|Esc pro zrušení
+187|macOS odebírá jazyky v Nastavení systému → Obecné → Jazyk a region → Jazyky překladu
+188|Znovu načíst modely ze serveru
+189|Vyberte, jak se váš text překládá.
+190|Ne AI · na tomto Macu · zdarma · jen překlad
+191|Model AI
+192|Překlad, přepis, vysvětlení · vyberte poskytovatele
+193|Test
+194|Vyberte jazyk, ve kterém chcete číst. Můžete ho změnit i v okně.
+195|Přeložit do
+196|Ukládat historii překladů
+197|Uchovává se jen na tomto Macu v soukromém souboru. Nikam se neodesílá. Vypnutím ukládání zastavíte.
+198|Kopírovat překlad
+199|Otevřít v okně
+200|Přesné pokyny odesílané AI. Upravte je a změníte styl.
+201|Pravidla pro každý požadavek
+202|Prompty tlačítek
+203|Jak aplikaci používat, zkratka a oprávnění.
+204|Jak překládat
+205|Vyberte text
+206|V jakékoli aplikaci — Safari, Chrome, Poznámky, Mail, PDF…
+207|Začněte překládat — některým z těchto způsobů:
+208|Použijte okno
+209|Kratší, Jednodušší, Formální… · ⌘↩ nahradí vybraný text · Esc zavře.
+210|Způsoby překladu
+211|Tlačítko Přeložit po výběru
+212|Vedle vybraného textu se objeví malé tlačítko. Kliknutím přeložíte.
+213|Dvojité stisknutí ⌘C
+214|Zkopírujte text a rychle znovu stiskněte ⌘C.
+215|Okno
+216|Spuštění
+217|Oprávnění
+218|Aktualizace
+219|Stahování se nezdařilo.
+220|Stažený soubor neobsahuje žádnou aplikaci.
+221|Stažená aplikace je jiná.
+222|Stažený soubor není podepsán stejně jako tato aplikace, proto nebyl nainstalován.
+223|Přeložit pomocí Glance Translate

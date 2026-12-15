@@ -15,7 +15,7 @@ enum DroppedContent {
         case unreadable(String)
         var errorDescription: String? {
             switch self {
-            case .unreadable(let name): return "Can't read text from \"\(name)\"."
+            case .unreadable(let name): return Lf("Can't read text from \"%@\".", name)
             }
         }
     }

@@ -10,9 +10,9 @@ enum Provider: String, CaseIterable, Identifiable {
         switch self {
         case .gemini: return "Google Gemini"
         case .claude: return "Anthropic Claude"
-        case .apple: return "Apple Intelligence (on-device)"
-        case .appleTranslate: return "Apple Translation (on-device, translate only)"
-        case .local: return "Local model (Ollama / LM Studio)"
+        case .apple: return L("Apple Intelligence (on-device)")
+        case .appleTranslate: return L("Apple Translation (on-device, translate only)")
+        case .local: return L("Local model (Ollama / LM Studio)")
         case .openai: return "OpenAI"
         }
     }
@@ -22,8 +22,8 @@ enum Provider: String, CaseIterable, Identifiable {
         case .gemini: return "Gemini"
         case .claude: return "Claude"
         case .apple: return "Apple"
-        case .appleTranslate: return "Apple Translation"
-        case .local: return "Local"
+        case .appleTranslate: return L("Apple Translation")
+        case .local: return L("Local")
         case .openai: return "OpenAI"
         }
     }
@@ -87,9 +87,9 @@ enum Provider: String, CaseIterable, Identifiable {
 
     func displayName(for model: String) -> String {
         switch self {
-        case .apple: return "Apple on-device"
-        case .appleTranslate: return "Apple Translation"
-        case .local: return model.isEmpty ? "Local model" : model
+        case .apple: return L("Apple on-device")
+        case .appleTranslate: return L("Apple Translation")
+        case .local: return model.isEmpty ? L("Local model") : model
         default: return models.first { $0.id == model }?.name ?? model
         }
     }
@@ -98,7 +98,7 @@ enum Provider: String, CaseIterable, Identifiable {
 enum PopupPosition: String, CaseIterable, Identifiable {
     case center, selection
     var id: String { rawValue }
-    var title: String { self == .center ? "Center of screen" : "Next to selection" }
+    var title: String { self == .center ? L("Center of screen") : L("Next to selection") }
 }
 
 struct ModelOption: Identifiable, Hashable {

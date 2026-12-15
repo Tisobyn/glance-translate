@@ -32,7 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Settings.shared.$shortcut
             .sink { [weak self] shortcut in
                 HotKeyManager.shared.register(shortcut)
-                self?.translateItem.title = "Translate Selection  \(shortcut.display)"
+                self?.translateItem.title = L("Translate Selection") + "  " + shortcut.display
             }
             .store(in: &cancellables)
 
@@ -42,7 +42,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Settings.shared.$screenshotShortcut
             .sink { [weak self] shortcut in
                 HotKeyManager.screenshot.register(shortcut)
-                self?.screenshotItem.title = "Translate Screenshot  \(shortcut.display)"
+                self?.screenshotItem.title = L("Translate Screenshot") + "  " + shortcut.display
             }
             .store(in: &cancellables)
 
@@ -61,7 +61,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ScreenOCR.warmUp()
 
         Updater.shared.onAvailable = { [weak self] release in
-            self?.updateItem.title = "Update to \(release.version)…"
+            self?.updateItem.title = Lf("Update to %@…", release.version)
         }
         Updater.shared.checkInBackgroundIfDue()
 
@@ -88,23 +88,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         let menu = NSMenu()
-        translateItem = NSMenuItem(title: "Translate Selection", action: #selector(menuTranslate), keyEquivalent: "")
+        translateItem = NSMenuItem(title: L("Translate Selection"), action: #selector(menuTranslate), keyEquivalent: "")
         translateItem.target = self
         menu.addItem(translateItem)
-        screenshotItem = NSMenuItem(title: "Translate Screenshot", action: #selector(menuScreenshot), keyEquivalent: "")
+        screenshotItem = NSMenuItem(title: L("Translate Screenshot"), action: #selector(menuScreenshot), keyEquivalent: "")
         screenshotItem.target = self
         menu.addItem(screenshotItem)
         menu.addItem(.separator())
-        let settingsItem = NSMenuItem(title: "Settings…", action: #selector(openSettings as () -> Void), keyEquivalent: ",")
+        let settingsItem = NSMenuItem(title: L("Settings…"), action: #selector(openSettings as () -> Void), keyEquivalent: ",")
         settingsItem.target = self
         menu.addItem(settingsItem)
-        let historyItem = NSMenuItem(title: "History…", action: #selector(openHistory), keyEquivalent: "")
+        let historyItem = NSMenuItem(title: L("History…"), action: #selector(openHistory), keyEquivalent: "")
         historyItem.target = self
         menu.addItem(historyItem)
-        updateItem = NSMenuItem(title: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "")
+        updateItem = NSMenuItem(title: L("Check for Updates…"), action: #selector(checkForUpdates), keyEquivalent: "")
         updateItem.target = self
         menu.addItem(updateItem)
-        menu.addItem(NSMenuItem(title: "Quit Glance Translate", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: L("Quit Glance Translate"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         statusItem.menu = menu
     }
 
@@ -115,27 +115,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let appItem = NSMenuItem()
         let appMenu = NSMenu()
-        appMenu.addItem(NSMenuItem(title: "Quit Glance Translate", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        appMenu.addItem(NSMenuItem(title: L("Quit Glance Translate"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         appItem.submenu = appMenu
         main.addItem(appItem)
 
         let editItem = NSMenuItem()
-        let edit = NSMenu(title: "Edit")
-        edit.addItem(NSMenuItem(title: "Undo", action: Selector(("undo:")), keyEquivalent: "z"))
-        let redo = NSMenuItem(title: "Redo", action: Selector(("redo:")), keyEquivalent: "z")
+        let edit = NSMenu(title: L("Edit"))
+        edit.addItem(NSMenuItem(title: L("Undo"), action: Selector(("undo:")), keyEquivalent: "z"))
+        let redo = NSMenuItem(title: L("Redo"), action: Selector(("redo:")), keyEquivalent: "z")
         redo.keyEquivalentModifierMask = [.command, .shift]
         edit.addItem(redo)
         edit.addItem(.separator())
-        edit.addItem(NSMenuItem(title: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x"))
-        edit.addItem(NSMenuItem(title: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c"))
-        edit.addItem(NSMenuItem(title: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v"))
-        edit.addItem(NSMenuItem(title: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a"))
+        edit.addItem(NSMenuItem(title: L("Cut"), action: #selector(NSText.cut(_:)), keyEquivalent: "x"))
+        edit.addItem(NSMenuItem(title: L("Copy"), action: #selector(NSText.copy(_:)), keyEquivalent: "c"))
+        edit.addItem(NSMenuItem(title: L("Paste"), action: #selector(NSText.paste(_:)), keyEquivalent: "v"))
+        edit.addItem(NSMenuItem(title: L("Select All"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a"))
         editItem.submenu = edit
         main.addItem(editItem)
 
         let windowItem = NSMenuItem()
-        let windowMenu = NSMenu(title: "Window")
-        windowMenu.addItem(NSMenuItem(title: "Close", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w"))
+        let windowMenu = NSMenu(title: L("Window"))
+        windowMenu.addItem(NSMenuItem(title: L("Close"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w"))
         windowItem.submenu = windowMenu
         main.addItem(windowItem)
 
@@ -158,7 +158,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             popup.show(Selection(text: text, rect: nil), sourceApp: nil)
             return true
         } catch {
-            notice.show(title: "Can't translate this", message: error.localizedDescription, button: "OK") {}
+            notice.show(title: L("Can't translate this"), message: error.localizedDescription, button: L("OK")) {}
             return true
         }
     }
@@ -189,9 +189,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard readyToTranslate(needsAccessibility: false) else { return }
         guard ScreenOCR.hasPermission() else {
             ScreenOCR.requestPermission()
-            notice.show(title: "Allow Screen Recording",
-                        message: "Glance Translate needs it to read text from the screen. Turn it on, then quit and open the app again.",
-                        button: "Open Settings") { ScreenOCR.openPermissionSettings() }
+            notice.show(title: L("Allow Screen Recording"),
+                        message: L("Glance Translate needs it to read text from the screen. Turn it on, then quit and open the app again."),
+                        button: L("Open Settings")) { ScreenOCR.openPermissionSettings() }
             return
         }
         Task {
@@ -206,7 +206,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 if popupShown {
                     popup.failReading(error.localizedDescription)
                 } else {
-                    notice.show(title: "Can't read the screen", message: error.localizedDescription, button: "OK") {}
+                    notice.show(title: L("Can't read the screen"), message: error.localizedDescription, button: L("OK")) {}
                 }
             }
         }
@@ -228,15 +228,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Shows a small notice (not the Settings window) when something is missing.
     private func readyToTranslate(needsAccessibility: Bool = true) -> Bool {
         if needsAccessibility && !TextIO.isTrusted(prompt: false) {
-            notice.show(title: "Allow Accessibility",
-                        message: "Glance Translate needs it to read the selected text.",
-                        button: "Open Settings") { [weak self] in self?.openSettings(pane: .general) }
+            notice.show(title: L("Allow Accessibility"),
+                        message: L("Glance Translate needs it to read the selected text."),
+                        button: L("Open Settings")) { [weak self] in self?.openSettings(pane: .general) }
             return false
         }
         if !Settings.shared.isConfigured {
-            notice.show(title: "Set up an AI provider",
-                        message: "Choose a provider and add a key to start translating.",
-                        button: "Open Settings") { [weak self] in self?.openSettings(pane: .ai) }
+            notice.show(title: L("Set up an AI provider"),
+                        message: L("Choose a provider and add a key to start translating."),
+                        button: L("Open Settings")) { [weak self] in self?.openSettings(pane: .ai) }
             return false
         }
         return true
@@ -256,7 +256,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc func openSettings() {
         if settingsWindow == nil {
             let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView()))
-            window.title = "Glance Translate Settings"
+            window.title = L("Glance Translate Settings")
             window.styleMask = [.titled, .closable, .miniaturizable, .fullSizeContentView]
             window.titlebarAppearsTransparent = true
             window.titleVisibility = .hidden

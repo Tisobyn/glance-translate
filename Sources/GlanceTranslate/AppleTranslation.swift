@@ -32,7 +32,7 @@ enum AppleTranslation {
             let task = Task { @MainActor in
                 do {
                     guard #available(macOS 15.0, *) else {
-                        throw AIError.api("Apple Translation needs macOS 15 or later.")
+                        throw AIError.api(L("Apple Translation needs macOS 15 or later."))
                     }
                     try await TranslationHost.shared.translate(text, to: language) { continuation.yield($0) }
                     continuation.finish()
@@ -99,7 +99,7 @@ final class TranslationHost {
 
     func translate(_ text: String, to targetName: String, emit: @escaping (String) -> Void) async throws {
         guard let targetCode = AppleTranslation.code(for: targetName) else {
-            throw AIError.api("Apple Translation doesn't support \(targetName). Choose another provider in Settings.")
+            throw AIError.api(Lf("Apple Translation doesn't support %@. Choose another provider in Settings.", targetName))
         }
         let target = Locale.Language(identifier: targetCode)
         let source = LanguageDetector.detect(text)
@@ -115,11 +115,10 @@ final class TranslationHost {
         }
         switch status {
         case .unsupported:
-            throw AIError.api("Apple Translation can't translate this text into \(targetName). Choose another provider in Settings.")
+            throw AIError.api(Lf("Apple Translation can't translate this text into %@. Choose another provider in Settings.", targetName))
         case .supported:
             // Not downloaded. We never start a download by ourselves: the user picks languages in Settings.
-            throw AIError.api("The languages for this translation are not downloaded yet. "
-                              + "Open Settings → Translation → Apple Translation and download them.")
+            throw AIError.api(L("The languages for this translation are not downloaded yet. Open Settings → Translation → Apple Translation and download them."))
         default:
             break
         }
@@ -209,7 +208,7 @@ final class TranslationHost {
         }
         guard let window else { return }
         if visible {
-            window.title = "Apple Translation"
+            window.title = L("Apple Translation")
             window.alphaValue = 1
             window.ignoresMouseEvents = false
             window.setContentSize(NSSize(width: 760, height: 420))
@@ -287,7 +286,7 @@ final class TranslationLanguages: ObservableObject {
                     from: Locale.Language(identifier: AppleTranslation.code(for: partner)!),
                     to: Locale.Language(identifier: code))
             } catch {
-                if !(error is CancellationError) { message = "Could not download \(name): \(error.localizedDescription)" }
+                if !(error is CancellationError) { message = Lf("Could not download %@: %@", name, error.localizedDescription) }
                 break
             }
             downloading.removeAll { $0 == name }

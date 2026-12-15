@@ -1,0 +1,223 @@
+1|Adaugă cheia ta API %@ în Setări.
+2|Modelul nu a returnat niciun text.
+3|Apple Translation doar traduce. Alege un furnizor AI pentru a rescrie textul.
+4|Acest Mac nu acceptă Apple Intelligence.
+5|Activează Apple Intelligence în Setări de sistem.
+6|Modelul Apple încă se descarcă. Încearcă din nou în scurt timp.
+7|Apple Intelligence nu este disponibil momentan.
+8|Apple Intelligence necesită macOS 26 sau o versiune mai nouă.
+9|Adresă de server nevalidă.
+10|Nu s-au găsit modele pe serverul local. Rulează mai întâi `ollama pull <model>`.
+11|Nu se poate contacta serverul local la %@. Rulează Ollama sau LM Studio?
+12|Claude a refuzat să proceseze acest text.
+13|Tradu selecția
+14|Tradu captura de ecran
+15|Actualizează la %@…
+16|Setări…
+17|Istoric…
+18|Caută actualizări…
+19|Ieși din Glance Translate
+20|Editare
+21|Anulează
+22|Refă
+23|Taie
+24|Copiază
+25|Lipește
+26|Selectează tot
+27|Fereastră
+28|Închide
+29|Nu se poate traduce acest text
+30|OK
+31|Permite înregistrarea ecranului
+32|Glance Translate are nevoie de aceasta pentru a citi textul de pe ecran. Activeaz-o, apoi închide aplicația și deschide-o din nou.
+33|Deschide Setări
+34|Nu se poate citi ecranul
+35|Permite accesibilitatea
+36|Glance Translate are nevoie de aceasta pentru a citi textul selectat.
+37|Configurează un furnizor AI
+38|Alege un furnizor și adaugă o cheie pentru a începe traducerea.
+39|Setări Glance Translate
+40|Apple Translation necesită macOS 15 sau o versiune mai nouă.
+41|Apple Translation nu acceptă „%@”. Alege alt furnizor în Setări.
+42|Apple Translation nu poate traduce acest text în „%@”. Alege alt furnizor în Setări.
+43|Limbile pentru această traducere nu au fost descărcate încă. Deschide Setări → Traducere → Apple Translation și descarcă-le.
+44|Apple Translation
+45|Nu s-a putut descărca %@: %@
+46|Se pregătește Apple Translation…
+47|Nu se poate citi textul din „%@”.
+48|Nu acum
+49|Tradu
+50|Mai scurt
+51|Mai simplu
+52|Formal
+53|Informal
+54|Explică
+55|Original
+56|Text mai mic
+57|Text mai mare
+58|Vizualizare compactă
+59|Extinde: cititor alăturat
+60|Rescrie cu AI…
+61|Înapoi la versiunea anterioară
+62|Arată textul original
+63|Oprește
+64|Tradu din nou
+65|%lld caractere
+66|Copiat
+67|Recente
+68|Toate limbile
+69|Încearcă din nou
+70|Înlocuiește
+71|Trage aici un text sau un fișier pentru a-l traduce
+72|Lipește peste textul selectat (⌘↩)
+73|Trage pentru a redimensiona
+74|Nu se găsește ecranul de capturat.
+75|Nu s-a găsit text în zona selectată.
+76|Apple Intelligence (pe dispozitiv)
+77|Apple Translation (pe dispozitiv, doar traducere)
+78|Model local (Ollama / LM Studio)
+79|Local
+80|Apple pe dispozitiv
+81|Model local
+82|Centrul ecranului
+83|Lângă selecție
+84|Traducere
+85|Limbi
+86|Prompturi
+87|Istoric
+88|General
+89|Configurare %@
+90|Cloud Google · necesită cheie API
+91|Cloud Anthropic · necesită cheie API
+92|Pe acest Mac · privat · offline
+93|Pe acest Mac · fără configurare · doar traducere
+94|Ollama sau LM Studio · privat
+95|Cloud OpenAI · necesită cheie API
+96|(free) funcționează cu o cheie AI Studio gratuită, în limitele zilnice. ($) necesită facturare activată.
+97|OpenAI se plătește pe utilizare. Alege „Custom” pentru a introduce orice ID de model.
+98|Claude se plătește pe utilizare. Haiku este cel mai ieftin și mai rapid.
+99|Nu pare o cheie %@. Începe cu „%@”.
+100|Modelul Apple de pe dispozitiv este gata
+101|Alege limbile de care ai nevoie, apoi descarcă-le. Funcționează offline și rămân pe acest Mac. Nu se descarcă nimic până nu apeși Descarcă. Aceasta doar traduce: pentru Mai scurt, Formal și celelalte butoane de rescriere, folosește un model AI.
+102|Descarcă selectate (%lld)
+103|Se descarcă…
+104|Pentru a elimina limbi, deschide Setări de sistem → General → Limbă și regiune → Limbi de traducere. macOS nu permite aplicațiilor să le elimine.
+105|Serverul rulează, dar nu are modele. Rulează `ollama pull gemma3`.
+106|Nu se poate contacta serverul. Pornește Ollama sau LM Studio, apoi apasă reîncarcă.
+107|Trimite „Hello! How are you today?” către %@.
+108|Se întreabă %@…
+109|Funcționează · %.1f s
+110|Nicio limbă nu se potrivește cu „%@”.
+111|Când textul este deja în %@
+112|Util dacă citești în două limbi: alege engleza pentru a obține %1$@, alege %1$@ pentru a obține %2$@.
+113|Ultimele tale %lld traduceri, salvate pe acest Mac.
+114|Încă nimic aici. Traducerile tale vor apărea aici.
+115|Istoricul este dezactivat. Activează-l pentru a păstra traducerile.
+116|Accesul la accesibilitate a fost acordat
+117|Este necesar accesul la accesibilitate
+118|Versiunea %@ este disponibilă
+119|Se descarcă actualizarea…
+120|Se instalează… aplicația va reporni
+121|Se verifică…
+122|Ai cea mai recentă versiune.
+123|Ai versiunea %@.
+124|Se înlocuiește aplicația.
+125|Ultima verificare: %@.
+126|Încă neverificat.
+127|apasă butonul Tradu
+128|apasă ⌘C de două ori
+129|apasă %@
+130|clic dreapta → Servicii → Tradu cu Glance Translate
+131|Adaugă ⌘, ⌥ sau ⌃ la tastă
+132|Cheie API
+133|Obține o cheie API %@ →
+134|Model
+135|Nivel gratuit
+136|Contra cost
+137|ID de model personalizat…
+138|ID model
+139|Salvată
+140|Salvată pe acest Mac
+141|Schimbă
+142|Elimină
+143|Lipește cheia ta API %@
+144|Anulează
+145|Salvează
+146|Fără cheie, fără internet. Textul tău nu părăsește niciodată acest Mac. Calitatea este mai mică decât la modelele cloud.
+147|Selectează tot
+148|Șterge
+149|Elimină limbi…
+150|Descărcată
+151|Nedescărcată
+152|Indisponibilă
+153|Server
+154|Primul disponibil
+155|Obține Ollama →
+156|Testează conexiunea
+157|Nu funcționează
+158|Caută limbi
+159|Tradu în
+160|Caută
+161|Șterge tot…
+162|Șterge tot
+163|Nicio potrivire.
+164|Se aplică tuturor butoanelor.
+165|Resetează la implicit
+166|Substituenți:
+167|Mai e un pas: permite accesibilitatea
+168|Glance Translate are nevoie de aceasta pentru a citi textul selectat și a lipi traducerile. Apasă butonul, apoi activează Glance Translate în listă.
+169|Acordă acces
+170|Comandă rapidă de la tastatură
+171|Fă clic pe casetă și apasă tastele dorite.
+172|Alegeri rapide:
+173|Tradu o captură de ecran
+174|Apasă tastele și trage un cadru în jurul oricărui text de pe ecran (imagini, videoclipuri, PDF-uri). Necesită permisiunea de înregistrare a ecranului.
+175|Meniu contextual
+176|Clic dreapta pe textul selectat → Servicii → Tradu cu Glance Translate. Mereu activ.
+177|Unde se deschide fereastra
+178|Poți trage oricând fereastra oriunde, de fundalul ei.
+179|Deschide la autentificare
+180|Permite aplicației să citească textul selectat și să lipească rezultatul.
+181|Caută actualizări automat
+182|Note de lansare
+183|Instalează și repornește
+184|Verifică acum
+185|Apasă tastele…
+186|Esc pentru anulare
+187|macOS elimină limbile din Setări de sistem → General → Limbă și regiune → Limbi de traducere
+188|Reîncarcă modelele de pe server
+189|Alege cum este tradus textul tău.
+190|Nu AI · pe acest Mac · gratuit · doar traducere
+191|Model AI
+192|Tradu, rescrie, explică · alege un furnizor
+193|Test
+194|Alege limba în care vrei să citești. O poți schimba și din fereastră.
+195|Tradu în
+196|Salvează istoricul traducerilor
+197|Păstrat doar pe acest Mac, într-un fișier privat. Niciodată trimis nicăieri. Dezactivează pentru a nu mai salva.
+198|Copiază traducerea
+199|Deschide în fereastră
+200|Instrucțiunile exacte trimise către AI. Editează-le pentru a schimba stilul.
+201|Reguli pentru fiecare cerere
+202|Prompturile butoanelor
+203|Cum folosești aplicația, comanda rapidă și permisiunile.
+204|Cum traduci
+205|Selectează textul
+206|În orice aplicație — Safari, Chrome, Note, Mail, PDF-uri…
+207|Începe traducerea — în oricare dintre aceste moduri:
+208|Folosește fereastra
+209|Mai scurt, Mai simplu, Formal… · ⌘↩ înlocuiește textul selectat · Esc închide.
+210|Moduri de a traduce
+211|Butonul Tradu după selectare
+212|Un buton mic apare lângă textul selectat. Fă clic pe el pentru a traduce.
+213|Apasă ⌘C de două ori
+214|Copiază textul, apoi apasă rapid ⌘C din nou.
+215|Fereastră
+216|Pornire
+217|Permisiuni
+218|Actualizări
+219|Descărcarea a eșuat.
+220|Descărcarea nu conține nicio aplicație.
+221|Descărcarea este o altă aplicație.
+222|Descărcarea nu este semnată ca această aplicație, deci nu a fost instalată.
+223|Tradu cu Glance Translate

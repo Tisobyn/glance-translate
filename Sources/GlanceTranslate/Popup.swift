@@ -10,12 +10,12 @@ enum PromptAction: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .translate: return "Translate"
-        case .shorter: return "Shorter"
-        case .simpler: return "Simpler"
-        case .formal: return "Formal"
-        case .casual: return "Casual"
-        case .explain: return "Explain"
+        case .translate: return L("Translate")
+        case .shorter: return L("Shorter")
+        case .simpler: return L("Simpler")
+        case .formal: return L("Formal")
+        case .casual: return L("Casual")
+        case .explain: return L("Explain")
         }
     }
 
@@ -370,7 +370,7 @@ struct PopupView: View {
             Divider().opacity(0.6)
 
             HStack(alignment: .top, spacing: 0) {
-                readerColumn(title: "Original") {
+                readerColumn(title: L("Original")) {
                     Text(RichText.display(model.source))
                         .font(.system(size: model.fontSize))
                         .lineSpacing(model.fontSize * 0.3)
@@ -473,15 +473,15 @@ struct PopupView: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
 
-            IconButton(systemName: "textformat.size.smaller", help: "Smaller text") { model.smallerText() }
+            IconButton(systemName: "textformat.size.smaller", help: L("Smaller text")) { model.smallerText() }
                 .disabled(model.fontSize <= 11)
-            IconButton(systemName: "textformat.size.larger", help: "Larger text") { model.biggerText() }
+            IconButton(systemName: "textformat.size.larger", help: L("Larger text")) { model.biggerText() }
                 .disabled(model.fontSize >= 24)
             IconButton(systemName: model.expanded ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right",
-                       help: model.expanded ? "Compact view" : "Expand: side-by-side reader") {
+                       help: model.expanded ? L("Compact view") : L("Expand: side-by-side reader")) {
                 model.expanded.toggle()
             }
-            IconButton(systemName: "xmark", help: "Close (Esc)") { model.onClose() }
+            IconButton(systemName: "xmark", help: L("Close (Esc)")) { model.onClose() }
         }
     }
 
@@ -515,26 +515,26 @@ struct PopupView: View {
             .disabled(model.isLoading)
         } else {
             // Apple Translation can't rewrite. Point to the providers that can.
-            ChipButton(title: "Rewrite with AI…", systemName: "sparkles") { model.onOpenSettings() }
+            ChipButton(title: L("Rewrite with AI…"), systemName: "sparkles") { model.onOpenSettings() }
         }
     }
 
     private var footer: some View {
         HStack(spacing: 2) {
-            IconButton(systemName: "arrow.uturn.backward", help: "Back to previous version") { model.back() }
+            IconButton(systemName: "arrow.uturn.backward", help: L("Back to previous version")) { model.back() }
                 .disabled(model.history.isEmpty)
             if !model.expanded {
                 IconButton(systemName: model.showOriginal ? "doc.text.fill" : "doc.text",
-                           help: "Show original text") { model.showOriginal.toggle() }
+                           help: L("Show original text")) { model.showOriginal.toggle() }
             }
             if model.isLoading {
-                IconButton(systemName: "stop.fill", help: "Stop") { model.stop() }
+                IconButton(systemName: "stop.fill", help: L("Stop")) { model.stop() }
             } else {
-                IconButton(systemName: "arrow.clockwise", help: "Translate again") { model.run(.translate) }
+                IconButton(systemName: "arrow.clockwise", help: L("Translate again")) { model.run(.translate) }
             }
 
             if !model.result.isEmpty {
-                Text("\(RichText.plain(model.result).count) characters")
+                Text(Lf("%lld characters", RichText.plain(model.result).count))
                     .font(.system(size: 10.5))
                     .foregroundStyle(.tertiary)
                     .padding(.leading, 6)
@@ -544,7 +544,7 @@ struct PopupView: View {
 
             if model.canReplace {
                 Button { model.copy() } label: {
-                    Label(model.copied ? "Copied" : "Copy",
+                    Label(model.copied ? L("Copied") : L("Copy"),
                           systemImage: model.copied ? "checkmark" : "doc.on.doc")
                 }
                 .controlSize(.regular)
@@ -562,7 +562,7 @@ struct PopupView: View {
             } else {
                 // Nothing to replace here (a book, a web page, a dropped file): Copy is the main action.
                 Button { model.copy() } label: {
-                    Label(model.copied ? "Copied" : "Copy",
+                    Label(model.copied ? L("Copied") : L("Copy"),
                           systemImage: model.copied ? "checkmark" : "doc.on.doc")
                 }
                 .keyboardShortcut(.return, modifiers: .command)

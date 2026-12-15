@@ -47,7 +47,7 @@ enum ScreenOCR {
         let content = try await SCShareableContent.current
         let displayID = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID
         guard let display = content.displays.first(where: { $0.displayID == displayID }) ?? content.displays.first else {
-            throw AIError.api("Can't find the screen to capture.")
+            throw AIError.api(L("Can't find the screen to capture."))
         }
         let config = SCStreamConfiguration()
         // sourceRect is in points with the origin at the top left of the display.
@@ -77,7 +77,7 @@ enum ScreenOCR {
             }
             let text = join(lines.sorted { $0.box.midY > $1.box.midY }) // top of the picture first
             guard !text.isEmpty else {
-                throw AIError.api("No text found in the selected area.")
+                throw AIError.api(L("No text found in the selected area."))
             }
             return text
         }.value
