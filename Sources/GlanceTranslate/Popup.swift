@@ -99,6 +99,8 @@ final class PopupModel: ObservableObject {
     /// Corner grip drag: `true` when the drag ends.
     var onGripDrag: (_ ended: Bool) -> Void = { _ in }
     private var task: Task<Void, Never>?
+    /// The history entry for the translation on screen.
+    private var historyID: UUID?
 
     /// Above this many characters the popup opens straight in reader mode.
     static let autoExpandLength = 1500
@@ -134,6 +136,11 @@ final class PopupModel: ObservableObject {
                 guard !Task.isCancelled else { return }
                 if !started { throw AIError.empty }
                 result = result.trimmingCharacters(in: .whitespacesAndNewlines)
+                if action == .translate {
+                    historyID = HistoryStore.shared.record(source: source, result: result, language: language)
+                } else if let historyID {
+                    HistoryStore.shared.update(id: historyID, result: result)
+                }
             } catch {
                 if !Task.isCancelled { self.error = error.localizedDescription }
             }
@@ -676,7 +683,8 @@ final class PopupController {
     private var liveResizeObserver: NSObjectProtocol?
     private var ignoreMovesUntil = Date.distantPast
 
-    func show(_ selection: Selection, sourceApp: NSRunningApplication?) {
+    /// `saved`: show this saved translation instead of translating again.
+    func show(_ selection: Selection, sourceApp: NSRunningApplication?, saved: HistoryEntry? = nil) {
         close()
         anchor = selection.rect ?? CGRect(origin: NSEvent.mouseLocation, size: .zero)
         // Some apps (e.g. Arc) report odd selection bounds, so fall back to the mouse's screen.
