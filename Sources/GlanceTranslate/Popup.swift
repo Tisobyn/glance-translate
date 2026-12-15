@@ -525,22 +525,34 @@ struct PopupView: View {
 
             Spacer()
 
-            Button { model.copy() } label: {
-                Label(model.copied ? "Copied" : "Copy",
-                      systemImage: model.copied ? "checkmark" : "doc.on.doc")
-            }
-            .controlSize(.regular)
-            .disabled(model.result.isEmpty)
+            if model.canReplace {
+                Button { model.copy() } label: {
+                    Label(model.copied ? "Copied" : "Copy",
+                          systemImage: model.copied ? "checkmark" : "doc.on.doc")
+                }
+                .controlSize(.regular)
+                .disabled(model.result.isEmpty)
 
-            Button { model.onReplace(model.result) } label: {
-                Label("Replace", systemImage: "text.insert")
+                Button { model.onReplace(model.result) } label: {
+                    Label("Replace", systemImage: "text.insert")
+                }
+                .keyboardShortcut(.return, modifiers: .command)
+                .buttonStyle(.borderedProminent)
+                .controlSize(.regular)
+                .disabled(model.result.isEmpty || model.isLoading)
+                .help("Paste over the selected text (⌘↩)")
+                .padding(.leading, 4)
+            } else {
+                // Nothing to replace here (a book, a web page, a dropped file): Copy is the main action.
+                Button { model.copy() } label: {
+                    Label(model.copied ? "Copied" : "Copy",
+                          systemImage: model.copied ? "checkmark" : "doc.on.doc")
+                }
+                .keyboardShortcut(.return, modifiers: .command)
+                .buttonStyle(.borderedProminent)
+                .controlSize(.regular)
+                .disabled(model.result.isEmpty)
             }
-            .keyboardShortcut(.return, modifiers: .command)
-            .buttonStyle(.borderedProminent)
-            .controlSize(.regular)
-            .disabled(model.result.isEmpty || model.isLoading || !model.canReplace)
-            .help("Paste over the selected text (⌘↩)")
-            .padding(.leading, 4)
         }
     }
 }
@@ -821,7 +833,7 @@ final class PopupController {
 
         // No source app (text came from a drop or the menu bar icon) → nothing to paste back into.
         let model = PopupModel(source: selection.text, screenFrame: screen?.visibleFrame ?? .zero,
-                               canReplace: sourceApp != nil)
+                               canReplace: sourceApp != nil && !TextIO.focusedTextIsReadOnly())
         model.onClose = { [weak self] in self?.close() }
         model.onOpenSettings = { [weak self] in
             self?.close()
