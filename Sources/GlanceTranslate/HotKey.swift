@@ -2,29 +2,43 @@ import Carbon.HIToolbox
 import Foundation
 
 /// Global hotkey via Carbon. Works without Accessibility permission.
+/// There is one manager per shortcut (`shared` for translate, `screenshot` for screenshot translate).
 final class HotKeyManager {
-    static let shared = HotKeyManager()
+    static let shared = HotKeyManager(id: 1)
+    static let screenshot = HotKeyManager(id: 2)
+
     var onPress: (() -> Void)?
+    private let id: UInt32
     private var ref: EventHotKeyRef?
-    private var handlerInstalled = false
     private(set) var current: Shortcut?
+
+    private static var managers: [UInt32: HotKeyManager] = [:]
+    private static var handlerInstalled = false
+
+    private init(id: UInt32) {
+        self.id = id
+        Self.managers[id] = self
+    }
 
     func register(_ shortcut: Shortcut) {
         unregister()
         current = shortcut
 
-        if !handlerInstalled {
+        if !Self.handlerInstalled {
             var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard),
                                      eventKind: UInt32(kEventHotKeyPressed))
-            InstallEventHandler(GetApplicationEventTarget(), { _, _, _ in
-                DispatchQueue.main.async { HotKeyManager.shared.onPress?() }
+            InstallEventHandler(GetApplicationEventTarget(), { _, event, _ in
+                var hotKeyID = EventHotKeyID()
+                GetEventParameter(event, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID),
+                                  nil, MemoryLayout<EventHotKeyID>.size, nil, &hotKeyID)
+                DispatchQueue.main.async { HotKeyManager.managers[hotKeyID.id]?.onPress?() }
                 return noErr
             }, 1, &spec, nil, nil)
-            handlerInstalled = true
+            Self.handlerInstalled = true
         }
 
-        let id = EventHotKeyID(signature: OSType(0x5354_524E), id: 1) // "STRN"
-        RegisterEventHotKey(shortcut.keyCode, shortcut.modifiers, id,
+        let hotKeyID = EventHotKeyID(signature: OSType(0x5354_524E), id: id) // "STRN"
+        RegisterEventHotKey(shortcut.keyCode, shortcut.modifiers, hotKeyID,
                             GetApplicationEventTarget(), 0, &ref)
     }
 

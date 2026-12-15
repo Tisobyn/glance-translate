@@ -35,7 +35,9 @@ enum AIClient {
         case .gemini: return try await gemini(prompt, key: key, model: s.currentModel)
         case .claude: return try await claude(prompt, key: key, model: s.currentModel)
         case .apple: return try await apple(prompt)
+        case .appleTranslate: throw AIError.api("Apple Translation only translates. Pick an AI provider to rewrite text.")
         case .local: return try await local(prompt, baseURL: s.localBaseURL, model: s.currentModel)
+        case .openai: return try await local(prompt, baseURL: openAIBaseURL, model: s.currentModel, key: key)
         }
     }
 
@@ -93,7 +95,9 @@ enum AIClient {
         return list.compactMap { $0["id"] as? String }.sorted()
     }
 
-    static func local(_ prompt: String, baseURL: String, model: String) async throws -> String {
+    static let openAIBaseURL = "https://api.openai.com/v1"
+
+    static func local(_ prompt: String, baseURL: String, model: String, key: String = "") async throws -> String {
         var model = model
         do {
             if model.isEmpty {
@@ -108,6 +112,7 @@ enum AIClient {
             }
             var req = URLRequest(url: url, timeoutInterval: 180)
             req.httpMethod = "POST"
+            if !key.isEmpty { req.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization") }
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
             let body: [String: Any] = [
                 "model": model,

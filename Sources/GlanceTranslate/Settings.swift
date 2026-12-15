@@ -3,7 +3,7 @@ import Security
 import Carbon.HIToolbox
 
 enum Provider: String, CaseIterable, Identifiable {
-    case gemini, claude, apple, local
+    case apple, appleTranslate, local, claude, gemini, openai
     var id: String { rawValue }
 
     var title: String {
@@ -11,7 +11,9 @@ enum Provider: String, CaseIterable, Identifiable {
         case .gemini: return "Google Gemini"
         case .claude: return "Anthropic Claude"
         case .apple: return "Apple Intelligence (on-device)"
+        case .appleTranslate: return "Apple Translation (on-device, translate only)"
         case .local: return "Local model (Ollama / LM Studio)"
+        case .openai: return "OpenAI"
         }
     }
 
@@ -20,18 +22,24 @@ enum Provider: String, CaseIterable, Identifiable {
         case .gemini: return "Gemini"
         case .claude: return "Claude"
         case .apple: return "Apple"
+        case .appleTranslate: return "Apple Translation"
         case .local: return "Local"
+        case .openai: return "OpenAI"
         }
     }
 
+    /// Apple Translation only translates; the rewrite buttons (Shorter, Formal…) need a language model.
+    var canRewrite: Bool { self != .appleTranslate }
+
     /// Cloud providers need an API key; on-device and local ones do not.
-    var needsKey: Bool { self == .gemini || self == .claude }
+    var needsKey: Bool { self == .gemini || self == .claude || self == .openai }
 
     var defaultModel: String {
         switch self {
         case .gemini: return "gemini-3.8-flash"
         case .claude: return "claude-opus-5-5"
-        case .apple, .local: return ""
+        case .openai: return "gpt-5-mini"
+        case .apple, .appleTranslate, .local: return ""
         }
     }
 
@@ -39,7 +47,8 @@ enum Provider: String, CaseIterable, Identifiable {
         switch self {
         case .gemini: return URL(string: "https://aistudio.google.com/apikey")
         case .claude: return URL(string: "https://platform.claude.com/settings/keys")
-        case .apple, .local: return nil
+        case .openai: return URL(string: "https://platform.openai.com/api-keys")
+        case .apple, .appleTranslate, .local: return nil
         }
     }
 
@@ -65,7 +74,13 @@ enum Provider: String, CaseIterable, Identifiable {
                 ModelOption(id: "claude-haiku-5-5", name: "Claude Haiku 5.5", free: false),
                 ModelOption(id: "claude-fable-5-2", name: "Claude Fable 5.2", free: false),
             ]
-        case .apple, .local:
+        case .openai:
+            return [
+                ModelOption(id: "gpt-5-mini", name: "GPT-5 mini", free: false),
+                ModelOption(id: "gpt-5-nano", name: "GPT-5 nano", free: false),
+                ModelOption(id: "gpt-5", name: "GPT-5", free: false),
+            ]
+        case .apple, .appleTranslate, .local:
             return []
         }
     }
@@ -73,6 +88,7 @@ enum Provider: String, CaseIterable, Identifiable {
     func displayName(for model: String) -> String {
         switch self {
         case .apple: return "Apple on-device"
+        case .appleTranslate: return "Apple Translation"
         case .local: return model.isEmpty ? "Local model" : model
         default: return models.first { $0.id == model }?.name ?? model
         }
@@ -101,6 +117,7 @@ struct Shortcut: Codable, Equatable {
     static let optT = Shortcut(keyCode: UInt32(kVK_ANSI_T), modifiers: UInt32(optionKey), display: "⌥T")
     static let optSpace = Shortcut(keyCode: UInt32(kVK_Space), modifiers: UInt32(optionKey), display: "⌥Space")
     static let ctrlOptT = Shortcut(keyCode: UInt32(kVK_ANSI_T), modifiers: UInt32(controlKey | optionKey), display: "⌃⌥T")
+    static let optShiftT = Shortcut(keyCode: UInt32(kVK_ANSI_T), modifiers: UInt32(optionKey | shiftKey), display: "⇧⌥T")
     static let presets: [Shortcut] = [.optT, .optSpace, .ctrlOptT]
 }
 
@@ -176,17 +193,25 @@ final class Settings: ObservableObject {
     @Published var shortcut: Shortcut {
         didSet { d.set(try? JSONEncoder().encode(shortcut), forKey: "shortcut") }
     }
+    /// Shortcut for "Translate Screenshot" (drag a rectangle, read the text in it).
+    @Published var screenshotShortcut: Shortcut {
+        didSet { d.set(try? JSONEncoder().encode(screenshotShortcut), forKey: "screenshotShortcut") }
+    }
     /// Press ⌘C twice quickly to translate what was copied.
     @Published var doubleCopy: Bool { didSet { d.set(doubleCopy, forKey: "doubleCopy") } }
     /// Show a small Translate button after selecting text with the mouse.
     @Published var selectionButton: Bool { didSet { d.set(selectionButton, forKey: "selectionButton") } }
+    /// Keep past translations on this Mac (see HistoryStore).
+    @Published var saveHistory: Bool { didSet { d.set(saveHistory, forKey: "saveHistory") } }
     @Published var geminiModel: String { didSet { d.set(geminiModel, forKey: "geminiModel") } }
     @Published var claudeModel: String { didSet { d.set(claudeModel, forKey: "claudeModel") } }
+    @Published var openaiModel: String { didSet { d.set(openaiModel, forKey: "openaiModel") } }
     @Published var localBaseURL: String { didSet { d.set(localBaseURL, forKey: "localBaseURL") } }
     @Published var localModel: String { didSet { d.set(localModel, forKey: "localModel") } }
     // Keys are read lazily from KeyStore (see loadKeys).
     @Published var geminiKey: String = "" { didSet { if !loadingKeys { KeyStore.set(geminiKey, account: "gemini") } } }
     @Published var claudeKey: String = "" { didSet { if !loadingKeys { KeyStore.set(claudeKey, account: "claude") } } }
+    @Published var openaiKey: String = "" { didSet { if !loadingKeys { KeyStore.set(openaiKey, account: "openai") } } }
     private var keysLoaded = false
     private var loadingKeys = false
 
@@ -194,8 +219,9 @@ final class Settings: ObservableObject {
 
     private init() {
         // New installs use Apple's on-device model when this Mac supports it: free, private, no key.
+        // Otherwise Apple's translation, which also needs no key. Gemini is the last resort (macOS 14).
         provider = Provider(rawValue: d.string(forKey: "provider") ?? "")
-            ?? (AIClient.appleSupported() ? .apple : .gemini)
+            ?? (AIClient.appleSupported() ? .apple : AppleTranslation.isSupported ? .appleTranslate : .gemini)
         targetLanguage = d.string(forKey: "targetLanguage") ?? "English"
         recentLanguages = d.stringArray(forKey: "recentLanguages") ?? []
         fallbackLanguage = d.string(forKey: "fallbackLanguage") ?? "English"
@@ -204,13 +230,16 @@ final class Settings: ObservableObject {
         systemPrompt = d.string(forKey: "systemPrompt") ?? AIClient.defaultSystemPrompt
         prompts = d.dictionary(forKey: "prompts") as? [String: String] ?? [:]
         shortcut = d.data(forKey: "shortcut").flatMap { try? JSONDecoder().decode(Shortcut.self, from: $0) } ?? .optT
+        screenshotShortcut = d.data(forKey: "screenshotShortcut").flatMap { try? JSONDecoder().decode(Shortcut.self, from: $0) } ?? .optShiftT
         doubleCopy = d.object(forKey: "doubleCopy") as? Bool ?? true
         selectionButton = d.object(forKey: "selectionButton") as? Bool ?? true
+        saveHistory = d.object(forKey: "saveHistory") as? Bool ?? true
         let savedGemini = d.string(forKey: "geminiModel")
         // Old builds defaulted to an alias; move those users to the new default.
         geminiModel = (savedGemini == nil || savedGemini == "gemini-flash-latest")
             ? Provider.gemini.defaultModel : savedGemini!
         claudeModel = d.string(forKey: "claudeModel") ?? Provider.claude.defaultModel
+        openaiModel = d.string(forKey: "openaiModel") ?? Provider.openai.defaultModel
         localBaseURL = d.string(forKey: "localBaseURL") ?? Settings.defaultLocalURL
         localModel = d.string(forKey: "localModel") ?? ""
     }
@@ -222,6 +251,7 @@ final class Settings: ObservableObject {
         loadingKeys = true
         geminiKey = KeyStore.get(account: "gemini") ?? ""
         claudeKey = KeyStore.get(account: "claude") ?? ""
+        openaiKey = KeyStore.get(account: "openai") ?? ""
         loadingKeys = false
     }
 
@@ -231,7 +261,8 @@ final class Settings: ObservableObject {
         switch provider {
         case .gemini: key = geminiKey
         case .claude: key = claudeKey
-        case .apple, .local: key = ""
+        case .openai: key = openaiKey
+        case .apple, .appleTranslate, .local: key = ""
         }
         return key.trimmingCharacters(in: .whitespacesAndNewlines)
     }
@@ -241,8 +272,9 @@ final class Settings: ObservableObject {
         switch provider {
         case .gemini: m = geminiModel
         case .claude: m = claudeModel
+        case .openai: m = openaiModel
         case .local: m = localModel
-        case .apple: m = ""
+        case .apple, .appleTranslate: m = ""
         }
         let trimmed = m.trimmingCharacters(in: .whitespaces)
         return trimmed.isEmpty ? provider.defaultModel : trimmed
@@ -256,7 +288,7 @@ final class Settings: ObservableObject {
         var isConfigured: Bool {
         guard provider.needsKey else { return true }
         if keysLoaded { return !currentKey.isEmpty }
-        return KeyStore.exists(account: provider == .gemini ? "gemini" : "claude")
+        return KeyStore.exists(account: provider.rawValue)
     }
 }
 

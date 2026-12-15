@@ -22,12 +22,16 @@
 - **Rewrite buttons.** Shorter, Simpler, Formal, Casual and Explain. You can edit every prompt.
 - **Replace.** Press ⌘↩ to paste the result over the text you selected.
 - **Reader view for long text.** The original and the translation side by side.
+- **Translate a screenshot.** Press ⇧⌥T, drag a box around any text on the screen (an image, a video, a PDF) and see it translated. The text is read on your Mac.
 - **Choose your AI.**
+  - Apple Translation: on your Mac, free, no key, no setup. Translate only.
   - Google Gemini: free tier available.
   - Anthropic Claude.
   - Apple Intelligence: on your Mac, free and private.
   - A local model through Ollama or LM Studio.
-- **Private by design.** Translations are never saved. Your text goes only to the AI you choose.
+- **Drag and drop.** Drop text, a text file or a PDF on the popup or on the menu bar icon to translate it.
+- **History.** Your last 200 translations are saved on this Mac. Search them, copy them, or open one again without a new request. You can turn it off.
+- **Private by design.** Your text goes only to the AI you choose. History stays in a private file on your Mac.
 
 <p align="center">
   <img src="docs/screenshots/reader.png" width="720" alt="Reader view with original and translation side by side">
@@ -36,6 +40,15 @@
 <p align="center">
   <img src="docs/screenshots/popup-dark.png" width="560" alt="Popup in dark mode">
 </p>
+
+## What's new in 1.3
+
+- **Translate a screenshot.** Press ⇧⌥T (you can change it in Settings → General), drag a box around any text on the screen and it is translated. Needs the Screen Recording permission. The text is read on your Mac with Apple's text recognition.
+- **Apple Translation, no key needed.** A new provider that uses the translation built into macOS 15 or later. Free and private. It is the default on Macs without Apple Intelligence. It only translates, so the rewrite buttons are hidden while it is selected.
+- **OpenAI** is now a provider too.
+- **Better language detection.** The app now finds the language of your text on the Mac, instead of asking the AI to guess. If the text is already in your target language, it is translated into your fallback language. The popup shows the language of the result.
+- **Drag and drop.** Drop text, a text file, a Word/RTF/HTML file or a PDF on the popup, or on the menu bar icon.
+- **Translation history.** A new **History** page in Settings, and **History…** in the menu bar menu. Saved between launches. Turn it off in the same place.
 
 ## Settings
 
@@ -104,6 +117,9 @@ Sources/GlanceTranslate/
   AIClient.swift           Gemini, Claude, Apple and local models
   AIStream.swift           live (streaming) answers
   Popup.swift              the translation popup
+  LanguageDetector.swift   finds the language of the text
+  DroppedContent.swift     reads dropped text, files and PDFs
+  History.swift            saved translations
   Settings*.swift          settings data and window
   HotKey.swift             global keyboard shortcut
 ```

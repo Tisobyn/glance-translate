@@ -48,10 +48,16 @@ enum PromptAction: String, CaseIterable, Identifiable {
         }
     }
 
+    /// The language to use when the text is already in the target language.
+    static func fallback(for language: String) -> String {
+        let fallback = Settings.shared.fallbackLanguage
+        if fallback == language { return language == "English" ? "Spanish" : "English" }
+        return fallback
+    }
+
     func prompt(text: String, language: String) -> String {
         let s = Settings.shared
-        var fallback = s.fallbackLanguage
-        if fallback == language { fallback = language == "English" ? "Spanish" : "English" }
+        let fallback = Self.fallback(for: language)
         var p = s.template(for: self)
             .replacingOccurrences(of: "{language}", with: language)
             .replacingOccurrences(of: "{fallback}", with: fallback)
@@ -73,7 +79,12 @@ enum PromptAction: String, CaseIterable, Identifiable {
 
 @MainActor
 final class PopupModel: ObservableObject {
-    let source: String
+    /// The original text. Changes when you drop other text or a file on the popup.
+    @Published private(set) var source: String
+    /// False after a drop: the text did not come from the app that was in front, so Replace makes no sense.
+    @Published private(set) var canReplace: Bool
+    /// True while something is dragged over the popup.
+    @Published var dropTargeted = false
     /// Visible area of the screen the popup is on; used to size the popup.
     let screenFrame: CGRect
     @Published var result = ""
@@ -85,7 +96,11 @@ final class PopupModel: ObservableObject {
     @Published var error: String?
     @Published var showOriginal = false
     @Published var copied = false
+    /// The language you picked.
     @Published var language: String
+    /// The language of the text on screen. Differs from `language` when the text was already
+    /// in the picked language, so we used the fallback language instead.
+    @Published var resultLanguage: String
     /// Large side-by-side reader instead of the compact popup.
     @Published var expanded: Bool
     @Published var fontSize: CGFloat {
@@ -99,14 +114,18 @@ final class PopupModel: ObservableObject {
     /// Corner grip drag: `true` when the drag ends.
     var onGripDrag: (_ ended: Bool) -> Void = { _ in }
     private var task: Task<Void, Never>?
+    /// The history entry for the translation on screen.
+    private var historyID: UUID?
 
     /// Above this many characters the popup opens straight in reader mode.
     static let autoExpandLength = 1500
 
-    init(source: String, screenFrame: CGRect) {
+    init(source: String, screenFrame: CGRect, canReplace: Bool = true) {
         self.source = source
+        self.canReplace = canReplace
         self.screenFrame = screenFrame
         self.language = Settings.shared.targetLanguage
+        self.resultLanguage = Settings.shared.targetLanguage
         self.fontSize = CGFloat(Settings.shared.popupFontSize)
         self.expanded = source.count > Self.autoExpandLength
     }
@@ -116,13 +135,27 @@ final class PopupModel: ObservableObject {
         // Rewrites work on the current translation; translate/explain work on the original.
         let input = (action == .translate || action == .explain || result.isEmpty) ? source : result
         let previous = result
+        var target = language
+        if input == source {
+            // Decide on the Mac whether the text is already in the picked language.
+            // We only use this to pick the target; the AI still sees the plain text.
+            if action == .translate, LanguageDetector.detect(source) == language {
+                target = PromptAction.fallback(for: language)
+            }
+        } else {
+            target = resultLanguage // rewriting the translation: keep its language
+        }
+        if action == .translate { resultLanguage = target }
         isLoading = true
         waitingForFirstChunk = true
         error = nil
         task = Task {
             do {
                 var started = false
-                for try await text in AIClient.stream(action.prompt(text: input, language: language)) {
+                let stream = Settings.shared.provider == .appleTranslate
+                    ? AppleTranslation.stream(input, to: target)
+                    : AIClient.stream(action.prompt(text: input, language: target))
+                for try await text in stream {
                     guard !Task.isCancelled else { return }
                     if !started {
                         started = true
@@ -134,6 +167,11 @@ final class PopupModel: ObservableObject {
                 guard !Task.isCancelled else { return }
                 if !started { throw AIError.empty }
                 result = result.trimmingCharacters(in: .whitespacesAndNewlines)
+                if action == .translate {
+                    historyID = HistoryStore.shared.record(source: source, result: result, language: target)
+                } else if let historyID {
+                    HistoryStore.shared.update(id: historyID, result: result)
+                }
             } catch {
                 if !Task.isCancelled { self.error = error.localizedDescription }
             }
@@ -144,8 +182,28 @@ final class PopupModel: ObservableObject {
         }
     }
 
+    /// Translates text (or a file's text) that was dropped on the popup.
+    func drop(_ text: String) {
+        task?.cancel()
+        source = text
+        canReplace = false
+        result = ""
+        history.removeAll()
+        showOriginal = false
+        expanded = text.count > Self.autoExpandLength
+        run(.translate)
+    }
+
+    func showDropError(_ message: String) {
+        task?.cancel()
+        isLoading = false
+        waitingForFirstChunk = false
+        error = message
+    }
+
     func changeLanguage(_ lang: String) {
         language = lang
+        resultLanguage = lang
         Settings.shared.targetLanguage = lang
         history.removeAll()
         run(.translate)
@@ -168,6 +226,13 @@ final class PopupModel: ObservableObject {
     func smallerText() { fontSize = max(fontSize - 1, 11) }
 
     func cancel() { task?.cancel() }
+
+    /// Stops a running translation and keeps what has arrived so far.
+    func stop() {
+        task?.cancel()
+        isLoading = false
+        waitingForFirstChunk = false
+    }
 
     // MARK: Sizing rules
 
@@ -222,6 +287,7 @@ struct PopupView: View {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .strokeBorder(Color.primary.opacity(0.12), lineWidth: 0.5)
         )
+        .overlay { if model.dropTargeted { DropHint() } }
         .fixedSize(horizontal: !model.manualSize, vertical: !model.manualSize)
     }
 
@@ -303,7 +369,7 @@ struct PopupView: View {
                         .textSelection(.enabled)
                 }
                 Divider().opacity(0.6)
-                readerColumn(title: "\(flag(for: model.language))  \(model.language)") {
+                readerColumn(title: "\(flag(for: model.resultLanguage))  \(model.resultLanguage)") {
                     if let error = model.error {
                         errorBox(error)
                     } else if model.result.isEmpty {
@@ -376,8 +442,8 @@ struct PopupView: View {
                 }
             } label: {
                 HStack(spacing: 5) {
-                    Text(flag(for: model.language))
-                    Text(model.language)
+                    Text(flag(for: model.resultLanguage))
+                    Text(model.resultLanguage)
                     Image(systemName: "chevron.down").font(.system(size: 8, weight: .bold))
                 }
                 .font(.system(size: 12, weight: .semibold))
@@ -430,13 +496,18 @@ struct PopupView: View {
         .background(RoundedRectangle(cornerRadius: 8).fill(Color.orange.opacity(0.1)))
     }
 
-    private var chips: some View {
-        HStack(spacing: 6) {
-            ForEach(PromptAction.allCases.filter { $0 != .translate }) { action in
-                ChipButton(title: action.title, systemName: action.icon) { model.run(action) }
+    @ViewBuilder private var chips: some View {
+        if Settings.shared.provider.canRewrite {
+            HStack(spacing: 6) {
+                ForEach(PromptAction.allCases.filter { $0 != .translate }) { action in
+                    ChipButton(title: action.title, systemName: action.icon) { model.run(action) }
+                }
             }
+            .disabled(model.isLoading)
+        } else {
+            // Apple Translation can't rewrite. Point to the providers that can.
+            ChipButton(title: "Rewrite with AI…", systemName: "sparkles") { model.onOpenSettings() }
         }
-        .disabled(model.isLoading)
     }
 
     private var footer: some View {
@@ -447,8 +518,11 @@ struct PopupView: View {
                 IconButton(systemName: model.showOriginal ? "doc.text.fill" : "doc.text",
                            help: "Show original text") { model.showOriginal.toggle() }
             }
-            IconButton(systemName: "arrow.clockwise", help: "Translate again") { model.run(.translate) }
-                .disabled(model.isLoading)
+            if model.isLoading {
+                IconButton(systemName: "stop.fill", help: "Stop") { model.stop() }
+            } else {
+                IconButton(systemName: "arrow.clockwise", help: "Translate again") { model.run(.translate) }
+            }
 
             if !model.result.isEmpty {
                 Text("\(RichText.plain(model.result).count) characters")
@@ -459,22 +533,34 @@ struct PopupView: View {
 
             Spacer()
 
-            Button { model.copy() } label: {
-                Label(model.copied ? "Copied" : "Copy",
-                      systemImage: model.copied ? "checkmark" : "doc.on.doc")
-            }
-            .controlSize(.regular)
-            .disabled(model.result.isEmpty)
+            if model.canReplace {
+                Button { model.copy() } label: {
+                    Label(model.copied ? "Copied" : "Copy",
+                          systemImage: model.copied ? "checkmark" : "doc.on.doc")
+                }
+                .controlSize(.regular)
+                .disabled(model.result.isEmpty)
 
-            Button { model.onReplace(model.result) } label: {
-                Label("Replace", systemImage: "text.insert")
+                Button { model.onReplace(model.result) } label: {
+                    Label("Replace", systemImage: "text.insert")
+                }
+                .keyboardShortcut(.return, modifiers: .command)
+                .buttonStyle(.borderedProminent)
+                .controlSize(.regular)
+                .disabled(model.result.isEmpty || model.isLoading)
+                .help("Paste over the selected text (⌘↩)")
+                .padding(.leading, 4)
+            } else {
+                // Nothing to replace here (a book, a web page, a dropped file): Copy is the main action.
+                Button { model.copy() } label: {
+                    Label(model.copied ? "Copied" : "Copy",
+                          systemImage: model.copied ? "checkmark" : "doc.on.doc")
+                }
+                .keyboardShortcut(.return, modifiers: .command)
+                .buttonStyle(.borderedProminent)
+                .controlSize(.regular)
+                .disabled(model.result.isEmpty)
             }
-            .keyboardShortcut(.return, modifiers: .command)
-            .buttonStyle(.borderedProminent)
-            .controlSize(.regular)
-            .disabled(model.result.isEmpty || model.isLoading)
-            .help("Paste over the selected text (⌘↩)")
-            .padding(.leading, 4)
         }
     }
 }
@@ -563,6 +649,24 @@ struct ChipButton: View {
     }
 }
 
+/// Shown over the popup while text or a file is dragged onto it.
+struct DropHint: View {
+    var body: some View {
+        RoundedRectangle(cornerRadius: 16, style: .continuous)
+            .fill(Color.accentColor.opacity(0.14))
+            .overlay(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(Color.accentColor, style: StrokeStyle(lineWidth: 2, dash: [7, 5]))
+            )
+            .overlay {
+                Label("Drop text or a file to translate", systemImage: "square.and.arrow.down")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Color.accentColor)
+            }
+            .allowsHitTesting(false)
+    }
+}
+
 /// Small round icon button.
 struct IconButton: View {
     let systemName: String
@@ -617,9 +721,15 @@ private struct HeightKey: PreferenceKey {
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
 }
 
+/// Blurred background that also drags the popup when you press on any empty area.
+final class DraggableEffectView: NSVisualEffectView {
+    override var mouseDownCanMoveWindow: Bool { true }
+    override func mouseDown(with event: NSEvent) { window?.performDrag(with: event) }
+}
+
 struct VisualEffect: NSViewRepresentable {
     func makeNSView(context: Context) -> NSVisualEffectView {
-        let v = NSVisualEffectView()
+        let v = DraggableEffectView()
         v.material = .popover
         v.blendingMode = .behindWindow
         v.state = .active
@@ -632,8 +742,12 @@ struct VisualEffect: NSViewRepresentable {
 // MARK: - Panel
 
 /// Floating panel that does not activate our app.
-final class PopupPanel: NSPanel {
+final class PopupPanel: NSPanel, NSDraggingDestination {
     var onEscape: () -> Void = {}
+    /// Called when something is dragged over (true) or away from (false) the popup.
+    var onDragTargeted: (Bool) -> Void = { _ in }
+    /// Called with what was dropped. Returns false if it could not be used.
+    var onDrop: (NSPasteboard) -> Bool = { _ in false }
 
     init() {
         super.init(contentRect: NSRect(x: 0, y: 0, width: 420, height: 180),
@@ -649,6 +763,27 @@ final class PopupPanel: NSPanel {
         hidesOnDeactivate = false
         isMovableByWindowBackground = true
         isReleasedWhenClosed = false
+        registerForDraggedTypes(DroppedContent.types)
+    }
+
+    func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
+        guard DroppedContent.canRead(sender.draggingPasteboard) else { return [] }
+        onDragTargeted(true)
+        return .copy
+    }
+
+    func draggingUpdated(_ sender: NSDraggingInfo) -> NSDragOperation {
+        DroppedContent.canRead(sender.draggingPasteboard) ? .copy : []
+    }
+
+    func draggingExited(_ sender: NSDraggingInfo?) { onDragTargeted(false) }
+    func draggingEnded(_ sender: NSDraggingInfo) { onDragTargeted(false) }
+
+    func prepareForDragOperation(_ sender: NSDraggingInfo) -> Bool { true }
+
+    func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
+        onDragTargeted(false)
+        return onDrop(sender.draggingPasteboard)
     }
 
     override var canBecomeKey: Bool { true }
@@ -675,8 +810,17 @@ final class PopupController {
     private var gripStart: (mouse: NSPoint, frame: NSRect)?
     private var liveResizeObserver: NSObjectProtocol?
     private var ignoreMovesUntil = Date.distantPast
+    /// A mouse press outside the popup that we have not yet decided what to do with.
+    private var outsidePress = false
+    /// What the drag pasteboard held when that press started. It changes when a drag-and-drop begins.
+    private var dragPasteboardCount = 0
+    /// True while the user drags something from another app (so we must not close the popup).
+    private var dragFromOutside = false
+    /// Set when something was dropped on the popup.
+    private var didDrop = false
 
-    func show(_ selection: Selection, sourceApp: NSRunningApplication?) {
+    /// `saved`: show this saved translation instead of translating again.
+    func show(_ selection: Selection, sourceApp: NSRunningApplication?, saved: HistoryEntry? = nil) {
         close()
         anchor = selection.rect ?? CGRect(origin: NSEvent.mouseLocation, size: .zero)
         // Some apps (e.g. Arc) report odd selection bounds, so fall back to the mouse's screen.
@@ -691,7 +835,13 @@ final class PopupController {
         placedOnce = false
         userResized = false
 
-        let model = PopupModel(source: selection.text, screenFrame: screen?.visibleFrame ?? .zero)
+        outsidePress = false
+        dragFromOutside = false
+        didDrop = false
+
+        // No source app (text came from a drop or the menu bar icon) → nothing to paste back into.
+        let model = PopupModel(source: selection.text, screenFrame: screen?.visibleFrame ?? .zero,
+                               canReplace: sourceApp != nil && !TextIO.focusedTextIsReadOnly())
         model.onClose = { [weak self] in self?.close() }
         model.onOpenSettings = { [weak self] in
             self?.close()
@@ -715,6 +865,18 @@ final class PopupController {
         let panel = PopupPanel()
         panel.contentViewController = hosting
         panel.onEscape = { [weak self] in self?.close() }
+        panel.onDragTargeted = { [weak model] targeted in model?.dropTargeted = targeted }
+        panel.onDrop = { [weak self, weak model] pasteboard in
+            guard let model else { return false }
+            self?.didDrop = true
+            do {
+                guard let text = try DroppedContent.read(from: pasteboard) else { return false }
+                model.drop(text)
+            } catch {
+                model.showDropError(error.localizedDescription)
+            }
+            return true
+        }
 
         self.panel = panel
         self.model = model
@@ -755,8 +917,11 @@ final class PopupController {
         }
 
         // A click anywhere outside the popup closes it. (Global monitors never see clicks on our own window.)
-        clickMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]) { [weak self] _ in
-            MainActor.assumeIsolated { self?.close() }
+        // A press that starts dragging text or a file from another app must NOT close it: the drop is the point.
+        clickMonitor = NSEvent.addGlobalMonitorForEvents(
+            matching: [.leftMouseDown, .leftMouseUp, .rightMouseDown, .otherMouseDown]
+        ) { [weak self] event in
+            MainActor.assumeIsolated { self?.outsideMouse(event.type) }
         }
 
         panel.alphaValue = 0
@@ -769,7 +934,63 @@ final class PopupController {
         model.run(.translate)
     }
 
+    private var dragPasteboardChanged: Bool {
+        let drag = NSPasteboard(name: .drag)
+        return drag.changeCount != dragPasteboardCount && DroppedContent.canRead(drag)
+    }
+
+    private func outsideMouse(_ type: NSEvent.EventType) {
+        switch type {
+        case .leftMouseDown:
+            outsidePress = true
+            dragFromOutside = false
+            dragPasteboardCount = NSPasteboard(name: .drag).changeCount
+            // After a moment we know if this press became a drag-and-drop or a plain click or text selection.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
+                MainActor.assumeIsolated { self?.resolveOutsidePress() }
+            }
+        case .leftMouseUp:
+            guard outsidePress else { return }
+            if dragPasteboardChanged { dragFromOutside = true; resolveOutsidePress() } else { close() }
+        default:
+            close()
+        }
+    }
+
+    private func resolveOutsidePress() {
+        guard panel != nil, outsidePress else { return }
+        if dragFromOutside || dragPasteboardChanged {
+            dragFromOutside = true
+            waitForDragEnd()
+        } else if NSEvent.pressedMouseButtons & 1 == 0 {
+            close() // plain click that we already saw end
+        } else {
+            close() // selecting text elsewhere
+        }
+    }
+
+    /// Keeps the popup open until the mouse is released, then gives the drop a moment to land.
+    private func waitForDragEnd() {
+        guard panel != nil, dragFromOutside else { return }
+        if NSEvent.pressedMouseButtons & 1 != 0 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
+                MainActor.assumeIsolated { self?.waitForDragEnd() }
+            }
+            return
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self, self.panel != nil, self.dragFromOutside else { return }
+                self.outsidePress = false
+                self.dragFromOutside = false
+                if !self.didDrop { self.close() }
+            }
+        }
+    }
+
     func close() {
+        outsidePress = false
+        dragFromOutside = false
         model?.cancel()
         if let clickMonitor { NSEvent.removeMonitor(clickMonitor) }
         if let moveObserver { NotificationCenter.default.removeObserver(moveObserver) }

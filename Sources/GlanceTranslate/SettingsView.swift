@@ -6,7 +6,7 @@ import SwiftUI
 // MARK: - Shell
 
 enum SettingsPane: String, CaseIterable, Identifiable {
-    case ai, languages, prompts, general
+    case ai, languages, prompts, history, general
     var id: String { rawValue }
 
     var title: String {
@@ -14,6 +14,7 @@ enum SettingsPane: String, CaseIterable, Identifiable {
         case .ai: return "AI Provider"
         case .languages: return "Languages"
         case .prompts: return "Prompts"
+        case .history: return "History"
         case .general: return "General"
         }
     }
@@ -23,6 +24,7 @@ enum SettingsPane: String, CaseIterable, Identifiable {
         case .ai: return "sparkles"
         case .languages: return "globe"
         case .prompts: return "text.quote"
+        case .history: return "clock.arrow.circlepath"
         case .general: return "gearshape"
         }
     }
@@ -32,6 +34,7 @@ enum SettingsPane: String, CaseIterable, Identifiable {
         case .ai: return .purple
         case .languages: return .blue
         case .prompts: return .orange
+        case .history: return .teal
         case .general: return .gray
         }
     }
@@ -61,6 +64,7 @@ struct SettingsView: View {
                     case .ai: AIPane()
                     case .languages: LanguagesPane()
                     case .prompts: PromptsPane()
+                    case .history: HistoryPane()
                     case .general: GeneralPane()
                     }
                 }
@@ -205,8 +209,9 @@ private struct AIPane: View {
 
             Card(title: "\(settings.provider.shortName) setup") {
                 switch settings.provider {
-                case .gemini, .claude: CloudSetup(provider: settings.provider).id(settings.provider)
+                case .gemini, .claude, .openai: CloudSetup(provider: settings.provider).id(settings.provider)
                 case .apple: AppleSetup()
+                case .appleTranslate: AppleTranslationSetup()
                 case .local: LocalSetup()
                 }
             }
@@ -229,7 +234,9 @@ private struct ProviderCard: View {
         case .gemini: return "sparkle"
         case .claude: return "asterisk"
         case .apple: return "apple.logo"
+        case .appleTranslate: return "translate"
         case .local: return "desktopcomputer"
+        case .openai: return "circle.hexagongrid.fill"
         }
     }
     private var color: Color {
@@ -237,7 +244,9 @@ private struct ProviderCard: View {
         case .gemini: return .blue
         case .claude: return .orange
         case .apple: return .pink
+        case .appleTranslate: return .indigo
         case .local: return .green
+        case .openai: return .teal
         }
     }
     private var tagline: String {
@@ -245,7 +254,9 @@ private struct ProviderCard: View {
         case .gemini: return "Google cloud · needs API key"
         case .claude: return "Anthropic cloud · needs API key"
         case .apple: return "On this Mac · private · offline"
+        case .appleTranslate: return "On this Mac · no setup · translate only"
         case .local: return "Ollama or LM Studio · private"
+        case .openai: return "OpenAI cloud · needs API key"
         }
     }
 
@@ -263,7 +274,8 @@ private struct ProviderCard: View {
                         switch provider {
                         case .gemini: Badge(text: "FREE + $", color: .green)
                         case .claude: Badge(text: "$", color: .orange)
-                        case .apple, .local: Badge(text: "FREE", color: .green)
+                        case .openai: Badge(text: "$", color: .orange)
+                        case .apple, .appleTranslate, .local: Badge(text: "FREE", color: .green)
                         }
                     }
                     Text(tagline).font(.system(size: 11)).foregroundStyle(.secondary)
@@ -300,10 +312,18 @@ private struct CloudSetup: View {
     private static let customTag = "__custom__"
 
     private var storedKey: Binding<String> {
-        provider == .gemini ? $settings.geminiKey : $settings.claudeKey
+        switch provider {
+        case .gemini: return $settings.geminiKey
+        case .openai: return $settings.openaiKey
+        default: return $settings.claudeKey
+        }
     }
     private var modelBinding: Binding<String> {
-        provider == .gemini ? $settings.geminiModel : $settings.claudeModel
+        switch provider {
+        case .gemini: return $settings.geminiModel
+        case .openai: return $settings.openaiModel
+        default: return $settings.claudeModel
+        }
     }
     private var pickerBinding: Binding<String> {
         Binding(
@@ -361,6 +381,8 @@ private struct CloudSetup: View {
             }
             Text(provider == .gemini
                  ? "(free) works with a free AI Studio key, within daily limits. ($) needs billing on."
+                 : provider == .openai
+                 ? "OpenAI is paid per use. Pick “Custom” to type any model ID."
                  : "Claude is paid per use. Haiku is the cheapest and fastest.")
                 .font(.system(size: 11))
                 .foregroundStyle(.secondary)
@@ -423,7 +445,7 @@ private struct CloudSetup: View {
     private func keyWarning(_ key: String) -> String? {
         let k = key.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !k.isEmpty else { return nil }
-        let prefix = provider == .gemini ? "AIza" : "sk-ant-"
+        let prefix = provider == .gemini ? "AIza" : provider == .openai ? "sk-" : "sk-ant-"
         if k.contains(" ") || !k.hasPrefix(prefix) {
             return "This doesn't look like a \(provider.shortName) key. They start with “\(prefix)”."
         }
@@ -447,6 +469,25 @@ private struct AppleSetup: View {
                 Text(reason ?? "Apple on-device model is ready")
                     .font(.system(size: 13, weight: .medium))
                 Text("No key, no internet. Your text never leaves this Mac. Quality is lower than cloud models.")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+private struct AppleTranslationSetup: View {
+    var body: some View {
+        let supported = AppleTranslation.isSupported
+        HStack(spacing: 10) {
+            Image(systemName: supported ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+                .font(.system(size: 18))
+                .foregroundStyle(supported ? .green : .orange)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(supported ? "Apple Translation is ready" : "Apple Translation needs macOS 15 or later.")
+                    .font(.system(size: 13, weight: .medium))
+                Text("No key, no account. The first time you use a language, macOS asks to download it. "
+                     + "It only translates: Shorter, Formal and the other rewrite buttons need an AI provider.")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
             }
@@ -572,8 +613,14 @@ private struct TestConnectionRow: View {
         status = .running
         let start = Date()
         do {
-            let prompt = PromptAction.translate.prompt(text: "Hello! How are you today?", language: settings.targetLanguage)
-            let text = try await AIClient.generate(prompt)
+            let text: String
+            if settings.provider == .appleTranslate {
+                let target = settings.targetLanguage == "English" ? "Spanish" : settings.targetLanguage
+                text = try await AppleTranslation.translate("Hello! How are you today?", to: target)
+            } else {
+                let prompt = PromptAction.translate.prompt(text: "Hello! How are you today?", language: settings.targetLanguage)
+                text = try await AIClient.generate(prompt)
+            }
             status = .ok(text: text.trimmingCharacters(in: .whitespacesAndNewlines),
                          seconds: Date().timeIntervalSince(start))
         } catch {
@@ -678,6 +725,106 @@ private struct LanguageTile: View {
 }
 
 // MARK: - Prompts pane
+
+private struct HistoryPane: View {
+    @ObservedObject var settings = Settings.shared
+    @ObservedObject var store = HistoryStore.shared
+    @State private var search = ""
+    @State private var confirmClear = false
+
+    private var shown: [HistoryEntry] {
+        let q = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else { return store.entries }
+        return store.entries.filter {
+            $0.source.localizedCaseInsensitiveContains(q) || $0.result.localizedCaseInsensitiveContains(q)
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            PaneHeader(title: "History", subtitle: "Your last \(HistoryStore.maxEntries) translations, saved on this Mac.")
+
+            Card {
+                OptionRow(icon: "clock.arrow.circlepath", color: .teal,
+                          title: "Save translation history",
+                          detail: "Kept only on this Mac in a private file. Never sent anywhere. Turn off to stop saving.",
+                          isOn: $settings.saveHistory)
+            }
+
+            if store.entries.isEmpty {
+                Card {
+                    Text(settings.saveHistory ? "Nothing here yet. Translations you make will show up here."
+                                              : "History is off. Turn it on to keep your translations.")
+                        .font(.system(size: 12))
+                        .foregroundStyle(.secondary)
+                }
+            } else {
+                HStack(spacing: 8) {
+                    TextField("Search", text: $search)
+                        .textFieldStyle(.roundedBorder)
+                    Button("Clear All…", role: .destructive) { confirmClear = true }
+                }
+                .padding(.bottom, 12)
+                .confirmationDialog("Delete all saved translations?", isPresented: $confirmClear) {
+                    Button("Delete All", role: .destructive) { store.clear() }
+                }
+
+                if shown.isEmpty {
+                    Text("No matches.").font(.system(size: 12)).foregroundStyle(.secondary)
+                } else {
+                    LazyVStack(spacing: 8) {
+                        ForEach(shown) { entry in HistoryRow(entry: entry) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private struct HistoryRow: View {
+    let entry: HistoryEntry
+    @State private var hover = false
+    @State private var copied = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                Text("\(flag(for: entry.language))  \(entry.language)")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(Color.accentColor)
+                Text(entry.date, style: .relative)
+                    .font(.system(size: 11))
+                    .foregroundStyle(.tertiary)
+                + Text(" ago").font(.system(size: 11)).foregroundStyle(.tertiary)
+                Spacer()
+                IconButton(systemName: copied ? "checkmark" : "doc.on.doc", help: "Copy translation") {
+                    RichText.write(entry.result, to: NSPasteboard.general)
+                    copied = true
+                    Task { try? await Task.sleep(nanoseconds: 1_200_000_000); copied = false }
+                }
+                IconButton(systemName: "arrow.up.forward.square", help: "Open in popup") {
+                    HistoryStore.shared.onOpen(entry)
+                }
+                IconButton(systemName: "trash", help: "Delete") {
+                    HistoryStore.shared.delete(id: entry.id)
+                }
+            }
+            Text(RichText.display(entry.source))
+                .font(.system(size: 12))
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+            Text(RichText.display(entry.result))
+                .font(.system(size: 13))
+                .lineLimit(3)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 10).fill(Color(nsColor: .controlBackgroundColor)))
+        .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Color.primary.opacity(hover ? 0.18 : 0.08)))
+        .onHover { hover = $0 }
+        .textSelection(.enabled)
+    }
+}
 
 private struct PromptsPane: View {
     @ObservedObject var settings = Settings.shared
@@ -823,6 +970,17 @@ private struct GeneralPane: View {
                             .controlSize(.small)
                             .disabled(settings.shortcut == preset)
                     }
+                }
+                Divider()
+                HStack(spacing: 12) {
+                    OptionIcon(icon: "viewfinder", color: .blue)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Translate a screenshot").font(.system(size: 13, weight: .medium))
+                        Text("Press the keys, drag a box around any text on the screen (images, videos, PDFs). Needs Screen Recording permission.")
+                            .font(.system(size: 11)).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    ShortcutRecorder(shortcut: $settings.screenshotShortcut, manager: .screenshot)
                 }
                 Divider()
                 HStack(spacing: 12) {
@@ -1020,6 +1178,7 @@ private struct OptionRow: View {
 /// Click, then press a key combination to set the global shortcut.
 struct ShortcutRecorder: View {
     @Binding var shortcut: Shortcut
+    var manager: HotKeyManager = .shared
     @State private var recording = false
     @State private var monitor: Any?
     @State private var hint: String?
@@ -1063,7 +1222,7 @@ struct ShortcutRecorder: View {
     private func start() {
         hint = nil
         recording = true
-        HotKeyManager.shared.unregister() // so the old shortcut doesn't fire while recording
+        manager.unregister() // so the old shortcut doesn't fire while recording
         monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
             if event.keyCode == UInt16(kVK_Escape) { stop(); return nil }
             if let new = Shortcut(event: event) {
@@ -1080,7 +1239,7 @@ struct ShortcutRecorder: View {
         if let monitor { NSEvent.removeMonitor(monitor) }
         monitor = nil
         recording = false
-        HotKeyManager.shared.register(shortcut)
+        manager.register(shortcut)
     }
 }
 

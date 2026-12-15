@@ -113,6 +113,23 @@ enum TextIO {
         return false
     }
 
+    /// True only when we are sure the focused text can't be edited (a book, a web page, a PDF).
+    /// If the app doesn't say, we assume it can be replaced.
+    static func focusedTextIsReadOnly() -> Bool {
+        guard let el = focusedElement() else { return false }
+        if let role = axString(el, kAXRoleAttribute),
+           ["AXTextField", "AXTextArea", "AXComboBox", "AXSearchField"].contains(role) { return false }
+        var settable: DarwinBoolean = false
+        var known = false
+        for attr in [kAXSelectedTextAttribute, kAXValueAttribute] {
+            if AXUIElementIsAttributeSettable(el, attr as CFString, &settable) == .success {
+                known = true
+                if settable.boolValue { return false }
+            }
+        }
+        return known
+    }
+
     private static func focusedElement() -> AXUIElement? {
         let system = AXUIElementCreateSystemWide()
         var value: CFTypeRef?

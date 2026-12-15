@@ -6,6 +6,7 @@ import SwiftUI
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem!
     private var translateItem: NSMenuItem!
+    private var screenshotItem: NSMenuItem!
     private var updateItem: NSMenuItem!
     private let popup = PopupController()
     private let triggers = SelectionTriggers()
@@ -17,6 +18,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         setupMenu()
         setupMainMenu()
         popup.onOpenSettings = { [weak self] in self?.openSettings() }
+        HistoryStore.shared.onOpen = { [weak self] entry in
+            self?.popup.show(Selection(text: entry.source, rect: nil), sourceApp: nil, saved: entry)
+        }
 
         // Right-click → Services → "Translate with Glance Translate" (works in browsers too).
         NSApp.servicesProvider = self
@@ -29,6 +33,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .sink { [weak self] shortcut in
                 HotKeyManager.shared.register(shortcut)
                 self?.translateItem.title = "Translate Selection  \(shortcut.display)"
+            }
+            .store(in: &cancellables)
+
+        HotKeyManager.screenshot.onPress = { [weak self] in
+            MainActor.assumeIsolated { self?.translateScreenshot() }
+        }
+        Settings.shared.$screenshotShortcut
+            .sink { [weak self] shortcut in
+                HotKeyManager.screenshot.register(shortcut)
+                self?.screenshotItem.title = "Translate Screenshot  \(shortcut.display)"
             }
             .store(in: &cancellables)
 
@@ -65,15 +79,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func setupMenu() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         statusItem.button?.image = NSImage(systemSymbolName: "character.bubble", accessibilityDescription: "Glance Translate")
+        // Drop text or a file on the menu bar icon to translate it.
+        if let button = statusItem.button {
+            let drop = StatusDropView(frame: button.bounds)
+            drop.onDrop = { [weak self] pasteboard in self?.translateDropped(pasteboard) ?? false }
+            button.addSubview(drop)
+        }
 
         let menu = NSMenu()
         translateItem = NSMenuItem(title: "Translate Selection", action: #selector(menuTranslate), keyEquivalent: "")
         translateItem.target = self
         menu.addItem(translateItem)
+        screenshotItem = NSMenuItem(title: "Translate Screenshot", action: #selector(menuScreenshot), keyEquivalent: "")
+        screenshotItem.target = self
+        menu.addItem(screenshotItem)
         menu.addItem(.separator())
         let settingsItem = NSMenuItem(title: "Settings…", action: #selector(openSettings as () -> Void), keyEquivalent: ",")
         settingsItem.target = self
         menu.addItem(settingsItem)
+        let historyItem = NSMenuItem(title: "History…", action: #selector(openHistory), keyEquivalent: "")
+        historyItem.target = self
+        menu.addItem(historyItem)
         updateItem = NSMenuItem(title: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "")
         updateItem.target = self
         menu.addItem(updateItem)
@@ -124,6 +150,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         popup.show(Selection(text: formatted, rect: nil), sourceApp: NSWorkspace.shared.frontmostApplication)
     }
 
+    private func translateDropped(_ pasteboard: NSPasteboard) -> Bool {
+        guard readyToTranslate(needsAccessibility: false) else { return false }
+        do {
+            guard let text = try DroppedContent.read(from: pasteboard) else { return false }
+            popup.show(Selection(text: text, rect: nil), sourceApp: nil)
+            return true
+        } catch {
+            notice.show(title: "Can't translate this", message: error.localizedDescription, button: "OK") {}
+            return true
+        }
+    }
+
+    @objc private func openHistory() {
+        openSettings(pane: .history)
+    }
+
     @objc private func checkForUpdates() {
         openSettings(pane: .general)
         if Updater.shared.available == nil {
@@ -134,6 +176,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func menuTranslate() {
         // Give the menu time to close so the previous app is focused again.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in self?.translateSelection() }
+    }
+
+    @objc private func menuScreenshot() {
+        // Let the menu close first so it isn't in the picture.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in self?.translateScreenshot() }
+    }
+
+    /// Drag a rectangle on the screen, read the text in it, translate it.
+    func translateScreenshot() {
+        guard readyToTranslate(needsAccessibility: false) else { return }
+        guard ScreenOCR.hasPermission() else {
+            ScreenOCR.requestPermission()
+            notice.show(title: "Allow Screen Recording",
+                        message: "Glance Translate needs it to read text from the screen. Turn it on, then quit and open the app again.",
+                        button: "Open Settings") { ScreenOCR.openPermissionSettings() }
+            return
+        }
+        Task {
+            do {
+                guard let text = try await ScreenOCR.readTextFromSelection() else { return } // Esc
+                popup.show(Selection(text: text, rect: nil), sourceApp: nil)
+            } catch {
+                notice.show(title: "Can't read the screen", message: error.localizedDescription, button: "OK") {}
+            }
+        }
     }
 
     func translateSelection() {
