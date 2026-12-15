@@ -71,10 +71,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // or API key shows a small notice when you try to translate.
         if !UserDefaults.standard.bool(forKey: "didFirstLaunch") {
             UserDefaults.standard.set(true, forKey: "didFirstLaunch")
+            // Always show the window the first time, so the app doesn't look like it did nothing.
             if !TextIO.isTrusted(prompt: false) {
                 openSettings(pane: .general)
             } else if !Settings.shared.isConfigured || Settings.shared.provider == .appleTranslate {
                 openSettings(pane: .ai)
+            } else {
+                openSettings(pane: .general)
             }
         }
     }
