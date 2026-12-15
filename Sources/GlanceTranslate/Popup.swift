@@ -79,7 +79,12 @@ enum PromptAction: String, CaseIterable, Identifiable {
 
 @MainActor
 final class PopupModel: ObservableObject {
-    let source: String
+    /// The original text. Changes when you drop other text or a file on the popup.
+    @Published private(set) var source: String
+    /// False after a drop: the text did not come from the app that was in front, so Replace makes no sense.
+    @Published private(set) var canReplace: Bool
+    /// True while something is dragged over the popup.
+    @Published var dropTargeted = false
     /// Visible area of the screen the popup is on; used to size the popup.
     let screenFrame: CGRect
     @Published var result = ""
@@ -113,8 +118,9 @@ final class PopupModel: ObservableObject {
     /// Above this many characters the popup opens straight in reader mode.
     static let autoExpandLength = 1500
 
-    init(source: String, screenFrame: CGRect) {
+    init(source: String, screenFrame: CGRect, canReplace: Bool = true) {
         self.source = source
+        self.canReplace = canReplace
         self.screenFrame = screenFrame
         self.language = Settings.shared.targetLanguage
         self.resultLanguage = Settings.shared.targetLanguage
@@ -164,6 +170,25 @@ final class PopupModel: ObservableObject {
                 waitingForFirstChunk = false
             }
         }
+    }
+
+    /// Translates text (or a file's text) that was dropped on the popup.
+    func drop(_ text: String) {
+        task?.cancel()
+        source = text
+        canReplace = false
+        result = ""
+        history.removeAll()
+        showOriginal = false
+        expanded = text.count > Self.autoExpandLength
+        run(.translate)
+    }
+
+    func showDropError(_ message: String) {
+        task?.cancel()
+        isLoading = false
+        waitingForFirstChunk = false
+        error = message
     }
 
     func changeLanguage(_ lang: String) {
@@ -245,6 +270,7 @@ struct PopupView: View {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .strokeBorder(Color.primary.opacity(0.12), lineWidth: 0.5)
         )
+        .overlay { if model.dropTargeted { DropHint() } }
         .fixedSize(horizontal: !model.manualSize, vertical: !model.manualSize)
     }
 
@@ -495,7 +521,7 @@ struct PopupView: View {
             .keyboardShortcut(.return, modifiers: .command)
             .buttonStyle(.borderedProminent)
             .controlSize(.regular)
-            .disabled(model.result.isEmpty || model.isLoading)
+            .disabled(model.result.isEmpty || model.isLoading || !model.canReplace)
             .help("Paste over the selected text (⌘↩)")
             .padding(.leading, 4)
         }
@@ -586,6 +612,24 @@ struct ChipButton: View {
     }
 }
 
+/// Shown over the popup while text or a file is dragged onto it.
+struct DropHint: View {
+    var body: some View {
+        RoundedRectangle(cornerRadius: 16, style: .continuous)
+            .fill(Color.accentColor.opacity(0.14))
+            .overlay(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(Color.accentColor, style: StrokeStyle(lineWidth: 2, dash: [7, 5]))
+            )
+            .overlay {
+                Label("Drop text or a file to translate", systemImage: "square.and.arrow.down")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Color.accentColor)
+            }
+            .allowsHitTesting(false)
+    }
+}
+
 /// Small round icon button.
 struct IconButton: View {
     let systemName: String
@@ -655,8 +699,12 @@ struct VisualEffect: NSViewRepresentable {
 // MARK: - Panel
 
 /// Floating panel that does not activate our app.
-final class PopupPanel: NSPanel {
+final class PopupPanel: NSPanel, NSDraggingDestination {
     var onEscape: () -> Void = {}
+    /// Called when something is dragged over (true) or away from (false) the popup.
+    var onDragTargeted: (Bool) -> Void = { _ in }
+    /// Called with what was dropped. Returns false if it could not be used.
+    var onDrop: (NSPasteboard) -> Bool = { _ in false }
 
     init() {
         super.init(contentRect: NSRect(x: 0, y: 0, width: 420, height: 180),
@@ -672,6 +720,27 @@ final class PopupPanel: NSPanel {
         hidesOnDeactivate = false
         isMovableByWindowBackground = true
         isReleasedWhenClosed = false
+        registerForDraggedTypes(DroppedContent.types)
+    }
+
+    func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
+        guard DroppedContent.canRead(sender.draggingPasteboard) else { return [] }
+        onDragTargeted(true)
+        return .copy
+    }
+
+    func draggingUpdated(_ sender: NSDraggingInfo) -> NSDragOperation {
+        DroppedContent.canRead(sender.draggingPasteboard) ? .copy : []
+    }
+
+    func draggingExited(_ sender: NSDraggingInfo?) { onDragTargeted(false) }
+    func draggingEnded(_ sender: NSDraggingInfo) { onDragTargeted(false) }
+
+    func prepareForDragOperation(_ sender: NSDraggingInfo) -> Bool { true }
+
+    func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
+        onDragTargeted(false)
+        return onDrop(sender.draggingPasteboard)
     }
 
     override var canBecomeKey: Bool { true }
@@ -698,6 +767,14 @@ final class PopupController {
     private var gripStart: (mouse: NSPoint, frame: NSRect)?
     private var liveResizeObserver: NSObjectProtocol?
     private var ignoreMovesUntil = Date.distantPast
+    /// A mouse press outside the popup that we have not yet decided what to do with.
+    private var outsidePress = false
+    /// What the drag pasteboard held when that press started. It changes when a drag-and-drop begins.
+    private var dragPasteboardCount = 0
+    /// True while the user drags something from another app (so we must not close the popup).
+    private var dragFromOutside = false
+    /// Set when something was dropped on the popup.
+    private var didDrop = false
 
     func show(_ selection: Selection, sourceApp: NSRunningApplication?) {
         close()
@@ -714,7 +791,13 @@ final class PopupController {
         placedOnce = false
         userResized = false
 
-        let model = PopupModel(source: selection.text, screenFrame: screen?.visibleFrame ?? .zero)
+        outsidePress = false
+        dragFromOutside = false
+        didDrop = false
+
+        // No source app (text came from a drop or the menu bar icon) → nothing to paste back into.
+        let model = PopupModel(source: selection.text, screenFrame: screen?.visibleFrame ?? .zero,
+                               canReplace: sourceApp != nil)
         model.onClose = { [weak self] in self?.close() }
         model.onOpenSettings = { [weak self] in
             self?.close()
@@ -738,6 +821,18 @@ final class PopupController {
         let panel = PopupPanel()
         panel.contentViewController = hosting
         panel.onEscape = { [weak self] in self?.close() }
+        panel.onDragTargeted = { [weak model] targeted in model?.dropTargeted = targeted }
+        panel.onDrop = { [weak self, weak model] pasteboard in
+            guard let model else { return false }
+            self?.didDrop = true
+            do {
+                guard let text = try DroppedContent.read(from: pasteboard) else { return false }
+                model.drop(text)
+            } catch {
+                model.showDropError(error.localizedDescription)
+            }
+            return true
+        }
 
         self.panel = panel
         self.model = model
@@ -778,8 +873,11 @@ final class PopupController {
         }
 
         // A click anywhere outside the popup closes it. (Global monitors never see clicks on our own window.)
-        clickMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]) { [weak self] _ in
-            MainActor.assumeIsolated { self?.close() }
+        // A press that starts dragging text or a file from another app must NOT close it: the drop is the point.
+        clickMonitor = NSEvent.addGlobalMonitorForEvents(
+            matching: [.leftMouseDown, .leftMouseUp, .rightMouseDown, .otherMouseDown]
+        ) { [weak self] event in
+            MainActor.assumeIsolated { self?.outsideMouse(event.type) }
         }
 
         panel.alphaValue = 0
@@ -792,7 +890,63 @@ final class PopupController {
         model.run(.translate)
     }
 
+    private var dragPasteboardChanged: Bool {
+        let drag = NSPasteboard(name: .drag)
+        return drag.changeCount != dragPasteboardCount && DroppedContent.canRead(drag)
+    }
+
+    private func outsideMouse(_ type: NSEvent.EventType) {
+        switch type {
+        case .leftMouseDown:
+            outsidePress = true
+            dragFromOutside = false
+            dragPasteboardCount = NSPasteboard(name: .drag).changeCount
+            // After a moment we know if this press became a drag-and-drop or a plain click or text selection.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
+                MainActor.assumeIsolated { self?.resolveOutsidePress() }
+            }
+        case .leftMouseUp:
+            guard outsidePress else { return }
+            if dragPasteboardChanged { dragFromOutside = true; resolveOutsidePress() } else { close() }
+        default:
+            close()
+        }
+    }
+
+    private func resolveOutsidePress() {
+        guard panel != nil, outsidePress else { return }
+        if dragFromOutside || dragPasteboardChanged {
+            dragFromOutside = true
+            waitForDragEnd()
+        } else if NSEvent.pressedMouseButtons & 1 == 0 {
+            close() // plain click that we already saw end
+        } else {
+            close() // selecting text elsewhere
+        }
+    }
+
+    /// Keeps the popup open until the mouse is released, then gives the drop a moment to land.
+    private func waitForDragEnd() {
+        guard panel != nil, dragFromOutside else { return }
+        if NSEvent.pressedMouseButtons & 1 != 0 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
+                MainActor.assumeIsolated { self?.waitForDragEnd() }
+            }
+            return
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self, self.panel != nil, self.dragFromOutside else { return }
+                self.outsidePress = false
+                self.dragFromOutside = false
+                if !self.didDrop { self.close() }
+            }
+        }
+    }
+
     func close() {
+        outsidePress = false
+        dragFromOutside = false
         model?.cancel()
         if let clickMonitor { NSEvent.removeMonitor(clickMonitor) }
         if let moveObserver { NotificationCenter.default.removeObserver(moveObserver) }

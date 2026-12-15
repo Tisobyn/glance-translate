@@ -65,6 +65,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func setupMenu() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         statusItem.button?.image = NSImage(systemSymbolName: "character.bubble", accessibilityDescription: "Glance Translate")
+        // Drop text or a file on the menu bar icon to translate it.
+        if let button = statusItem.button {
+            let drop = StatusDropView(frame: button.bounds)
+            drop.onDrop = { [weak self] pasteboard in self?.translateDropped(pasteboard) ?? false }
+            button.addSubview(drop)
+        }
 
         let menu = NSMenu()
         translateItem = NSMenuItem(title: "Translate Selection", action: #selector(menuTranslate), keyEquivalent: "")
@@ -122,6 +128,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard readyToTranslate(needsAccessibility: false) else { return }
         let formatted = RichText.markdown(from: pboard) ?? text
         popup.show(Selection(text: formatted, rect: nil), sourceApp: NSWorkspace.shared.frontmostApplication)
+    }
+
+    private func translateDropped(_ pasteboard: NSPasteboard) -> Bool {
+        guard readyToTranslate(needsAccessibility: false) else { return false }
+        do {
+            guard let text = try DroppedContent.read(from: pasteboard) else { return false }
+            popup.show(Selection(text: text, rect: nil), sourceApp: nil)
+            return true
+        } catch {
+            notice.show(title: "Can't translate this", message: error.localizedDescription, button: "OK") {}
+            return true
+        }
     }
 
     @objc private func checkForUpdates() {
