@@ -15,6 +15,16 @@
 
 The edition is chosen at compile time with `-DAPPSTORE`. The App Store binary has no Accessibility, key simulation or updater code.
 
+## Open in Xcode
+
+```bash
+open GlanceTranslate.xcodeproj
+```
+
+Two schemes: **Glance Translate** (direct) and **Glance Translate (App Store)**. To upload, pick the App Store scheme, then Product → Archive → Distribute App → App Store Connect. Xcode handles the certificates and the profile for team `T9ZCYF5F85`.
+
+The project is generated from `project.yml`. After you add or remove a source file, run `xcodegen generate` (`brew install xcodegen`).
+
 ## What you still need to do
 
 1. Join the Apple Developer Program ($99/year).

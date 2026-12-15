@@ -41,6 +41,7 @@ PB=/usr/libexec/PlistBuddy
 i=0
 while read -r lang; do "$PB" -c "Add :CFBundleLocalizations:$i string $lang" "$APP/Contents/Info.plist"; i=$((i+1)); done < Localization/languages.txt
 
+"$PB" -c "Set :CFBundleIdentifier com.glancetranslate.app" "$APP/Contents/Info.plist"   # Info.plist holds an Xcode variable
 if [[ "${1:-}" == "appstore" ]]; then
     # Own bundle id, so the App Store app and the direct app never share settings.
     BUNDLE_ID="${BUNDLE_ID:-tisobyn.GlanceTranslate}"

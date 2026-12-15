@@ -1,0 +1,96 @@
+# Xcode project, generated with XcodeGen:  xcodegen generate
+# Two apps from the same sources:
+#   "Glance Translate"             direct download (Accessibility, updater)
+#   "Glance Translate (App Store)" sandboxed Mac App Store edition (-DAPPSTORE)
+name: GlanceTranslate
+options:
+  bundleIdPrefix: tisobyn
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "1.4"
+    CURRENT_PROJECT_VERSION: "5"
+    DEVELOPMENT_TEAM: T9ZCYF5F85
+    CODE_SIGN_STYLE: Automatic
+    INFOPLIST_FILE: Info.plist
+    GENERATE_INFOPLIST_FILE: NO
+    PRODUCT_NAME: "Glance Translate"
+    EXECUTABLE_NAME: GlanceTranslate
+    COMBINE_HIDPI_IMAGES: YES
+
+targets:
+  GlanceTranslate:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/GlanceTranslate
+      - path: Icon/AppIcon.icns
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.glancetranslate.app
+        ENABLE_HARDENED_RUNTIME: NO
+    preBuildScripts:
+      - name: Generate translations
+        script: python3 "$SRCROOT/Localization/generate.py"
+        basedOnDependencyAnalysis: false
+    postBuildScripts:
+      - name: Copy translations
+        script: |
+          cp -R "$SRCROOT"/Localization/lproj/*.lproj "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/"
+          PLIST="$TARGET_BUILD_DIR/$INFOPLIST_PATH"
+          /usr/libexec/PlistBuddy -c "Delete :CFBundleLocalizations" "$PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations array" "$PLIST"
+          i=0
+          while read -r lang; do /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:$i string $lang" "$PLIST"; i=$((i+1)); done < "$SRCROOT/Localization/languages.txt"
+        basedOnDependencyAnalysis: false
+
+  GlanceTranslateAppStore:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/GlanceTranslate
+      - path: Icon/AppIcon.icns
+        buildPhase: resources
+      - path: PrivacyInfo.xcprivacy
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tisobyn.GlanceTranslate
+        PRODUCT_NAME: "Glance Translate"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) APPSTORE"
+        CODE_SIGN_ENTITLEMENTS: AppStore.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+    preBuildScripts:
+      - name: Generate translations
+        script: python3 "$SRCROOT/Localization/generate.py"
+        basedOnDependencyAnalysis: false
+    postBuildScripts:
+      - name: Copy translations
+        script: |
+          cp -R "$SRCROOT"/Localization/lproj/*.lproj "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/"
+          PLIST="$TARGET_BUILD_DIR/$INFOPLIST_PATH"
+          /usr/libexec/PlistBuddy -c "Delete :CFBundleLocalizations" "$PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations array" "$PLIST"
+          i=0
+          while read -r lang; do /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:$i string $lang" "$PLIST"; i=$((i+1)); done < "$SRCROOT/Localization/languages.txt"
+        basedOnDependencyAnalysis: false
+
+schemes:
+  Glance Translate:
+    build:
+      targets:
+        GlanceTranslate: all
+    run:
+      config: Debug
+  Glance Translate (App Store):
+    build:
+      targets:
+        GlanceTranslateAppStore: all
+    run:
+      config: Debug
+    archive:
+      config: Release

@@ -1,0 +1,624 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00F71EE54918169C7DAEC39A /* SelectionTriggers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C3E3F85013A32A1B80CAF3D /* SelectionTriggers.swift */; };
+		026A36EDD88C961466E226CE /* AppleTranslation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0628541F990E5900B55E264 /* AppleTranslation.swift */; };
+		0974E4C623A3F3AF4B04F503 /* RichText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C3222E4F099C54E582F30CB /* RichText.swift */; };
+		0AFD93460C5FD3D06F11E86F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7E3746511156EB83BF13848 /* SettingsView.swift */; };
+		103EE44B4E6F427408B4CE8B /* Edition.swift in Sources */ = {isa = PBXBuildFile; fileRef = D96C5CCEEADEFB24BA5722D8 /* Edition.swift */; };
+		120D26802829FCD8A474B285 /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1722213BDBD038E95D0D4B11 /* Updater.swift */; };
+		1868BCDE8B6B03A5FFF768F0 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 99A35E5F34AA2F75664D5F3F /* AppIcon.icns */; };
+		1B2B85383DBE37700894142F /* Popup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FD46293004F6B733D1B0F49 /* Popup.swift */; };
+		263BDC20AB6F4396778ED276 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FBAA60AA5A880952881A229 /* Settings.swift */; };
+		2D3017C2529D865220006123 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 254E3F67F63B458131D27404 /* PrivacyInfo.xcprivacy */; };
+		35B1D3F8B6DDDD736708983D /* DroppedContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EA5CA693BFEB27C04E36E13 /* DroppedContent.swift */; };
+		38F7E6367FB68CDD548E0488 /* ScreenOCR.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72DD84737F7152B5ECE4B375 /* ScreenOCR.swift */; };
+		3BF768AAD511D474E6F18359 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4FA186F1DB4EEB8D80FF1FA /* AppDelegate.swift */; };
+		496DD6797B6AD6E9A26D1342 /* AppleTranslation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0628541F990E5900B55E264 /* AppleTranslation.swift */; };
+		4D06112FDB5E0B85FE7B5D94 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4FA186F1DB4EEB8D80FF1FA /* AppDelegate.swift */; };
+		5452CE08C127DF572E959F37 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8658DC1256D3BDB36AA00AB0 /* Localization.swift */; };
+		55AE553923E5C31DAA8DD6FB /* TextIO.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF581607FE5C1F8B02B8B771 /* TextIO.swift */; };
+		5775D9DEF6B2EEF92A26A764 /* ScreenOCR.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72DD84737F7152B5ECE4B375 /* ScreenOCR.swift */; };
+		63D238E3242D4FDDB0628E1E /* AIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFB1A49808AD2635FA514CF9 /* AIClient.swift */; };
+		663D5E742D68F2E234492277 /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA43C77D7E4E97020FAA375A /* History.swift */; };
+		6A064A5929B1185821680445 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FBAA60AA5A880952881A229 /* Settings.swift */; };
+		717F1FDB66FDD638182BC3B9 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 99A35E5F34AA2F75664D5F3F /* AppIcon.icns */; };
+		751119CECEC6C304A3CA7E86 /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA43C77D7E4E97020FAA375A /* History.swift */; };
+		751AED639A454C4B4E88CF3E /* AIStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51BFFC5D13EC48BED00C87A7 /* AIStream.swift */; };
+		7CA4FE5C8FAF902807FC61E7 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7E3746511156EB83BF13848 /* SettingsView.swift */; };
+		7E803ABC6F6B95EE197DC31B /* TextIO.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF581607FE5C1F8B02B8B771 /* TextIO.swift */; };
+		7FD94B855A619316AF5A2DFA /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8658DC1256D3BDB36AA00AB0 /* Localization.swift */; };
+		82B04833ACD54A7310F8EC31 /* StatusDropView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DFF72D86B52559A4A250F86 /* StatusDropView.swift */; };
+		92A17C41C1184CCDAF52F91D /* LanguageDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06EF94A22063FEFF1EE27683 /* LanguageDetector.swift */; };
+		956EE36D46A2A03E669AC7CD /* StatusDropView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DFF72D86B52559A4A250F86 /* StatusDropView.swift */; };
+		A7BE58E9FD6415219BD1501D /* LanguageDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06EF94A22063FEFF1EE27683 /* LanguageDetector.swift */; };
+		A7F0CB7279CAFD71880C10D0 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88D66CB77A8A52639440A135 /* main.swift */; };
+		AA941FE3C6A0BDD454D7F80D /* AIStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51BFFC5D13EC48BED00C87A7 /* AIStream.swift */; };
+		AEAF4322427A9DA628C0A970 /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1722213BDBD038E95D0D4B11 /* Updater.swift */; };
+		B070FE7F213FE3D308F092ED /* NoticePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DE8D93192C0EA62CEE22D7B /* NoticePanel.swift */; };
+		B2C956CF707A766EE75B548E /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88D66CB77A8A52639440A135 /* main.swift */; };
+		B57E2119CF00149C1D065F96 /* HotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2690952E7C99BC600FEAA74 /* HotKey.swift */; };
+		B771E933BEBEFB3F1DB3199B /* AIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFB1A49808AD2635FA514CF9 /* AIClient.swift */; };
+		CE9FD2F2A2848A080ECBA1BA /* HotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2690952E7C99BC600FEAA74 /* HotKey.swift */; };
+		D0BEFDCB9AD1A13EAD8D81E5 /* NoticePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DE8D93192C0EA62CEE22D7B /* NoticePanel.swift */; };
+		D245AE53F8341668E1558BC0 /* Popup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FD46293004F6B733D1B0F49 /* Popup.swift */; };
+		DBEB69863174F2DBAF91842A /* SelectionTriggers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C3E3F85013A32A1B80CAF3D /* SelectionTriggers.swift */; };
+		E545419948B51B1ADBC91320 /* RichText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C3222E4F099C54E582F30CB /* RichText.swift */; };
+		F697050774316C43F7B201AF /* DroppedContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EA5CA693BFEB27C04E36E13 /* DroppedContent.swift */; };
+		FC138FB9EF82D3DF88166388 /* Edition.swift in Sources */ = {isa = PBXBuildFile; fileRef = D96C5CCEEADEFB24BA5722D8 /* Edition.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		06EF94A22063FEFF1EE27683 /* LanguageDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageDetector.swift; sourceTree = "<group>"; };
+		0EA5CA693BFEB27C04E36E13 /* DroppedContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DroppedContent.swift; sourceTree = "<group>"; };
+		1722213BDBD038E95D0D4B11 /* Updater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updater.swift; sourceTree = "<group>"; };
+		1FBAA60AA5A880952881A229 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+		254E3F67F63B458131D27404 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		2C3222E4F099C54E582F30CB /* RichText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RichText.swift; sourceTree = "<group>"; };
+		35BDAF34556D2D7D8FEAC0B2 /* GlanceTranslateAppStore.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GlanceTranslateAppStore.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		51BFFC5D13EC48BED00C87A7 /* AIStream.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIStream.swift; sourceTree = "<group>"; };
+		6DE8D93192C0EA62CEE22D7B /* NoticePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoticePanel.swift; sourceTree = "<group>"; };
+		72DD84737F7152B5ECE4B375 /* ScreenOCR.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenOCR.swift; sourceTree = "<group>"; };
+		8658DC1256D3BDB36AA00AB0 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
+		88D66CB77A8A52639440A135 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		8DFF72D86B52559A4A250F86 /* StatusDropView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusDropView.swift; sourceTree = "<group>"; };
+		99A35E5F34AA2F75664D5F3F /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
+		9C3E3F85013A32A1B80CAF3D /* SelectionTriggers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionTriggers.swift; sourceTree = "<group>"; };
+		9FD46293004F6B733D1B0F49 /* Popup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Popup.swift; sourceTree = "<group>"; };
+		C4FA186F1DB4EEB8D80FF1FA /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		C6D27622877AB9309D727A9C /* GlanceTranslate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GlanceTranslate.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA43C77D7E4E97020FAA375A /* History.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = History.swift; sourceTree = "<group>"; };
+		D96C5CCEEADEFB24BA5722D8 /* Edition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Edition.swift; sourceTree = "<group>"; };
+		DF581607FE5C1F8B02B8B771 /* TextIO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextIO.swift; sourceTree = "<group>"; };
+		E0628541F990E5900B55E264 /* AppleTranslation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleTranslation.swift; sourceTree = "<group>"; };
+		EFB1A49808AD2635FA514CF9 /* AIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIClient.swift; sourceTree = "<group>"; };
+		F2690952E7C99BC600FEAA74 /* HotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKey.swift; sourceTree = "<group>"; };
+		F7E3746511156EB83BF13848 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		36BBA3C2741E94E6D5455B19 /* GlanceTranslate */ = {
+			isa = PBXGroup;
+			children = (
+				EFB1A49808AD2635FA514CF9 /* AIClient.swift */,
+				51BFFC5D13EC48BED00C87A7 /* AIStream.swift */,
+				C4FA186F1DB4EEB8D80FF1FA /* AppDelegate.swift */,
+				E0628541F990E5900B55E264 /* AppleTranslation.swift */,
+				0EA5CA693BFEB27C04E36E13 /* DroppedContent.swift */,
+				D96C5CCEEADEFB24BA5722D8 /* Edition.swift */,
+				CA43C77D7E4E97020FAA375A /* History.swift */,
+				F2690952E7C99BC600FEAA74 /* HotKey.swift */,
+				06EF94A22063FEFF1EE27683 /* LanguageDetector.swift */,
+				8658DC1256D3BDB36AA00AB0 /* Localization.swift */,
+				88D66CB77A8A52639440A135 /* main.swift */,
+				6DE8D93192C0EA62CEE22D7B /* NoticePanel.swift */,
+				9FD46293004F6B733D1B0F49 /* Popup.swift */,
+				2C3222E4F099C54E582F30CB /* RichText.swift */,
+				72DD84737F7152B5ECE4B375 /* ScreenOCR.swift */,
+				9C3E3F85013A32A1B80CAF3D /* SelectionTriggers.swift */,
+				1FBAA60AA5A880952881A229 /* Settings.swift */,
+				F7E3746511156EB83BF13848 /* SettingsView.swift */,
+				8DFF72D86B52559A4A250F86 /* StatusDropView.swift */,
+				DF581607FE5C1F8B02B8B771 /* TextIO.swift */,
+				1722213BDBD038E95D0D4B11 /* Updater.swift */,
+			);
+			path = GlanceTranslate;
+			sourceTree = "<group>";
+		};
+		6601ACDD43457DFB4D10C0BA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C6D27622877AB9309D727A9C /* GlanceTranslate.app */,
+				35BDAF34556D2D7D8FEAC0B2 /* GlanceTranslateAppStore.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8C3F3954C91B5DB105982748 /* Icon */ = {
+			isa = PBXGroup;
+			children = (
+				99A35E5F34AA2F75664D5F3F /* AppIcon.icns */,
+			);
+			path = Icon;
+			sourceTree = "<group>";
+		};
+		D7BE9876BF5C874D2A31BAB3 = {
+			isa = PBXGroup;
+			children = (
+				254E3F67F63B458131D27404 /* PrivacyInfo.xcprivacy */,
+				8C3F3954C91B5DB105982748 /* Icon */,
+				FB3789B906D122A56BD0D94F /* Sources */,
+				6601ACDD43457DFB4D10C0BA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FB3789B906D122A56BD0D94F /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				36BBA3C2741E94E6D5455B19 /* GlanceTranslate */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0E574E8C2A4988DA5A42748E /* GlanceTranslate */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F8EFF1417A9DD5F017C279FB /* Build configuration list for PBXNativeTarget "GlanceTranslate" */;
+			buildPhases = (
+				2DE897C202721BFAD030ED3C /* Generate translations */,
+				865740464467B521B310A323 /* Sources */,
+				DE6F7A447445BB7E7C4F9F77 /* Resources */,
+				A6BD309296162352487DFF47 /* Copy translations */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GlanceTranslate;
+			packageProductDependencies = (
+			);
+			productName = GlanceTranslate;
+			productReference = C6D27622877AB9309D727A9C /* GlanceTranslate.app */;
+			productType = "com.apple.product-type.application";
+		};
+		59882FAC083FE21947D39530 /* GlanceTranslateAppStore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CFDA79AFAA0B1E4DA7F8AC04 /* Build configuration list for PBXNativeTarget "GlanceTranslateAppStore" */;
+			buildPhases = (
+				ABF099CBA50EFABFD26E582F /* Generate translations */,
+				2BF0348E015604C0AA0559AC /* Sources */,
+				AA4AEADE8DFD847119B67B96 /* Resources */,
+				8CE6B72BAD8DA6905AA093B5 /* Copy translations */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GlanceTranslateAppStore;
+			packageProductDependencies = (
+			);
+			productName = GlanceTranslateAppStore;
+			productReference = 35BDAF34556D2D7D8FEAC0B2 /* GlanceTranslateAppStore.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C74EBB91CA5AA444C671ACFD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0E574E8C2A4988DA5A42748E = {
+						DevelopmentTeam = T9ZCYF5F85;
+						ProvisioningStyle = Automatic;
+					};
+					59882FAC083FE21947D39530 = {
+						DevelopmentTeam = T9ZCYF5F85;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 92424BBCFD45F67987DF39E1 /* Build configuration list for PBXProject "GlanceTranslate" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D7BE9876BF5C874D2A31BAB3;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6601ACDD43457DFB4D10C0BA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0E574E8C2A4988DA5A42748E /* GlanceTranslate */,
+				59882FAC083FE21947D39530 /* GlanceTranslateAppStore */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA4AEADE8DFD847119B67B96 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1868BCDE8B6B03A5FFF768F0 /* AppIcon.icns in Resources */,
+				2D3017C2529D865220006123 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE6F7A447445BB7E7C4F9F77 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				717F1FDB66FDD638182BC3B9 /* AppIcon.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		2DE897C202721BFAD030ED3C /* Generate translations */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Generate translations";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "python3 \"$SRCROOT/Localization/generate.py\"";
+		};
+		8CE6B72BAD8DA6905AA093B5 /* Copy translations */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy translations";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "cp -R \"$SRCROOT\"/Localization/lproj/*.lproj \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\"\nPLIST=\"$TARGET_BUILD_DIR/$INFOPLIST_PATH\"\n/usr/libexec/PlistBuddy -c \"Delete :CFBundleLocalizations\" \"$PLIST\" 2>/dev/null || true\n/usr/libexec/PlistBuddy -c \"Add :CFBundleLocalizations array\" \"$PLIST\"\ni=0\nwhile read -r lang; do /usr/libexec/PlistBuddy -c \"Add :CFBundleLocalizations:$i string $lang\" \"$PLIST\"; i=$((i+1)); done < \"$SRCROOT/Localization/languages.txt\"\n";
+		};
+		A6BD309296162352487DFF47 /* Copy translations */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy translations";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "cp -R \"$SRCROOT\"/Localization/lproj/*.lproj \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\"\nPLIST=\"$TARGET_BUILD_DIR/$INFOPLIST_PATH\"\n/usr/libexec/PlistBuddy -c \"Delete :CFBundleLocalizations\" \"$PLIST\" 2>/dev/null || true\n/usr/libexec/PlistBuddy -c \"Add :CFBundleLocalizations array\" \"$PLIST\"\ni=0\nwhile read -r lang; do /usr/libexec/PlistBuddy -c \"Add :CFBundleLocalizations:$i string $lang\" \"$PLIST\"; i=$((i+1)); done < \"$SRCROOT/Localization/languages.txt\"\n";
+		};
+		ABF099CBA50EFABFD26E582F /* Generate translations */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Generate translations";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "python3 \"$SRCROOT/Localization/generate.py\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2BF0348E015604C0AA0559AC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				63D238E3242D4FDDB0628E1E /* AIClient.swift in Sources */,
+				751AED639A454C4B4E88CF3E /* AIStream.swift in Sources */,
+				4D06112FDB5E0B85FE7B5D94 /* AppDelegate.swift in Sources */,
+				496DD6797B6AD6E9A26D1342 /* AppleTranslation.swift in Sources */,
+				35B1D3F8B6DDDD736708983D /* DroppedContent.swift in Sources */,
+				103EE44B4E6F427408B4CE8B /* Edition.swift in Sources */,
+				663D5E742D68F2E234492277 /* History.swift in Sources */,
+				B57E2119CF00149C1D065F96 /* HotKey.swift in Sources */,
+				92A17C41C1184CCDAF52F91D /* LanguageDetector.swift in Sources */,
+				7FD94B855A619316AF5A2DFA /* Localization.swift in Sources */,
+				D0BEFDCB9AD1A13EAD8D81E5 /* NoticePanel.swift in Sources */,
+				1B2B85383DBE37700894142F /* Popup.swift in Sources */,
+				E545419948B51B1ADBC91320 /* RichText.swift in Sources */,
+				38F7E6367FB68CDD548E0488 /* ScreenOCR.swift in Sources */,
+				DBEB69863174F2DBAF91842A /* SelectionTriggers.swift in Sources */,
+				6A064A5929B1185821680445 /* Settings.swift in Sources */,
+				7CA4FE5C8FAF902807FC61E7 /* SettingsView.swift in Sources */,
+				956EE36D46A2A03E669AC7CD /* StatusDropView.swift in Sources */,
+				7E803ABC6F6B95EE197DC31B /* TextIO.swift in Sources */,
+				120D26802829FCD8A474B285 /* Updater.swift in Sources */,
+				A7F0CB7279CAFD71880C10D0 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		865740464467B521B310A323 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B771E933BEBEFB3F1DB3199B /* AIClient.swift in Sources */,
+				AA941FE3C6A0BDD454D7F80D /* AIStream.swift in Sources */,
+				3BF768AAD511D474E6F18359 /* AppDelegate.swift in Sources */,
+				026A36EDD88C961466E226CE /* AppleTranslation.swift in Sources */,
+				F697050774316C43F7B201AF /* DroppedContent.swift in Sources */,
+				FC138FB9EF82D3DF88166388 /* Edition.swift in Sources */,
+				751119CECEC6C304A3CA7E86 /* History.swift in Sources */,
+				CE9FD2F2A2848A080ECBA1BA /* HotKey.swift in Sources */,
+				A7BE58E9FD6415219BD1501D /* LanguageDetector.swift in Sources */,
+				5452CE08C127DF572E959F37 /* Localization.swift in Sources */,
+				B070FE7F213FE3D308F092ED /* NoticePanel.swift in Sources */,
+				D245AE53F8341668E1558BC0 /* Popup.swift in Sources */,
+				0974E4C623A3F3AF4B04F503 /* RichText.swift in Sources */,
+				5775D9DEF6B2EEF92A26A764 /* ScreenOCR.swift in Sources */,
+				00F71EE54918169C7DAEC39A /* SelectionTriggers.swift in Sources */,
+				263BDC20AB6F4396778ED276 /* Settings.swift in Sources */,
+				0AFD93460C5FD3D06F11E86F /* SettingsView.swift in Sources */,
+				82B04833ACD54A7310F8EC31 /* StatusDropView.swift in Sources */,
+				55AE553923E5C31DAA8DD6FB /* TextIO.swift in Sources */,
+				AEAF4322427A9DA628C0A970 /* Updater.swift in Sources */,
+				B2C956CF707A766EE75B548E /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		17516B21F7900F655EA44537 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.glancetranslate.app;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		4A6425504214A90C15DA6BC3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = AppStore.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tisobyn.GlanceTranslate;
+				PRODUCT_NAME = "Glance Translate";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) APPSTORE";
+			};
+			name = Debug;
+		};
+		61303AAD0AA380D72D896352 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 5;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = T9ZCYF5F85;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				EXECUTABLE_NAME = GlanceTranslate;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.4;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "Glance Translate";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Debug;
+		};
+		750808B745034121FA6DC665 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = AppStore.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tisobyn.GlanceTranslate;
+				PRODUCT_NAME = "Glance Translate";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) APPSTORE";
+			};
+			name = Release;
+		};
+		991C2E6F669C2A9B55F5FF35 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 5;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = T9ZCYF5F85;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				EXECUTABLE_NAME = GlanceTranslate;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.4;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "Glance Translate";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Release;
+		};
+		A37AD287BFBD942E824D7B9A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.glancetranslate.app;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		92424BBCFD45F67987DF39E1 /* Build configuration list for PBXProject "GlanceTranslate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				61303AAD0AA380D72D896352 /* Debug */,
+				991C2E6F669C2A9B55F5FF35 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CFDA79AFAA0B1E4DA7F8AC04 /* Build configuration list for PBXNativeTarget "GlanceTranslateAppStore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4A6425504214A90C15DA6BC3 /* Debug */,
+				750808B745034121FA6DC665 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F8EFF1417A9DD5F017C279FB /* Build configuration list for PBXNativeTarget "GlanceTranslate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				17516B21F7900F655EA44537 /* Debug */,
+				A37AD287BFBD942E824D7B9A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C74EBB91CA5AA444C671ACFD /* Project object */;
+}
