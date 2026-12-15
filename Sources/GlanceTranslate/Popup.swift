@@ -691,9 +691,15 @@ private struct HeightKey: PreferenceKey {
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
 }
 
+/// Blurred background that also drags the popup when you press on any empty area.
+final class DraggableEffectView: NSVisualEffectView {
+    override var mouseDownCanMoveWindow: Bool { true }
+    override func mouseDown(with event: NSEvent) { window?.performDrag(with: event) }
+}
+
 struct VisualEffect: NSViewRepresentable {
     func makeNSView(context: Context) -> NSVisualEffectView {
-        let v = NSVisualEffectView()
+        let v = DraggableEffectView()
         v.material = .popover
         v.blendingMode = .behindWindow
         v.state = .active
