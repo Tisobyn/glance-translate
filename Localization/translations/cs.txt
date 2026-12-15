@@ -237,3 +237,12 @@
 237|Začít
 238|Vše je připraveno
 239|V Nastavení vyberte překladový engine. Kdykoli ho můžete změnit.
+240|O aplikaci
+241|Zásady ochrany soukromí
+242|Podmínky použití
+243|Verze %@
+244|Odeslat váš text službě %@?
+245|Pro překlad se vámi vybraný text odešle službě %@ s vaším vlastním klíčem API. My ho nikdy neobdržíme. Platí jejich zásady ochrany soukromí. V Nastavení můžete kdykoli přepnout na Apple Translation.
+246|Povolit
+247|Nepovolit
+248|Nic nebylo odesláno. Služba %@ nemá povoleno přijímat váš text.

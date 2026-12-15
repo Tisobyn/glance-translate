@@ -54,3 +54,29 @@ PROFILE=/path/to/GlanceTranslate.provisionprofile \
 ## Test locally
 
 `./build.sh appstore` signs a local test copy with the sandbox on, so you can check it before you have the Apple account. Open it from `build.noindex/appstore/`.
+
+## Apple review check (December 2026)
+
+Checked against the App Review Guidelines (2.1, 2.3, 2.4.5, 2.5, 4.1, 4.2, 5.1.1, 5.1.2).
+
+| Rule | Status |
+| --- | --- |
+| 2.4.5(i) sandbox | Done. The sandbox is on and a sandboxed launch showed no denials. |
+| 2.4.5(ii) one self-contained bundle | Done. |
+| 2.4.5(iii) no auto-launch without consent | Done. "Open at login" is a switch the user turns on. |
+| 2.4.5(iv), 2.5.2 no downloaded code | Done. Apple's Translation framework downloads language data, not the app. |
+| 2.4.5(vii) updates only through the App Store | Done. The App Store build has no updater. |
+| 2.5.1 public APIs only | Done. No private API. |
+| 2.5.14 screen recording needs consent and a visible sign | Done. Only after the user presses the shortcut and drags a box. macOS asks for Screen Recording. |
+| 5.1.1(i) privacy policy link in the app and in App Store Connect | Done. Settings → General → About, and `privacy_url.txt`. |
+| 5.1.1(i) policy covers retention, deletion, withdrawing consent | Done in `PRIVACY.md`. |
+| 5.1.2(i) permission before sharing text with third-party AI | Done. An Allow / Don't Allow prompt names the cloud engine before the first send. |
+| 2.1 demo and review notes, working URLs | Notes written. Replace the phone number in `review_information/phone_number.txt`. |
+| 2.3 accurate metadata | Listing matches the App Store edition. Screenshots must show it too, so do not use the old ones with the Gemini screen. |
+| 4.2 minimum functionality | Fine: popup, screenshot OCR, drag and drop, history, reader view. |
+
+Risks to know about:
+
+- App Review may still ask about the screenshot feature or the clipboard flow. The review notes explain both.
+- Mentioning Google, Anthropic, OpenAI, Ollama and LM Studio in the description is accurate and says what the app works with. If review objects, remove the names and keep "optional cloud engines".
+- On macOS 14 the default engine needs an API key. A reviewer on macOS 15 or later gets Apple Translation. The notes say so.

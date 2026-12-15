@@ -1170,6 +1170,17 @@ private struct GeneralPane: View {
                     }
             }
 
+            Card(title: "About") {
+                HStack(spacing: 16) {
+                    Link("Privacy Policy", destination: URL(string: "https://github.com/Tisobyn/glance-translate/blob/main/PRIVACY.md")!)
+                    Link("Terms of Use", destination: URL(string: "https://github.com/Tisobyn/glance-translate/blob/main/TERMS.md")!)
+                    Spacer()
+                    Text(Lf("Version %@", Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""))
+                        .font(.system(size: 11)).foregroundStyle(.secondary)
+                }
+                .font(.system(size: 12))
+            }
+
             #if !APPSTORE
             UpdatesCard()
 

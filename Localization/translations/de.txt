@@ -237,3 +237,12 @@
 237|Los geht's
 238|Alles bereit
 239|Wähle in den Einstellungen eine Übersetzungs-Engine. Du kannst sie jederzeit ändern.
+240|Info
+241|Datenschutzerklärung
+242|Nutzungsbedingungen
+243|Version %@
+244|Deinen Text an %@ senden?
+245|Zum Übersetzen wird der Text, den du auswählst, mit deinem eigenen API-Schlüssel an %@ gesendet. Wir erhalten ihn nie. Es gilt deren Datenschutzerklärung. In den Einstellungen kannst du jederzeit zu Apple Translation wechseln.
+246|Erlauben
+247|Nicht erlauben
+248|Es wurde nichts gesendet. %@ darf deinen Text nicht erhalten.

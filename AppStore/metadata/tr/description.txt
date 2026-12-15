@@ -1,0 +1,24 @@
+Glance Translate çeviriyi tek tuşa indirir. Herhangi bir metni kopyalayın, ⌥T'ye basın ve çeviriyi küçük bir açılır pencerede okuyun. Pencere değiştirmek ve bir siteye yapıştırmak gerekmez.
+
+HER ŞEYİ ÇEVİRİN
+• Metni kopyalayın ve kısayolunuza basın. Ya da seçili metne sağ tıklayın, Servisler'i ve ardından Translate with Glance Translate'i seçin.
+• Ekran görüntüsü çevirin. ⇧⌥T'ye basın, bir resimdeki, videodaki veya PDF'deki metnin çevresine kutu çizin ve çeviriyi okuyun. Metin Mac'inizde okunur.
+• Metni, bir metin dosyasını veya PDF'yi menü çubuğu simgesine bırakın.
+• Kalın, italik, bağlantılar ve listeler korunur.
+
+YAPAY ZEKÂYLA YENİDEN YAZIN
+Çeviriyi daha kısa, daha basit, resmî veya samimi yapın ya da açıklama isteyin. Her istemi düzenleyebilirsiniz.
+
+VARSAYILAN OLARAK GİZLİ
+• Apple Translation Mac'inizde çalışır. Hesap ve anahtar gerekmez. Dil indirildikten sonra çevrimdışı çalışır.
+• Apple Intelligence ve yerel modeller (Ollama, LM Studio) da Mac'inizde kalır.
+• İsteğe bağlı bulut motorları (Google, Anthropic, OpenAI) kendi API anahtarınızı kullanır. Metniniz yalnızca seçtiğiniz motora gider.
+• Hesap, reklam ve izleme yok. Geçmiş Mac'inizde kalır ve kapatılabilir.
+
+MAC İÇİN YAPILDI
+• Menü çubuğunda yaşar ve anında açılır.
+• Okuma görünümü özgün metni ve çeviriyi yan yana gösterir.
+• Son 200 çevirinizde arama yapın.
+• Sağdan sola yazılan Arapça ve İbranice dahil 29 dilde kullanılabilir.
+
+Apple Translation için macOS 15 gerekir. Yeniden yazma düğmeleri için desteklenen bir Mac'te Apple Intelligence, yerel bir model veya kendi API anahtarınız gerekir.

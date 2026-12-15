@@ -237,3 +237,12 @@
 237|Get Started
 238|You're ready
 239|Choose a translation engine in Settings. You can change it any time.
+240|About
+241|Privacy Policy
+242|Terms of Use
+243|Version %@
+244|Send your text to %@?
+245|To translate, the text you choose is sent to %@ with your own API key. We never receive it. Their privacy policy applies. You can switch to Apple Translation in Settings at any time.
+246|Allow
+247|Don't Allow
+248|Nothing was sent. %@ is not allowed to receive your text.

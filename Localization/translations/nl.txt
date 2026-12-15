@@ -237,3 +237,12 @@
 237|Aan de slag
 238|Alles is klaar
 239|Kies in Instellingen een vertaalengine. Je kunt die altijd wijzigen.
+240|Over
+241|Privacybeleid
+242|Gebruiksvoorwaarden
+243|Versie %@
+244|Je tekst naar %@ sturen?
+245|Om te vertalen wordt de tekst die je kiest met je eigen API-sleutel naar %@ gestuurd. Wij ontvangen hem nooit. Hun privacybeleid is van toepassing. Je kunt in Instellingen altijd overstappen op Apple Translation.
+246|Sta toe
+247|Sta niet toe
+248|Er is niets verzonden. %@ mag je tekst niet ontvangen.

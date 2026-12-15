@@ -237,3 +237,12 @@
 237|Başla
 238|Hazırsınız
 239|Ayarlar'dan bir çeviri motoru seçin. İstediğiniz zaman değiştirebilirsiniz.
+240|Hakkında
+241|Gizlilik Politikası
+242|Kullanım Koşulları
+243|Sürüm %@
+244|Metniniz %@ hizmetine gönderilsin mi?
+245|Çeviri için seçtiğiniz metin, kendi API anahtarınızla %@ hizmetine gönderilir. Biz onu hiç almayız. Onların gizlilik politikası geçerlidir. Ayarlar'dan istediğiniz zaman Apple Translation'a geçebilirsiniz.
+246|İzin Ver
+247|İzin Verme
+248|Hiçbir şey gönderilmedi. %@ metninizi almak için izinli değil.

@@ -219,9 +219,9 @@ final class Settings: ObservableObject {
     @Published var localBaseURL: String { didSet { d.set(localBaseURL, forKey: "localBaseURL") } }
     @Published var localModel: String { didSet { d.set(localModel, forKey: "localModel") } }
     // Keys are read lazily from KeyStore (see loadKeys).
-    @Published var geminiKey: String = "" { didSet { if !loadingKeys { KeyStore.set(geminiKey, account: "gemini") } } }
-    @Published var claudeKey: String = "" { didSet { if !loadingKeys { KeyStore.set(claudeKey, account: "claude") } } }
-    @Published var openaiKey: String = "" { didSet { if !loadingKeys { KeyStore.set(openaiKey, account: "openai") } } }
+    @Published var geminiKey: String = "" { didSet { if !loadingKeys { KeyStore.set(geminiKey, account: "gemini"); if geminiKey.isEmpty { CloudConsent.revoke(.gemini) } } } }
+    @Published var claudeKey: String = "" { didSet { if !loadingKeys { KeyStore.set(claudeKey, account: "claude"); if claudeKey.isEmpty { CloudConsent.revoke(.claude) } } } }
+    @Published var openaiKey: String = "" { didSet { if !loadingKeys { KeyStore.set(openaiKey, account: "openai"); if openaiKey.isEmpty { CloudConsent.revoke(.openai) } } } }
     private var keysLoaded = false
     private var loadingKeys = false
 

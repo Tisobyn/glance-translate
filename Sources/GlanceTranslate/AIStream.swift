@@ -13,6 +13,7 @@ extension AIClient {
                     let s = Settings.shared
                     let key = s.currentKey
                     if s.provider.needsKey && key.isEmpty { throw AIError.missingKey(s.provider) }
+                    try await MainActor.run { try CloudConsent.ensure(s.provider) }
                     let emit: (String) -> Void = { continuation.yield($0) }
                     switch s.provider {
                     case .gemini: try await streamGemini(prompt, key: key, model: s.currentModel, emit: emit)

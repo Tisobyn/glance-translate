@@ -237,3 +237,12 @@
 237|Kom igång
 238|Allt är klart
 239|Välj en översättningsmotor i Inställningar. Du kan ändra den när som helst.
+240|Om
+241|Integritetspolicy
+242|Användarvillkor
+243|Version %@
+244|Skicka din text till %@?
+245|För att översätta skickas texten du väljer till %@ med din egen API-nyckel. Vi får den aldrig. Deras integritetspolicy gäller. Du kan när som helst byta till Apple Translation i Inställningar.
+246|Tillåt
+247|Tillåt inte
+248|Inget skickades. %@ får inte ta emot din text.

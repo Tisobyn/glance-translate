@@ -1,0 +1,24 @@
+Glance Translate porta la traduzione a un tasto di distanza. Copia un testo, premi ⌥T e leggi la traduzione in un piccolo popup. Niente cambi di finestra e niente incolla su un sito.
+
+TRADUCI TUTTO
+• Copia il testo e premi la tua scorciatoia. Oppure fai clic destro sul testo selezionato, scegli Servizi e poi Translate with Glance Translate.
+• Traduci uno screenshot. Premi ⇧⌥T, traccia un riquadro sul testo di un'immagine, un video o un PDF e leggi la traduzione. Il testo viene letto sul tuo Mac.
+• Trascina testo, un file di testo o un PDF sull'icona nella barra dei menu.
+• Grassetto, corsivo, link ed elenchi restano com'erano.
+
+RISCRIVI CON L'IA
+Rendi la traduzione più breve, semplice, formale o informale, oppure chiedi una spiegazione. Ogni prompt è modificabile.
+
+PRIVATO PER IMPOSTAZIONE PREDEFINITA
+• Apple Translation funziona sul tuo Mac. Senza account né chiave. Scaricata la lingua, funziona offline.
+• Anche Apple Intelligence e i modelli locali (Ollama, LM Studio) restano sul tuo Mac.
+• I motori cloud facoltativi (Google, Anthropic, OpenAI) usano la tua chiave API. Il testo va solo al motore che scegli.
+• Senza account, pubblicità o tracciamento. La cronologia resta sul tuo Mac e si può disattivare.
+
+PENSATO PER IL MAC
+• Vive nella barra dei menu e si apre al volo.
+• La vista lettura mostra originale e traduzione affiancati.
+• Cerca tra le ultime 200 traduzioni.
+• Disponibile in 29 lingue, anche arabo ed ebraico da destra a sinistra.
+
+Apple Translation richiede macOS 15. I pulsanti di riscrittura richiedono Apple Intelligence su un Mac compatibile, un modello locale o la tua chiave API.

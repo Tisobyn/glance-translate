@@ -9,7 +9,9 @@ Glance Translate does not collect your data. It has no account, no server of its
 - **Apple Translation, Apple Intelligence, Ollama, LM Studio:** your text stays on your Mac (a local model on another machine on your network gets it from there).
 - **Google Gemini, Anthropic Claude, OpenAI:** your text is sent to that company with your own API key. Their privacy policy applies. Choose a local engine if you do not want this.
 
-We never see your text. It does not pass through us.
+Before the first text is sent to a cloud engine, the app asks your permission, by name. If you say no, nothing is sent. We never see your text. It does not pass through us.
+
+Each of those companies has its own privacy policy and handles your text under it. We recommend reading it before you allow it.
 
 ## Screenshots
 
@@ -17,20 +19,29 @@ When you translate a screenshot, the text is read on your Mac. The image is not 
 
 ## API keys
 
-Your keys are stored on your Mac, in a private file only your user can read. They are sent only to the provider they belong to.
+Your keys are stored on your Mac. The App Store version keeps them in the Keychain. The download from GitHub keeps them in a private file only your user can read. They are sent only to the provider they belong to.
 
 ## History
 
 The last 200 translations are saved on your Mac so you can search them. They are never uploaded. You can turn history off or clear it in Settings.
 
+## Retention, deletion and withdrawing consent
+
+We keep nothing, because we receive nothing. On your Mac:
+
+- **History:** turn it off or clear it in Settings. Deleting the app also removes it.
+- **API keys:** remove a key in Settings and the app forgets it. It also forgets your permission for that engine and asks again next time.
+- **Permission to send text to a cloud engine:** switch the engine to Apple Translation, Apple Intelligence or a local model in Settings, or remove the key.
+- **Data held by an AI company:** ask that company directly. We cannot see or delete it.
+
 ## Permissions
 
-- **Accessibility:** to read the text you selected and to paste a result back. Nothing is recorded.
+- **Accessibility (download version only):** to read the text you selected and to paste a result back. Nothing is recorded. The App Store version does not use it.
 - **Screen Recording:** only to translate a screenshot, only for the area you choose.
 
 ## Updates
 
-The app checks GitHub for a new version. That request carries no personal data, but GitHub sees your IP address like any website.
+The download version checks GitHub for a new version. That request carries no personal data, but GitHub sees your IP address like any website. The App Store version has no update check; the App Store updates it.
 
 ## Tracking and children
 

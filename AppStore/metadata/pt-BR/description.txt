@@ -1,0 +1,24 @@
+O Glance Translate deixa a tradução a um atalho de distância. Copie qualquer texto, pressione ⌥T e leia a tradução em um pequeno pop-up. Sem trocar de janela e sem colar em um site.
+
+TRADUZA TUDO
+• Copie o texto e pressione seu atalho. Ou clique com o botão direito no texto selecionado, escolha Serviços e depois Translate with Glance Translate.
+• Traduza uma captura de tela. Pressione ⇧⌥T, arraste uma caixa sobre o texto de uma imagem, vídeo ou PDF e leia a tradução. O texto é lido no seu Mac.
+• Solte texto, um arquivo de texto ou um PDF no ícone da barra de menus.
+• Negrito, itálico, links e listas continuam iguais.
+
+REESCREVA COM IA
+Deixe a tradução mais curta, simples, formal ou informal, ou peça uma explicação. Você pode editar cada prompt.
+
+PRIVADO POR PADRÃO
+• O Apple Translation roda no seu Mac. Sem conta e sem chave. Com o idioma baixado, funciona offline.
+• O Apple Intelligence e os modelos locais (Ollama, LM Studio) também ficam no seu Mac.
+• Os mecanismos em nuvem opcionais (Google, Anthropic, OpenAI) usam sua própria chave de API. Seu texto vai só para o mecanismo que você escolher.
+• Sem conta, sem anúncios, sem rastreamento. O histórico fica no seu Mac e pode ser desativado.
+
+FEITO PARA O MAC
+• Fica na barra de menus e abre num instante.
+• A visão de leitura mostra o original e a tradução lado a lado.
+• Pesquise suas últimas 200 traduções.
+• Disponível em 29 idiomas, incluindo árabe e hebraico da direita para a esquerda.
+
+O Apple Translation exige macOS 15. Os botões de reescrita exigem Apple Intelligence em um Mac compatível, um modelo local ou sua própria chave de API.

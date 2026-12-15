@@ -1,0 +1,24 @@
+Glance Translate puts a translation one keystroke away. Copy any text, press ⌥T, and read it translated in a small popup. No window switching and no pasting into a website.
+
+TRANSLATE ANYTHING
+• Copy text, then press your shortcut. Or right-click selected text, choose Services, then Translate with Glance Translate.
+• Translate a screenshot. Press ⇧⌥T, drag a box around text in an image, a video or a PDF, and read it translated. The text is read on your Mac.
+• Drop text, a text file or a PDF on the menu bar icon.
+• Bold, italic, links and lists stay as they were.
+
+REWRITE WITH AI
+Make a translation shorter, simpler, formal or casual, or ask for an explanation. You can edit every prompt.
+
+PRIVATE BY DEFAULT
+• Apple Translation runs on your Mac. No account and no key. Once a language is downloaded it works offline.
+• Apple Intelligence and local models (Ollama, LM Studio) also stay on your Mac.
+• Optional cloud engines (Google, Anthropic, OpenAI) use your own API key. Your text goes only to the engine you choose.
+• No account, no ads, no tracking. History stays on your Mac and you can turn it off.
+
+MADE FOR THE MAC
+• Lives in the menu bar and opens in a glance.
+• Reader view shows the original and the translation side by side.
+• Search your last 200 translations.
+• Available in 29 languages, including right-to-left Arabic and Hebrew.
+
+Plain translation with Apple Translation needs macOS 15. Rewrite buttons need Apple Intelligence on a supported Mac, a local model, or your own API key.

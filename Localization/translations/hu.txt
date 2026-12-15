@@ -237,3 +237,12 @@
 237|Kezdés
 238|Minden kész
 239|Válassz fordítómotort a Beállításokban. Bármikor módosíthatod.
+240|Névjegy
+241|Adatvédelmi irányelvek
+242|Felhasználási feltételek
+243|%@ verzió
+244|Elküldöd a szövegedet ide: %@?
+245|A fordításhoz a kiválasztott szöveg a saját API-kulcsoddal kerül elküldésre ide: %@. Mi sosem kapjuk meg. Az ő adatvédelmi irányelveik érvényesek. A Beállításokban bármikor átválthatsz az Apple Translationre.
+246|Engedélyezés
+247|Tiltás
+248|Nem lett elküldve semmi. A(z) %@ nem kaphatja meg a szöveget.

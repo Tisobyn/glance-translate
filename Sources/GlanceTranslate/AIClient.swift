@@ -31,6 +31,7 @@ enum AIClient {
         let s = Settings.shared
         let key = s.currentKey
         if s.provider.needsKey && key.isEmpty { throw AIError.missingKey(s.provider) }
+        try await MainActor.run { try CloudConsent.ensure(s.provider) }
         switch s.provider {
         case .gemini: return try await gemini(prompt, key: key, model: s.currentModel)
         case .claude: return try await claude(prompt, key: key, model: s.currentModel)

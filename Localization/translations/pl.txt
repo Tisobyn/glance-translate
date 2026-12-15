@@ -237,3 +237,12 @@
 237|Zaczynamy
 238|Wszystko gotowe
 239|Wybierz silnik tłumaczenia w Ustawieniach. Możesz go zmienić w dowolnej chwili.
+240|Informacje
+241|Polityka prywatności
+242|Warunki użytkowania
+243|Wersja %@
+244|Wysłać Twój tekst do %@?
+245|Aby przetłumaczyć, wybrany przez Ciebie tekst jest wysyłany do %@ z Twoim własnym kluczem API. Nigdy go nie otrzymujemy. Obowiązuje ich polityka prywatności. W Ustawieniach możesz w każdej chwili przejść na Apple Translation.
+246|Zezwól
+247|Nie zezwalaj
+248|Nic nie wysłano. %@ nie ma zgody na otrzymywanie Twojego tekstu.

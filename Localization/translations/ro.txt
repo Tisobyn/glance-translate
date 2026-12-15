@@ -237,3 +237,12 @@
 237|Începe
 238|Totul e gata
 239|Alege un motor de traducere în Setări. Îl poți schimba oricând.
+240|Despre
+241|Politica de confidențialitate
+242|Termeni de utilizare
+243|Versiunea %@
+244|Trimiți textul tău către %@?
+245|Pentru traducere, textul ales de tine este trimis către %@ cu propria ta cheie API. Noi nu îl primim niciodată. Se aplică politica lor de confidențialitate. Poți trece la Apple Translation în Setări oricând.
+246|Permite
+247|Nu permite
+248|Nu s-a trimis nimic. %@ nu are voie să primească textul tău.

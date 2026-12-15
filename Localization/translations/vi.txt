@@ -237,3 +237,12 @@
 237|Bắt đầu
 238|Đã sẵn sàng
 239|Chọn công cụ dịch trong Cài đặt. Bạn có thể đổi bất cứ lúc nào.
+240|Giới thiệu
+241|Chính sách quyền riêng tư
+242|Điều khoản sử dụng
+243|Phiên bản %@
+244|Gửi văn bản của bạn đến %@?
+245|Để dịch, văn bản bạn chọn được gửi đến %@ bằng khóa API của chính bạn. Chúng tôi không bao giờ nhận được nó. Chính sách quyền riêng tư của họ được áp dụng. Bạn có thể chuyển sang Apple Translation trong Cài đặt bất cứ lúc nào.
+246|Cho phép
+247|Không cho phép
+248|Chưa gửi gì cả. %@ không được phép nhận văn bản của bạn.

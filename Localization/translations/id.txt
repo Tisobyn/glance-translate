@@ -237,3 +237,12 @@
 237|Mulai
 238|Semua siap
 239|Pilih mesin terjemahan di Pengaturan. Anda bisa mengubahnya kapan saja.
+240|Tentang
+241|Kebijakan Privasi
+242|Ketentuan Penggunaan
+243|Versi %@
+244|Kirim teks Anda ke %@?
+245|Untuk menerjemahkan, teks yang Anda pilih dikirim ke %@ dengan kunci API Anda sendiri. Kami tidak pernah menerimanya. Kebijakan privasi mereka berlaku. Anda bisa beralih ke Apple Translation di Pengaturan kapan saja.
+246|Izinkan
+247|Jangan Izinkan
+248|Tidak ada yang dikirim. %@ tidak diizinkan menerima teks Anda.

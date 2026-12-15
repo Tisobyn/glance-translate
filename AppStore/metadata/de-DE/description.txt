@@ -1,0 +1,24 @@
+Glance Translate bringt die Übersetzung auf Tastendruck. Kopiere einen Text, drücke ⌥T und lies die Übersetzung in einem kleinen Popup. Kein Fensterwechsel und kein Einfügen in eine Website.
+
+ALLES ÜBERSETZEN
+• Text kopieren und dein Kürzel drücken. Oder markierten Text per Rechtsklick über Dienste und „Translate with Glance Translate“ übersetzen.
+• Screenshot übersetzen. Drücke ⇧⌥T, ziehe einen Rahmen um Text in einem Bild, Video oder PDF und lies die Übersetzung. Der Text wird auf deinem Mac erkannt.
+• Text, Textdatei oder PDF auf das Symbol in der Menüleiste ziehen.
+• Fett, kursiv, Links und Listen bleiben erhalten.
+
+MIT KI UMSCHREIBEN
+Mach die Übersetzung kürzer, einfacher, förmlicher oder lockerer, oder lass sie erklären. Jeder Prompt lässt sich anpassen.
+
+STANDARDMÄSSIG PRIVAT
+• Apple Translation läuft auf deinem Mac. Kein Konto, kein Schlüssel. Nach dem Laden einer Sprache funktioniert es offline.
+• Apple Intelligence und lokale Modelle (Ollama, LM Studio) bleiben ebenfalls auf deinem Mac.
+• Optionale Cloud-Engines (Google, Anthropic, OpenAI) nutzen deinen eigenen API-Schlüssel. Dein Text geht nur an die gewählte Engine.
+• Kein Konto, keine Werbung, kein Tracking. Der Verlauf bleibt auf deinem Mac und lässt sich abschalten.
+
+FÜR DEN MAC GEMACHT
+• Lebt in der Menüleiste und öffnet sich im Nu.
+• Die Leseansicht zeigt Original und Übersetzung nebeneinander.
+• Durchsuche deine letzten 200 Übersetzungen.
+• In 29 Sprachen verfügbar, auch Arabisch und Hebräisch von rechts nach links.
+
+Für Apple Translation brauchst du macOS 15. Die Umschreib-Tasten brauchen Apple Intelligence auf einem unterstützten Mac, ein lokales Modell oder deinen eigenen API-Schlüssel.
