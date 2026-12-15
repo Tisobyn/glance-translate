@@ -129,3 +129,9 @@ Sources/GlanceTranslate/
   Settings*.swift          settings data and window
   HotKey.swift             global keyboard shortcut
 ```
+
+## More
+
+- [Languages](LOCALIZATION.md)
+- [Privacy Policy](PRIVACY.md)
+- [Terms of Use](TERMS.md)
