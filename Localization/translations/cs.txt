@@ -221,3 +221,6 @@
 221|Stažená aplikace je jiná.
 222|Stažený soubor není podepsán stejně jako tato aplikace, proto nebyl nainstalován.
 223|Přeložit pomocí Glance Translate
+224|Přeložit schránku
+225|zkopírujte text a stiskněte %@
+226|Kratší, Jednodušší, Formální… · Esc zavře.

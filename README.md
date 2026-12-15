@@ -135,3 +135,4 @@ Sources/GlanceTranslate/
 - [Languages](LOCALIZATION.md)
 - [Privacy Policy](PRIVACY.md)
 - [Terms of Use](TERMS.md)
+- [App Store edition](APPSTORE.md)

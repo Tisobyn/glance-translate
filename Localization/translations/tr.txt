@@ -221,3 +221,6 @@
 221|İndirilen başka bir uygulama.
 222|İndirilen dosya bu uygulama gibi imzalanmamış, bu yüzden yüklenmedi.
 223|Glance Translate ile Çevir
+224|Panoyu Çevir
+225|metni kopyalayın, sonra %@ tuşuna basın
+226|Daha kısa, Daha basit, Resmî… · Esc kapatır.

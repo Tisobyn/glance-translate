@@ -221,3 +221,6 @@
 221|Unduhan adalah app lain.
 222|Unduhan tidak ditandatangani seperti app ini, jadi tidak dipasang.
 223|Terjemahkan dengan Glance Translate
+224|Terjemahkan Papan Klip
+225|salin teks, lalu tekan %@
+226|Lebih pendek, Lebih sederhana, Formal… · Esc menutup.

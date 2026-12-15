@@ -32,7 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Settings.shared.$shortcut
             .sink { [weak self] shortcut in
                 HotKeyManager.shared.register(shortcut)
-                self?.translateItem.title = L("Translate Selection") + "  " + shortcut.display
+                self?.translateItem.title = L(Edition.isAppStore ? "Translate Clipboard" : "Translate Selection") + "  " + shortcut.display
             }
             .store(in: &cancellables)
 
@@ -57,13 +57,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self.translateSelection()
             }
         }
-        triggers.start()
+        if !Edition.isAppStore { triggers.start() } // needs Accessibility, so not in the sandbox
         ScreenOCR.warmUp()
 
+        #if !APPSTORE
         Updater.shared.onAvailable = { [weak self] release in
             self?.updateItem.title = Lf("Update to %@…", release.version)
         }
         Updater.shared.checkInBackgroundIfDue()
+        #endif
 
         // Settings opens by itself only on the very first launch. After that, a missing permission
         // or API key shows a small notice when you try to translate.
@@ -88,7 +90,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         let menu = NSMenu()
-        translateItem = NSMenuItem(title: L("Translate Selection"), action: #selector(menuTranslate), keyEquivalent: "")
+        translateItem = NSMenuItem(title: L(Edition.isAppStore ? "Translate Clipboard" : "Translate Selection"), action: #selector(menuTranslate), keyEquivalent: "")
         translateItem.target = self
         menu.addItem(translateItem)
         screenshotItem = NSMenuItem(title: L("Translate Screenshot"), action: #selector(menuScreenshot), keyEquivalent: "")
@@ -101,9 +103,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let historyItem = NSMenuItem(title: L("History…"), action: #selector(openHistory), keyEquivalent: "")
         historyItem.target = self
         menu.addItem(historyItem)
+        #if !APPSTORE
         updateItem = NSMenuItem(title: L("Check for Updates…"), action: #selector(checkForUpdates), keyEquivalent: "")
         updateItem.target = self
         menu.addItem(updateItem)
+        #endif
         menu.addItem(NSMenuItem(title: L("Quit Glance Translate"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         statusItem.menu = menu
     }
@@ -167,12 +171,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         openSettings(pane: .history)
     }
 
+    #if !APPSTORE
     @objc private func checkForUpdates() {
         openSettings(pane: .general)
         if Updater.shared.available == nil {
             Task { await Updater.shared.check() }
         }
     }
+    #endif
 
     @objc private func menuTranslate() {
         // Give the menu time to close so the previous app is focused again.

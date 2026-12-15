@@ -7,3 +7,4 @@ dist/
 
 Localization/lproj/
 Localization/languages.txt
+.build-appstore

@@ -221,3 +221,6 @@
 221|La descarga es otra app.
 222|La descarga no está firmada como esta app, así que no se instaló.
 223|Traducir con Glance Translate
+224|Traducir portapapeles
+225|copia el texto y pulsa %@
+226|Más corto, Más simple, Formal… · Esc cierra.
