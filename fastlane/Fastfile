@@ -1,0 +1,79 @@
+default_platform(:mac)
+
+# Glance Translate: build the App Store package, send the listing, upload the build.
+#
+#   fastlane info       list the lanes
+#   fastlane build      make the signed .pkg (needs the signing values in fastlane/.env)
+#   fastlane metadata   send the listing text, screenshots and review info (AppStore/) to App Store Connect
+#   fastlane upload     build the .pkg and upload it
+#   fastlane release    metadata + upload
+#
+# Nothing is submitted for review. Press "Submit for Review" in App Store Connect yourself.
+# Login: an App Store Connect API key in fastlane/.env (see fastlane/.env.example).
+
+ROOT = File.expand_path("..", File.dirname(__FILE__))
+
+platform :mac do
+  private_lane :api_key do
+    %w[ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_PATH].each do |name|
+      UI.user_error!("#{name} is missing. Copy fastlane/.env.example to fastlane/.env and fill it in.") if ENV[name].to_s.empty?
+    end
+    path = File.expand_path(ENV["ASC_KEY_PATH"])
+    UI.user_error!("Key file not found: #{path}") unless File.exist?(path)
+    app_store_connect_api_key(key_id: ENV["ASC_KEY_ID"], issuer_id: ENV["ASC_ISSUER_ID"], key_filepath: path, in_house: false)
+  end
+
+  desc "Make the signed App Store .pkg"
+  lane :build do
+    %w[APPSTORE_SIGN_ID INSTALLER_ID PROFILE].each do |name|
+      UI.user_error!("#{name} is missing in fastlane/.env (see APPSTORE.md).") if ENV[name].to_s.empty?
+    end
+    ENV["PROFILE"] = File.expand_path(ENV["PROFILE"])
+    sh("cd #{ROOT} && ./build.sh appstore")
+    pkg = Dir[File.join(ROOT, "dist", "GlanceTranslate-*-appstore.pkg")].max_by { |f| File.mtime(f) }
+    UI.user_error!("No .pkg was made. Check the build output above.") unless pkg
+    UI.success("Built #{pkg}")
+    pkg
+  end
+
+  desc "Send listing text, screenshots and review info"
+  lane :metadata do
+    api_key
+    phone = File.join(ROOT, "AppStore", "metadata", "review_information", "phone_number.txt")
+    UI.user_error!("Missing #{phone}. Put the review contact phone number in it (the file is not committed).") unless File.exist?(phone)
+    # Screenshots go into the primary language (en-US); other languages use it.
+    shots = File.join(ROOT, "fastlane", "build", "screenshots", "en-US")
+    FileUtils.rm_rf(File.dirname(shots))
+    FileUtils.mkdir_p(shots)
+    Dir[File.join(ROOT, "AppStore", "screenshots", "*.png")].sort.each { |f| FileUtils.cp(f, shots) }
+    upload_to_app_store(
+      platform: "osx",
+      metadata_path: File.join(ROOT, "AppStore", "metadata"),
+      screenshots_path: File.dirname(shots),
+      overwrite_screenshots: true,
+      skip_binary_upload: true,
+      force: true,
+      submit_for_review: false,
+      automatic_release: false,
+      precheck_include_in_app_purchases: false
+    )
+  end
+
+  desc "Build the .pkg and upload it"
+  lane :upload do
+    api_key
+    pkg = build
+    upload_to_app_store(platform: "osx", pkg: pkg, skip_metadata: true, skip_screenshots: true, force: true, submit_for_review: false, run_precheck_before_submit: false)
+  end
+
+  desc "Listing and build in one go"
+  lane :release do
+    metadata
+    upload
+  end
+
+  desc "List the lanes"
+  lane :info do
+    puts "fastlane build | metadata | upload | release"
+  end
+end

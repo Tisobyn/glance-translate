@@ -12,3 +12,7 @@ Localization/languages.txt
 xcuserdata/
 *.xcworkspace/xcuserdata
 AppStore/metadata/review_information/phone_number.txt
+
+fastlane/.env
+fastlane/build/
+fastlane/report.xml

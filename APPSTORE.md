@@ -80,3 +80,16 @@ Risks to know about:
 - App Review may still ask about the screenshot feature or the clipboard flow. The review notes explain both.
 - Mentioning Google, Anthropic, OpenAI, Ollama and LM Studio in the description is accurate and says what the app works with. If review objects, remove the names and keep "optional cloud engines".
 - On macOS 14 the default engine needs an API key. A reviewer on macOS 15 or later gets Apple Translation. The notes say so.
+
+## Upload with fastlane
+
+Same idea as Sana. Needs fastlane (`brew install fastlane`).
+
+```bash
+cp ../Sana/fastlane/.env fastlane/.env   # same API key; then add the 3 signing lines from .env.example
+fastlane metadata   # listing text, screenshots, review info
+fastlane upload     # builds the .pkg and uploads it
+```
+
+`fastlane release` does both. Nothing is submitted for review; press the button in App Store Connect.
+`AppStore/metadata/review_information/phone_number.txt` is not in git. Keep it on this Mac.
