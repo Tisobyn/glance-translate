@@ -224,3 +224,16 @@
 224|Vágólap fordítása
 225|másold ki a szöveget, majd nyomd meg: %@
 226|Rövidebb, Egyszerűbb, Hivatalos… · Esc bezár.
+227|Üdvözöl a Glance Translate
+228|Fordíts le mindent a Macen egy pillantással.
+229|Szöveg fordítása bárhol
+230|Jelölj ki szöveget bármelyik appban, és a fordítást egy felugró ablakban látod.
+231|Húzz keretet egy képen, videón vagy PDF-ben lévő szöveg köré.
+232|Átírás MI-vel
+233|Tedd rövidebbé, egyszerűbbé, hivatalosabbá vagy lazábbá egyetlen kattintással.
+234|Alapból privát
+235|Az Apple Translation a Macen fut. Nincs szükség fiókra és kulcsra.
+236|Tovább
+237|Kezdés
+238|Minden kész
+239|Válassz fordítómotort a Beállításokban. Bármikor módosíthatod.

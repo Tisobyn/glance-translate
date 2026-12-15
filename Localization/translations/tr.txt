@@ -224,3 +224,16 @@
 224|Panoyu Çevir
 225|metni kopyalayın, sonra %@ tuşuna basın
 226|Daha kısa, Daha basit, Resmî… · Esc kapatır.
+227|Glance Translate'e hoş geldiniz
+228|Mac'inizdeki her şeyi tek bakışta çevirin.
+229|Metni her yerde çevirin
+230|Herhangi bir uygulamada metni seçin, çeviriyi açılır pencerede görün.
+231|Bir resimdeki, videodaki veya PDF'deki metnin etrafına kutu çizin.
+232|Yapay zekâyla yeniden yaz
+233|Tek tıkla daha kısa, daha basit, resmî veya samimi yapın.
+234|Varsayılan olarak gizli
+235|Apple Translation Mac'inizde çalışır. Hesap ve anahtar gerekmez.
+236|Devam
+237|Başla
+238|Hazırsınız
+239|Ayarlar'dan bir çeviri motoru seçin. İstediğiniz zaman değiştirebilirsiniz.

@@ -224,3 +224,16 @@
 224|Zwischenablage übersetzen
 225|Text kopieren und dann %@ drücken
 226|Kürzer, Einfacher, Formell… · Esc schließt.
+227|Willkommen bei Glance Translate
+228|Übersetze alles auf deinem Mac mit einem Blick.
+229|Text überall übersetzen
+230|Wähle Text in einer beliebigen App aus und sieh die Übersetzung in einem Popup.
+231|Ziehe einen Rahmen um Text in einem Bild, Video oder PDF.
+232|Mit KI umschreiben
+233|Mach den Text mit einem Klick kürzer, einfacher, förmlicher oder lockerer.
+234|Standardmäßig privat
+235|Apple Translation läuft auf deinem Mac. Kein Konto und kein Schlüssel nötig.
+236|Weiter
+237|Los geht's
+238|Alles bereit
+239|Wähle in den Einstellungen eine Übersetzungs-Engine. Du kannst sie jederzeit ändern.

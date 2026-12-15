@@ -224,3 +224,16 @@
 224|Traduci appunti
 225|copia il testo, poi premi %@
 226|Più breve, Più semplice, Formale… · Esc chiude.
+227|Benvenuto in Glance Translate
+228|Traduci tutto sul tuo Mac a colpo d'occhio.
+229|Traduci il testo ovunque
+230|Seleziona il testo in qualsiasi app e vedi la traduzione in un popup.
+231|Trascina un riquadro sul testo di un'immagine, un video o un PDF.
+232|Riscrivi con l'IA
+233|Rendilo più breve, semplice, formale o informale con un clic.
+234|Privato per impostazione predefinita
+235|Apple Translation funziona sul tuo Mac. Nessun account e nessuna chiave.
+236|Continua
+237|Inizia
+238|Tutto pronto
+239|Scegli un motore di traduzione nelle Impostazioni. Puoi cambiarlo in qualsiasi momento.

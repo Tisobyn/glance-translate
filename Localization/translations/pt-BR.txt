@@ -224,3 +224,16 @@
 224|Traduzir área de transferência
 225|copie o texto e pressione %@
 226|Mais curto, Mais simples, Formal… · Esc fecha.
+227|Bem-vindo ao Glance Translate
+228|Traduza tudo no seu Mac com uma olhada.
+229|Traduza texto em qualquer lugar
+230|Selecione texto em qualquer app e veja a tradução em um pop-up.
+231|Arraste uma caixa sobre o texto de uma imagem, vídeo ou PDF.
+232|Reescrever com IA
+233|Deixe o texto mais curto, simples, formal ou informal com um clique.
+234|Privado por padrão
+235|O Apple Translation roda no seu Mac. Sem conta e sem chave.
+236|Continuar
+237|Começar
+238|Tudo pronto
+239|Escolha um mecanismo de tradução nos Ajustes. Você pode mudar quando quiser.

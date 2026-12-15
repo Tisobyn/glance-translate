@@ -224,3 +224,16 @@
 224|Přeložit schránku
 225|zkopírujte text a stiskněte %@
 226|Kratší, Jednodušší, Formální… · Esc zavře.
+227|Vítejte v Glance Translate
+228|Přeložte cokoli na Macu jediným pohledem.
+229|Překlad textu kdekoli
+230|Označte text v libovolné aplikaci a uvidíte překlad ve vyskakovacím okně.
+231|Přetáhněte rámeček kolem textu v obrázku, videu nebo PDF.
+232|Přepsat pomocí AI
+233|Zkraťte, zjednodušte, zformálněte nebo uvolněte text jedním kliknutím.
+234|Soukromé ve výchozím nastavení
+235|Apple Translation běží na vašem Macu. Žádný účet ani klíč.
+236|Pokračovat
+237|Začít
+238|Vše je připraveno
+239|V Nastavení vyberte překladový engine. Kdykoli ho můžete změnit.

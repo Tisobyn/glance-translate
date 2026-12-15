@@ -224,3 +224,16 @@
 224|Traduire le presse-papiers
 225|copiez le texte, puis appuyez sur %@
 226|Plus court, Plus simple, Formel… · Échap ferme.
+227|Bienvenue dans Glance Translate
+228|Traduisez tout sur votre Mac en un coup d'œil.
+229|Traduire du texte partout
+230|Sélectionnez du texte dans n'importe quelle app et voyez la traduction dans une fenêtre.
+231|Tracez un cadre autour d'un texte dans une image, une vidéo ou un PDF.
+232|Réécrire avec l'IA
+233|Raccourcissez, simplifiez, formalisez ou détendez le texte en un clic.
+234|Privé par défaut
+235|Apple Translation fonctionne sur votre Mac. Ni compte ni clé nécessaires.
+236|Continuer
+237|Commencer
+238|Tout est prêt
+239|Choisissez un moteur de traduction dans les Réglages. Vous pouvez le changer à tout moment.

@@ -12,6 +12,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let triggers = SelectionTriggers()
     private let notice = NoticePanel()
     private var settingsWindow: NSWindow?
+    private var onboardingWindow: NSWindow?
     private var cancellables = Set<AnyCancellable>()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -67,18 +68,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Updater.shared.checkInBackgroundIfDue()
         #endif
 
-        // Settings opens by itself only on the very first launch. After that, a missing permission
+        // The welcome window opens by itself only on the very first launch. After that, a missing permission
         // or API key shows a small notice when you try to translate.
         if !UserDefaults.standard.bool(forKey: "didFirstLaunch") {
             UserDefaults.standard.set(true, forKey: "didFirstLaunch")
-            // Always show the window the first time, so the app doesn't look like it did nothing.
-            if !TextIO.isTrusted(prompt: false) {
-                openSettings(pane: .general)
-            } else if !Settings.shared.isConfigured || Settings.shared.provider == .appleTranslate {
-                openSettings(pane: .ai)
-            } else {
-                openSettings(pane: .general)
-            }
+            showOnboarding()
         }
     }
 
@@ -93,25 +87,33 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         let menu = NSMenu()
-        translateItem = NSMenuItem(title: L(Edition.isAppStore ? "Translate Clipboard" : "Translate Selection"), action: #selector(menuTranslate), keyEquivalent: "")
-        translateItem.target = self
+        func item(_ title: String, _ symbol: String, _ action: Selector, key: String = "") -> NSMenuItem {
+            let i = NSMenuItem(title: title, action: action, keyEquivalent: key)
+            i.target = self
+            i.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
+            return i
+        }
+
+        // 1. Translate
+        translateItem = item(L(Edition.isAppStore ? "Translate Clipboard" : "Translate Selection"), "text.cursor", #selector(menuTranslate))
         menu.addItem(translateItem)
-        screenshotItem = NSMenuItem(title: L("Translate Screenshot"), action: #selector(menuScreenshot), keyEquivalent: "")
-        screenshotItem.target = self
+        screenshotItem = item(L("Translate Screenshot"), "viewfinder", #selector(menuScreenshot))
         menu.addItem(screenshotItem)
         menu.addItem(.separator())
-        let settingsItem = NSMenuItem(title: L("Settings…"), action: #selector(openSettings as () -> Void), keyEquivalent: ",")
-        settingsItem.target = self
-        menu.addItem(settingsItem)
-        let historyItem = NSMenuItem(title: L("History…"), action: #selector(openHistory), keyEquivalent: "")
-        historyItem.target = self
-        menu.addItem(historyItem)
+
+        // 2. Your stuff
+        menu.addItem(item(L("History…"), "clock.arrow.circlepath", #selector(openHistory)))
+        menu.addItem(item(L("Settings…"), "gearshape", #selector(openSettings as () -> Void), key: ","))
+        menu.addItem(.separator())
+
+        // 3. The app
         #if !APPSTORE
-        updateItem = NSMenuItem(title: L("Check for Updates…"), action: #selector(checkForUpdates), keyEquivalent: "")
-        updateItem.target = self
+        updateItem = item(L("Check for Updates…"), "arrow.down.circle", #selector(checkForUpdates))
         menu.addItem(updateItem)
         #endif
-        menu.addItem(NSMenuItem(title: L("Quit Glance Translate"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        let quit = NSMenuItem(title: L("Quit Glance Translate"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        quit.image = NSImage(systemSymbolName: "power", accessibilityDescription: nil)
+        menu.addItem(quit)
         statusItem.menu = menu
     }
 
@@ -249,6 +251,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return false
         }
         return true
+    }
+
+    /// The welcome window, shown once on the first launch.
+    private func showOnboarding() {
+        let view = OnboardingView { [weak self] in
+            self?.onboardingWindow?.close()
+            self?.openSettings(pane: .ai)
+        }
+        let window = NSWindow(contentViewController: NSHostingController(rootView: view))
+        window.title = L("Welcome to Glance Translate")
+        window.styleMask = [.titled, .closable, .fullSizeContentView]
+        window.titlebarAppearsTransparent = true
+        window.titleVisibility = .hidden
+        window.isReleasedWhenClosed = false
+        window.center()
+        onboardingWindow = window
+        NSApp.activate()
+        window.makeKeyAndOrderFront(nil)
     }
 
     /// Opening the app again (Finder, Spotlight, Launchpad) shows Settings.

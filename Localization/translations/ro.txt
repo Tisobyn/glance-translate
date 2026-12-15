@@ -224,3 +224,16 @@
 224|Traduce clipboardul
 225|copiază textul, apoi apasă %@
 226|Mai scurt, Mai simplu, Formal… · Esc închide.
+227|Bun venit la Glance Translate
+228|Traduce orice pe Mac dintr-o privire.
+229|Traduce text oriunde
+230|Selectează text în orice aplicație și vezi traducerea într-o fereastră.
+231|Trage un chenar în jurul textului dintr-o imagine, un video sau un PDF.
+232|Rescrie cu AI
+233|Fă textul mai scurt, mai simplu, formal sau relaxat dintr-un clic.
+234|Privat implicit
+235|Apple Translation rulează pe Mac-ul tău. Fără cont și fără cheie.
+236|Continuă
+237|Începe
+238|Totul e gata
+239|Alege un motor de traducere în Setări. Îl poți schimba oricând.

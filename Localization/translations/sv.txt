@@ -224,3 +224,16 @@
 224|Översätt urklipp
 225|kopiera texten och tryck på %@
 226|Kortare, Enklare, Formell… · Esc stänger.
+227|Välkommen till Glance Translate
+228|Översätt allt på din Mac med en blick.
+229|Översätt text var som helst
+230|Markera text i vilken app som helst och se översättningen i en ruta.
+231|Dra en ruta runt text i en bild, video eller PDF.
+232|Skriv om med AI
+233|Gör texten kortare, enklare, formellare eller ledigare med ett klick.
+234|Privat som standard
+235|Apple Translation körs på din Mac. Inget konto och ingen nyckel behövs.
+236|Fortsätt
+237|Kom igång
+238|Allt är klart
+239|Välj en översättningsmotor i Inställningar. Du kan ändra den när som helst.

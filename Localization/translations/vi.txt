@@ -224,3 +224,16 @@
 224|Dịch bộ nhớ tạm
 225|sao chép văn bản, rồi nhấn %@
 226|Ngắn hơn, Đơn giản hơn, Trang trọng… · Esc để đóng.
+227|Chào mừng đến với Glance Translate
+228|Dịch mọi thứ trên Mac chỉ bằng một cái nhìn.
+229|Dịch văn bản ở mọi nơi
+230|Chọn văn bản trong bất kỳ ứng dụng nào và xem bản dịch trong cửa sổ bật lên.
+231|Kéo một khung quanh văn bản trong ảnh, video hoặc PDF.
+232|Viết lại bằng AI
+233|Làm ngắn hơn, đơn giản hơn, trang trọng hoặc thân mật hơn chỉ với một cú nhấp.
+234|Riêng tư theo mặc định
+235|Apple Translation chạy ngay trên Mac của bạn. Không cần tài khoản hay khóa.
+236|Tiếp tục
+237|Bắt đầu
+238|Đã sẵn sàng
+239|Chọn công cụ dịch trong Cài đặt. Bạn có thể đổi bất cứ lúc nào.

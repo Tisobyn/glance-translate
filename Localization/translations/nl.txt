@@ -224,3 +224,16 @@
 224|Klembord vertalen
 225|kopieer de tekst en druk op %@
 226|Korter, Eenvoudiger, Formeel… · Esc sluit.
+227|Welkom bij Glance Translate
+228|Vertaal alles op je Mac in één oogopslag.
+229|Vertaal tekst overal
+230|Selecteer tekst in elke app en zie de vertaling in een pop-up.
+231|Sleep een kader om tekst in een afbeelding, video of pdf.
+232|Herschrijf met AI
+233|Maak het met één klik korter, eenvoudiger, formeler of losser.
+234|Standaard privé
+235|Apple Translation draait op je Mac. Geen account en geen sleutel nodig.
+236|Ga door
+237|Aan de slag
+238|Alles is klaar
+239|Kies in Instellingen een vertaalengine. Je kunt die altijd wijzigen.
