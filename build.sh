@@ -41,13 +41,20 @@ PB=/usr/libexec/PlistBuddy
 i=0
 while read -r lang; do "$PB" -c "Add :CFBundleLocalizations:$i string $lang" "$APP/Contents/Info.plist"; i=$((i+1)); done < Localization/languages.txt
 
+if [[ "${1:-}" == "appstore" ]]; then
+    # Own bundle id, so the App Store app and the direct app never share settings.
+    BUNDLE_ID="${BUNDLE_ID:-tisobyn.GlanceTranslate}"
+    "$PB" -c "Set :CFBundleIdentifier $BUNDLE_ID" "$APP/Contents/Info.plist"
+fi
+
 if [[ "${1:-}" == "appstore" && -n "${APPSTORE_SIGN_ID:-}" ]]; then
+    TEAM_ID="${TEAM_ID:-T9ZCYF5F85}"
     # Real upload build: distribution certificate, provisioning profile, team id in the entitlements.
     [[ -n "${PROFILE:-}" ]] && cp "$PROFILE" "$APP/Contents/embedded.provisionprofile"
     ENT="build.noindex/appstore/AppStore.entitlements"
     cp AppStore.entitlements "$ENT"
     if [[ -n "${TEAM_ID:-}" ]]; then
-        BID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" Info.plist)
+        BID="$BUNDLE_ID"
         "$PB" -c "Add :com.apple.application-identifier string $TEAM_ID.$BID" "$ENT"
         "$PB" -c "Add :com.apple.developer.team-identifier string $TEAM_ID" "$ENT"
     fi

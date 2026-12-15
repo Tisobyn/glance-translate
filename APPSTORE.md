@@ -18,7 +18,7 @@ The edition is chosen at compile time with `-DAPPSTORE`. The App Store binary ha
 ## What you still need to do
 
 1. Join the Apple Developer Program ($99/year).
-2. In the developer portal, register the App ID `com.glancetranslate.app` (or change `CFBundleIdentifier` in `Info.plist`).
+2. In the developer portal, register the App ID `tisobyn.GlanceTranslate`. The App Store edition uses this id on purpose, so it does not share settings with the direct download. Change it with `BUNDLE_ID=...`. Team ID `T9ZCYF5F85` is the default (`TEAM_ID=...` to change).
 3. Create these in Certificates, IDs & Profiles: "Apple Distribution", "Mac Installer Distribution", and a Mac App Store provisioning profile for the App ID.
 4. In App Store Connect, create the app, set the price ($4.99 tier), and add the privacy policy and support URLs from the website.
 5. Build the upload package:
