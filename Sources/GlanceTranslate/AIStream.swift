@@ -19,6 +19,7 @@ extension AIClient {
                     case .claude: try await streamClaude(prompt, key: key, model: s.currentModel, emit: emit)
                     case .apple: try await streamApple(prompt, emit: emit)
                     case .local: try await streamLocal(prompt, baseURL: s.localBaseURL, model: s.currentModel, emit: emit)
+                    case .openai: try await streamLocal(prompt, baseURL: openAIBaseURL, model: s.currentModel, key: key, emit: emit)
                     }
                     continuation.finish()
                 } catch {
@@ -147,7 +148,7 @@ extension AIClient {
 
     // MARK: Local server (OpenAI-compatible SSE)
 
-    private static func streamLocal(_ prompt: String, baseURL: String, model: String, emit: (String) -> Void) async throws {
+    private static func streamLocal(_ prompt: String, baseURL: String, model: String, key: String = "", emit: (String) -> Void) async throws {
         var model = model
         do {
             if model.isEmpty {
@@ -161,6 +162,7 @@ extension AIClient {
             }
             var req = URLRequest(url: url, timeoutInterval: 300)
             req.httpMethod = "POST"
+            if !key.isEmpty { req.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization") }
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
             req.httpBody = try JSONSerialization.data(withJSONObject: [
                 "model": model,

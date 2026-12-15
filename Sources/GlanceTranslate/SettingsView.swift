@@ -209,7 +209,7 @@ private struct AIPane: View {
 
             Card(title: "\(settings.provider.shortName) setup") {
                 switch settings.provider {
-                case .gemini, .claude: CloudSetup(provider: settings.provider).id(settings.provider)
+                case .gemini, .claude, .openai: CloudSetup(provider: settings.provider).id(settings.provider)
                 case .apple: AppleSetup()
                 case .local: LocalSetup()
                 }
@@ -234,6 +234,7 @@ private struct ProviderCard: View {
         case .claude: return "asterisk"
         case .apple: return "apple.logo"
         case .local: return "desktopcomputer"
+        case .openai: return "circle.hexagongrid.fill"
         }
     }
     private var color: Color {
@@ -242,6 +243,7 @@ private struct ProviderCard: View {
         case .claude: return .orange
         case .apple: return .pink
         case .local: return .green
+        case .openai: return .teal
         }
     }
     private var tagline: String {
@@ -250,6 +252,7 @@ private struct ProviderCard: View {
         case .claude: return "Anthropic cloud · needs API key"
         case .apple: return "On this Mac · private · offline"
         case .local: return "Ollama or LM Studio · private"
+        case .openai: return "OpenAI cloud · needs API key"
         }
     }
 
@@ -267,6 +270,7 @@ private struct ProviderCard: View {
                         switch provider {
                         case .gemini: Badge(text: "FREE + $", color: .green)
                         case .claude: Badge(text: "$", color: .orange)
+                        case .openai: Badge(text: "$", color: .orange)
                         case .apple, .local: Badge(text: "FREE", color: .green)
                         }
                     }
@@ -304,10 +308,18 @@ private struct CloudSetup: View {
     private static let customTag = "__custom__"
 
     private var storedKey: Binding<String> {
-        provider == .gemini ? $settings.geminiKey : $settings.claudeKey
+        switch provider {
+        case .gemini: return $settings.geminiKey
+        case .openai: return $settings.openaiKey
+        default: return $settings.claudeKey
+        }
     }
     private var modelBinding: Binding<String> {
-        provider == .gemini ? $settings.geminiModel : $settings.claudeModel
+        switch provider {
+        case .gemini: return $settings.geminiModel
+        case .openai: return $settings.openaiModel
+        default: return $settings.claudeModel
+        }
     }
     private var pickerBinding: Binding<String> {
         Binding(
@@ -365,6 +377,8 @@ private struct CloudSetup: View {
             }
             Text(provider == .gemini
                  ? "(free) works with a free AI Studio key, within daily limits. ($) needs billing on."
+                 : provider == .openai
+                 ? "OpenAI is paid per use. Pick “Custom” to type any model ID."
                  : "Claude is paid per use. Haiku is the cheapest and fastest.")
                 .font(.system(size: 11))
                 .foregroundStyle(.secondary)
@@ -427,7 +441,7 @@ private struct CloudSetup: View {
     private func keyWarning(_ key: String) -> String? {
         let k = key.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !k.isEmpty else { return nil }
-        let prefix = provider == .gemini ? "AIza" : "sk-ant-"
+        let prefix = provider == .gemini ? "AIza" : provider == .openai ? "sk-" : "sk-ant-"
         if k.contains(" ") || !k.hasPrefix(prefix) {
             return "This doesn't look like a \(provider.shortName) key. They start with “\(prefix)”."
         }

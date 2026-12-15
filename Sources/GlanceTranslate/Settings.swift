@@ -3,7 +3,7 @@ import Security
 import Carbon.HIToolbox
 
 enum Provider: String, CaseIterable, Identifiable {
-    case gemini, claude, apple, local
+    case apple, local, claude, gemini, openai
     var id: String { rawValue }
 
     var title: String {
@@ -12,6 +12,7 @@ enum Provider: String, CaseIterable, Identifiable {
         case .claude: return "Anthropic Claude"
         case .apple: return "Apple Intelligence (on-device)"
         case .local: return "Local model (Ollama / LM Studio)"
+        case .openai: return "OpenAI"
         }
     }
 
@@ -21,16 +22,18 @@ enum Provider: String, CaseIterable, Identifiable {
         case .claude: return "Claude"
         case .apple: return "Apple"
         case .local: return "Local"
+        case .openai: return "OpenAI"
         }
     }
 
     /// Cloud providers need an API key; on-device and local ones do not.
-    var needsKey: Bool { self == .gemini || self == .claude }
+    var needsKey: Bool { self == .gemini || self == .claude || self == .openai }
 
     var defaultModel: String {
         switch self {
         case .gemini: return "gemini-3.8-flash"
         case .claude: return "claude-opus-5-5"
+        case .openai: return "gpt-5-mini"
         case .apple, .local: return ""
         }
     }
@@ -39,6 +42,7 @@ enum Provider: String, CaseIterable, Identifiable {
         switch self {
         case .gemini: return URL(string: "https://aistudio.google.com/apikey")
         case .claude: return URL(string: "https://platform.claude.com/settings/keys")
+        case .openai: return URL(string: "https://platform.openai.com/api-keys")
         case .apple, .local: return nil
         }
     }
@@ -64,6 +68,12 @@ enum Provider: String, CaseIterable, Identifiable {
                 ModelOption(id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5", free: false),
                 ModelOption(id: "claude-haiku-5-5", name: "Claude Haiku 5.5", free: false),
                 ModelOption(id: "claude-fable-5-2", name: "Claude Fable 5.2", free: false),
+            ]
+        case .openai:
+            return [
+                ModelOption(id: "gpt-5-mini", name: "GPT-5 mini", free: false),
+                ModelOption(id: "gpt-5-nano", name: "GPT-5 nano", free: false),
+                ModelOption(id: "gpt-5", name: "GPT-5", free: false),
             ]
         case .apple, .local:
             return []
@@ -184,11 +194,13 @@ final class Settings: ObservableObject {
     @Published var saveHistory: Bool { didSet { d.set(saveHistory, forKey: "saveHistory") } }
     @Published var geminiModel: String { didSet { d.set(geminiModel, forKey: "geminiModel") } }
     @Published var claudeModel: String { didSet { d.set(claudeModel, forKey: "claudeModel") } }
+    @Published var openaiModel: String { didSet { d.set(openaiModel, forKey: "openaiModel") } }
     @Published var localBaseURL: String { didSet { d.set(localBaseURL, forKey: "localBaseURL") } }
     @Published var localModel: String { didSet { d.set(localModel, forKey: "localModel") } }
     // Keys are read lazily from KeyStore (see loadKeys).
     @Published var geminiKey: String = "" { didSet { if !loadingKeys { KeyStore.set(geminiKey, account: "gemini") } } }
     @Published var claudeKey: String = "" { didSet { if !loadingKeys { KeyStore.set(claudeKey, account: "claude") } } }
+    @Published var openaiKey: String = "" { didSet { if !loadingKeys { KeyStore.set(openaiKey, account: "openai") } } }
     private var keysLoaded = false
     private var loadingKeys = false
 
@@ -214,6 +226,7 @@ final class Settings: ObservableObject {
         geminiModel = (savedGemini == nil || savedGemini == "gemini-flash-latest")
             ? Provider.gemini.defaultModel : savedGemini!
         claudeModel = d.string(forKey: "claudeModel") ?? Provider.claude.defaultModel
+        openaiModel = d.string(forKey: "openaiModel") ?? Provider.openai.defaultModel
         localBaseURL = d.string(forKey: "localBaseURL") ?? Settings.defaultLocalURL
         localModel = d.string(forKey: "localModel") ?? ""
     }
@@ -225,6 +238,7 @@ final class Settings: ObservableObject {
         loadingKeys = true
         geminiKey = KeyStore.get(account: "gemini") ?? ""
         claudeKey = KeyStore.get(account: "claude") ?? ""
+        openaiKey = KeyStore.get(account: "openai") ?? ""
         loadingKeys = false
     }
 
@@ -234,6 +248,7 @@ final class Settings: ObservableObject {
         switch provider {
         case .gemini: key = geminiKey
         case .claude: key = claudeKey
+        case .openai: key = openaiKey
         case .apple, .local: key = ""
         }
         return key.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -244,6 +259,7 @@ final class Settings: ObservableObject {
         switch provider {
         case .gemini: m = geminiModel
         case .claude: m = claudeModel
+        case .openai: m = openaiModel
         case .local: m = localModel
         case .apple: m = ""
         }
@@ -259,7 +275,7 @@ final class Settings: ObservableObject {
         var isConfigured: Bool {
         guard provider.needsKey else { return true }
         if keysLoaded { return !currentKey.isEmpty }
-        return KeyStore.exists(account: provider == .gemini ? "gemini" : "claude")
+        return KeyStore.exists(account: provider.rawValue)
     }
 }
 
