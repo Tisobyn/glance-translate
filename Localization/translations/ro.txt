@@ -221,3 +221,6 @@
 221|Descărcarea este o altă aplicație.
 222|Descărcarea nu este semnată ca această aplicație, deci nu a fost instalată.
 223|Tradu cu Glance Translate
+224|Traduce clipboardul
+225|copiază textul, apoi apasă %@
+226|Mai scurt, Mai simplu, Formal… · Esc închide.

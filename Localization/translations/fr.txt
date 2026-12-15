@@ -221,3 +221,6 @@
 221|Le téléchargement est une autre app.
 222|Le téléchargement n’est pas signé comme cette app ; il n’a donc pas été installé.
 223|Traduire avec Glance Translate
+224|Traduire le presse-papiers
+225|copiez le texte, puis appuyez sur %@
+226|Plus court, Plus simple, Formel… · Échap ferme.

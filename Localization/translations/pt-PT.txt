@@ -221,3 +221,6 @@
 221|A transferência é de outra app.
 222|A transferência não está assinada como esta app, por isso não foi instalada.
 223|Traduzir com o Glance Translate
+224|Traduzir área de transferência
+225|copie o texto e prima %@
+226|Mais curto, Mais simples, Formal… · Esc fecha.

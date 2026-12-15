@@ -1084,10 +1084,12 @@ private struct GeneralPane: View {
                 Step(number: 2, title: "Start translating — any of these:",
                      detail: howToDetail)
                 Step(number: 3, title: "Use the popup",
-                     detail: "Shorter, Simpler, Formal… · ⌘↩ replaces the selected text · Esc closes.")
+                     detail: Edition.isAppStore ? "Shorter, Simpler, Formal… · Esc closes."
+                                                : "Shorter, Simpler, Formal… · ⌘↩ replaces the selected text · Esc closes.")
             }
 
             Card(title: "Ways to translate") {
+                if !Edition.isAppStore {
                 OptionRow(icon: "cursorarrow.click.2", color: .blue,
                           title: "Translate button after selecting",
                           detail: "A small button appears next to selected text. Click it to translate.",
@@ -1098,6 +1100,7 @@ private struct GeneralPane: View {
                           detail: "Copy the text, then press ⌘C again quickly.",
                           isOn: $settings.doubleCopy)
                 Divider()
+                }
                 HStack(spacing: 12) {
                     OptionIcon(icon: "keyboard", color: .orange)
                     VStack(alignment: .leading, spacing: 2) {
@@ -1167,6 +1170,7 @@ private struct GeneralPane: View {
                     }
             }
 
+            #if !APPSTORE
             UpdatesCard()
 
             Card(title: "Permissions") {
@@ -1188,11 +1192,13 @@ private struct GeneralPane: View {
                     }
                 }
             }
+            #endif
         }
         .onReceive(timer) { _ in trusted = TextIO.isTrusted(prompt: false) }
     }
 }
 
+#if !APPSTORE
 private struct UpdatesCard: View {
     @ObservedObject var updater = Updater.shared
 
@@ -1271,6 +1277,8 @@ private struct UpdatesCard: View {
     }
 }
 
+#endif
+
 private extension GeneralPane {
     /// The only place the app asks macOS for Accessibility — and only when the user clicks.
     func requestAccess() {
@@ -1281,6 +1289,11 @@ private extension GeneralPane {
 
     var howToDetail: String {
         var ways: [String] = []
+        if Edition.isAppStore {
+            ways.append(Lf("copy the text, then press %@", settings.shortcut.display))
+            ways.append(L("right-click → Services → Translate with Glance Translate"))
+            return ways.joined(separator: " · ")
+        }
         if settings.selectionButton { ways.append(L("click the Translate button")) }
         if settings.doubleCopy { ways.append(L("press ⌘C twice")) }
         ways.append(Lf("press %@", settings.shortcut.display))

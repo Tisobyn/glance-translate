@@ -221,3 +221,6 @@
 221|De download is een andere app.
 222|De download is niet ondertekend zoals deze app, dus is niet geïnstalleerd.
 223|Vertaal met Glance Translate
+224|Klembord vertalen
+225|kopieer de tekst en druk op %@
+226|Korter, Eenvoudiger, Formeel… · Esc sluit.

@@ -221,3 +221,6 @@
 221|Bản tải xuống là một ứng dụng khác.
 222|Bản tải xuống không được ký giống ứng dụng này nên chưa được cài đặt.
 223|Dịch bằng Glance Translate
+224|Dịch bộ nhớ tạm
+225|sao chép văn bản, rồi nhấn %@
+226|Ngắn hơn, Đơn giản hơn, Trang trọng… · Esc để đóng.

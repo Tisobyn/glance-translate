@@ -221,3 +221,6 @@
 221|A letöltés egy másik alkalmazás.
 222|A letöltés nincs ugyanúgy aláírva, mint ez az alkalmazás, ezért nem lett telepítve.
 223|Fordítás a Glance Translate-tel
+224|Vágólap fordítása
+225|másold ki a szöveget, majd nyomd meg: %@
+226|Rövidebb, Egyszerűbb, Hivatalos… · Esc bezár.

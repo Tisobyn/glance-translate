@@ -221,3 +221,6 @@
 221|O download é outro app.
 222|O download não está assinado como este app, então não foi instalado.
 223|Traduzir com o Glance Translate
+224|Traduzir área de transferência
+225|copie o texto e pressione %@
+226|Mais curto, Mais simples, Formal… · Esc fecha.

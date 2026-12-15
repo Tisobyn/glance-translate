@@ -221,3 +221,6 @@
 221|Nedladdningen är en annan app.
 222|Nedladdningen är inte signerad som den här appen, så den installerades inte.
 223|Översätt med Glance Translate
+224|Översätt urklipp
+225|kopiera texten och tryck på %@
+226|Kortare, Enklare, Formell… · Esc stänger.

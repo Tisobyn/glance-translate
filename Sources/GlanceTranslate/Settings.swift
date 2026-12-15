@@ -302,6 +302,39 @@ final class Settings: ObservableObject {
     }
 }
 
+#if APPSTORE
+/// App Store edition: API keys live in the Keychain (the sandbox gives the app its own).
+enum KeyStore {
+    private static let service = Bundle.main.bundleIdentifier ?? "com.glancetranslate.app"
+
+    private static func query(_ account: String) -> [String: Any] {
+        [kSecClass as String: kSecClassGenericPassword,
+         kSecAttrService as String: service,
+         kSecAttrAccount as String: account]
+    }
+
+    static func get(account: String) -> String? {
+        var q = query(account)
+        q[kSecReturnData as String] = true
+        q[kSecMatchLimit as String] = kSecMatchLimitOne
+        var out: CFTypeRef?
+        guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess,
+              let data = out as? Data else { return nil }
+        return String(data: data, encoding: .utf8)
+    }
+
+    static func exists(account: String) -> Bool { !(get(account: account) ?? "").isEmpty }
+
+    static func set(_ value: String, account: String) {
+        SecItemDelete(query(account) as CFDictionary)
+        guard !value.isEmpty, let data = value.data(using: .utf8) else { return }
+        var q = query(account)
+        q[kSecValueData as String] = data
+        q[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlocked
+        SecItemAdd(q as CFDictionary, nil)
+    }
+}
+#else
 /// API keys are saved in a private file that only your user account can read:
 /// ~/Library/Application Support/Glance Translate/keys.json (permissions 600).
 /// We don't use the Keychain because this app is not signed with an Apple Developer ID, so
@@ -338,3 +371,4 @@ enum KeyStore {
         try? fm.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file.path)
     }
 }
+#endif

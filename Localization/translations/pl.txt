@@ -221,3 +221,6 @@
 221|Pobrana aplikacja jest inna.
 222|Pobrany plik nie jest podpisany tak jak ta aplikacja, więc nie został zainstalowany.
 223|Przetłumacz w Glance Translate
+224|Przetłumacz schowek
+225|skopiuj tekst, potem naciśnij %@
+226|Krócej, Prościej, Formalnie… · Esc zamyka.
