@@ -27,7 +27,9 @@
   - Anthropic Claude.
   - Apple Intelligence: on your Mac, free and private.
   - A local model through Ollama or LM Studio.
-- **Private by design.** Translations are never saved. Your text goes only to the AI you choose.
+- **Drag and drop.** Drop text, a text file or a PDF on the popup or on the menu bar icon to translate it.
+- **History.** Your last 200 translations are saved on this Mac. Search them, copy them, or open one again without a new request. You can turn it off.
+- **Private by design.** Your text goes only to the AI you choose. History stays in a private file on your Mac.
 
 <p align="center">
   <img src="docs/screenshots/reader.png" width="720" alt="Reader view with original and translation side by side">
@@ -36,6 +38,12 @@
 <p align="center">
   <img src="docs/screenshots/popup-dark.png" width="560" alt="Popup in dark mode">
 </p>
+
+## What's new in 1.3
+
+- **Better language detection.** The app now finds the language of your text on the Mac, instead of asking the AI to guess. If the text is already in your target language, it is translated into your fallback language. The popup shows the language of the result.
+- **Drag and drop.** Drop text, a text file, a Word/RTF/HTML file or a PDF on the popup, or on the menu bar icon.
+- **Translation history.** A new **History** page in Settings, and **History…** in the menu bar menu. Saved between launches. Turn it off in the same place.
 
 ## Settings
 
@@ -104,6 +112,9 @@ Sources/GlanceTranslate/
   AIClient.swift           Gemini, Claude, Apple and local models
   AIStream.swift           live (streaming) answers
   Popup.swift              the translation popup
+  LanguageDetector.swift   finds the language of the text
+  DroppedContent.swift     reads dropped text, files and PDFs
+  History.swift            saved translations
   Settings*.swift          settings data and window
   HotKey.swift             global keyboard shortcut
 ```
