@@ -129,9 +129,7 @@ struct OnboardingView: View {
                         .background(RoundedRectangle(cornerRadius: 10).fill(Color.orange.gradient))
                     VStack(alignment: .leading, spacing: 3) {
                         Text("One step left: allow Accessibility").font(.system(size: 13, weight: .semibold))
-                        Text(AccessibilityHint.text)
-                            .font(.system(size: 11)).foregroundStyle(.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
+                        AccessibilityHint(size: 12)
                     }
                     Button("Grant Access") { store.send(.grantAccessTapped) }
                     .buttonStyle(.borderedProminent)
@@ -205,11 +203,27 @@ private struct OnboardingStep: View {
 }
 
 /// How to allow access. macOS 27.3 no longer lists the app by itself: the user adds it by hand.
-enum AccessibilityHint {
-    static var text: String {
-        if #available(macOS 27.3, *) {
-            return String(localized: "Glance Translate needs it to read the text you select and paste translations back. Click the button, click +, add Glance Translate and choose “Override System Protections”. macOS will show a strong warning: this really is broad access. Glance Translate uses it to notice when you select text or press ⌘C twice, read the selection and paste the translation. The text to translate goes to the translation service you choose.")
+struct AccessibilityHint: View {
+    let size: CGFloat
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if #available(macOS 27.3, *) {
+                Text("Needed to notice the text you select, read it and paste the translation back.")
+                    .foregroundStyle(.secondary)
+                Text("1. Click “Grant Access”.\n2. Click + and add Glance Translate.\n3. Choose “Override System Protections”.")
+                    .lineSpacing(4)
+                Text("Or use “Choose Apps”: translation will work only in those apps.")
+                    .foregroundStyle(.secondary)
+                Text("macOS will show a strong warning: this is broad access. The text you translate goes to the service you choose.")
+                    .font(.system(size: size - 1))
+                    .foregroundStyle(.secondary)
+            } else {
+                Text("Glance Translate needs it to read the text you select and paste translations back. Click the button, then turn on Glance Translate in the list.")
+                    .foregroundStyle(.secondary)
+            }
         }
-        return String(localized: "Glance Translate needs it to read the text you select and paste translations back. Click the button, then turn on Glance Translate in the list.")
+        .font(.system(size: size))
+        .fixedSize(horizontal: false, vertical: true)
     }
 }

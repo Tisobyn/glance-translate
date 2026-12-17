@@ -24,10 +24,7 @@ struct GeneralPane: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("One step left: allow Accessibility")
                             .font(.system(size: 14, weight: .semibold))
-                        Text(AccessibilityHint.text)
-                            .font(.system(size: 12))
-                            .foregroundStyle(.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
+                        AccessibilityHint(size: 12)
                     }
                     Spacer(minLength: 8)
                     Button("Grant Access") { store.send(.grantAccessTapped) }

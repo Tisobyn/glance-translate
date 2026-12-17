@@ -16453,175 +16453,694 @@
         }
       }
     },
-    "Glance Translate needs it to read the text you select and paste translations back. Click the button, click +, add Glance Translate and choose “Override System Protections”. macOS will show a strong warning: this really is broad access. Glance Translate uses it to notice when you select text or press ⌘C twice, read the selection and paste the translation. The text to translate goes to the translation service you choose." : {
+    "1. Click “Grant Access”.\n2. Click + and add Glance Translate.\n3. Choose “Override System Protections”." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يحتاج Glance Translate إليه لقراءة النص الذي تحدده ولصق الترجمة. انقر على الزر، ثم انقر على +، وأضف Glance Translate واختر «Override System Protections». سيعرض macOS تحذيرًا شديدًا: فهذا وصول واسع بالفعل. يستخدمه Glance Translate ليلاحظ تحديدك للنص أو ضغط ⌘C مرتين، وليقرأ النص المحدد ويلصق الترجمة. يُرسل النص المراد ترجمته إلى خدمة الترجمة التي تختارها."
+            "value" : "1. انقر على «منح الإذن».\n2. انقر على + وأضف Glance Translate.\n3. اختر «Override System Protections»."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate ho potřebuje ke čtení vybraného textu a vkládání překladů zpět. Klikněte na tlačítko, pak na +, přidejte Glance Translate a zvolte „Override System Protections“. macOS zobrazí důrazné varování: je to opravdu široký přístup. Glance Translate ho používá, aby zaznamenal výběr textu nebo dvojí stisk ⌘C, přečetl výběr a vložil překlad. Text k překladu se odesílá zvolené překladové službě."
+            "value" : "1. Klikněte na „Udělit přístup“.\n2. Klikněte na + a přidejte Glance Translate.\n3. Zvolte „Override System Protections“."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate benötigt ihn, um den ausgewählten Text zu lesen und Übersetzungen einzufügen. Klicke auf die Taste, dann auf +, füge Glance Translate hinzu und wähle „Override System Protections“. macOS zeigt eine deutliche Warnung: Dieser Zugriff ist wirklich weitreichend. Glance Translate nutzt ihn, um zu erkennen, wenn du Text auswählst oder zweimal ⌘C drückst, die Auswahl zu lesen und die Übersetzung einzufügen. Der zu übersetzende Text geht an den von dir gewählten Übersetzungsdienst."
+            "value" : "1. Klicke auf „Zugriff erlauben“.\n2. Klicke auf + und füge Glance Translate hinzu.\n3. Wähle „Override System Protections“."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το Glance Translate τη χρειάζεται για να διαβάζει το επιλεγμένο κείμενο και να επικολλά μεταφράσεις. Κάντε κλικ στο κουμπί, μετά στο +, προσθέστε το Glance Translate και επιλέξτε «Override System Protections». Το macOS θα εμφανίσει μια έντονη προειδοποίηση: πρόκειται όντως για ευρεία πρόσβαση. Το Glance Translate τη χρησιμοποιεί για να αντιλαμβάνεται πότε επιλέγετε κείμενο ή πατάτε ⌘C δύο φορές, να διαβάζει την επιλογή και να επικολλά τη μετάφραση. Το κείμενο προς μετάφραση αποστέλλεται στην υπηρεσία μετάφρασης που επιλέγετε."
+            "value" : "1. Κάντε κλικ στο «Παραχώρηση πρόσβασης».\n2. Κάντε κλικ στο + και προσθέστε το Glance Translate.\n3. Επιλέξτε «Override System Protections»."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate lo necesita para leer el texto que seleccionas y pegar las traducciones. Haz clic en el botón, luego en +, añade Glance Translate y elige «Override System Protections». macOS mostrará una advertencia muy seria: es un acceso realmente amplio. Glance Translate lo usa para detectar cuándo seleccionas texto o pulsas ⌘C dos veces, leer la selección y pegar la traducción. El texto a traducir se envía al servicio de traducción que elijas."
+            "value" : "1. Haz clic en «Conceder acceso».\n2. Haz clic en + y añade Glance Translate.\n3. Elige «Override System Protections»."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate lo necesita para leer el texto que seleccionas y pegar las traducciones. Haz clic en el botón, luego en +, agrega Glance Translate y elige “Override System Protections”. macOS mostrará una advertencia muy seria: es un acceso realmente amplio. Glance Translate lo usa para detectar cuando seleccionas texto o presionas ⌘C dos veces, leer la selección y pegar la traducción. El texto a traducir se envía al servicio de traducción que elijas."
+            "value" : "1. Haz clic en “Conceder acceso”.\n2. Haz clic en + y agrega Glance Translate.\n3. Elige “Override System Protections”."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate en a besoin pour lire le texte sélectionné et coller les traductions. Cliquez sur le bouton, puis sur +, ajoutez Glance Translate et choisissez « Override System Protections ». macOS affichera un avertissement sévère : cet accès est réellement étendu. Glance Translate l’utilise pour détecter quand vous sélectionnez du texte ou appuyez deux fois sur ⌘C, lire la sélection et coller la traduction. Le texte à traduire est envoyé au service de traduction que vous choisissez."
+            "value" : "1. Cliquez sur « Autoriser l’accès ».\n2. Cliquez sur + et ajoutez Glance Translate.\n3. Choisissez « Override System Protections »."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate זקוק לה כדי לקרוא את הטקסט שנבחר ולהדביק תרגומים. לחצו על הכפתור, אחר כך על +, הוסיפו את Glance Translate ובחרו ב-“Override System Protections”. macOS תציג אזהרה חמורה: זו באמת גישה רחבה. Glance Translate משתמש בה כדי לזהות בחירת טקסט או לחיצה כפולה על ⌘C, לקרוא את הבחירה ולהדביק את התרגום. הטקסט לתרגום נשלח לשירות התרגום שבחרתם."
+            "value" : "1. לחצו על “אפשר גישה”.\n2. לחצו על + והוסיפו את Glance Translate.\n3. בחרו ב-“Override System Protections”."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपका चुना हुआ टेक्स्ट पढ़ने और अनुवाद वापस पेस्ट करने के लिए Glance Translate को इसकी ज़रूरत है। बटन पर क्लिक करें, फिर + पर क्लिक करें, Glance Translate जोड़ें और “Override System Protections” चुनें। macOS एक कड़ी चेतावनी दिखाएगा: यह सचमुच व्यापक पहुँच है। Glance Translate इसका उपयोग यह जानने के लिए करता है कि आपने टेक्स्ट चुना या दो बार ⌘C दबाया, फिर चुना हुआ टेक्स्ट पढ़ता है और अनुवाद पेस्ट करता है। अनुवाद के लिए टेक्स्ट आपकी चुनी हुई अनुवाद सेवा को भेजा जाता है।"
+            "value" : "1. “अनुमति दें” पर क्लिक करें।\n2. + पर क्लिक करें और Glance Translate जोड़ें।\n3. “Override System Protections” चुनें।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Glance Translate ezzel olvassa a kijelölt szöveget és illeszti vissza a fordítást. Kattints a gombra, majd a + jelre, add hozzá a Glance Translate appot, és válaszd az „Override System Protections” lehetőséget. A macOS erős figyelmeztetést jelenít meg: ez valóban széles körű hozzáférés. A Glance Translate arra használja, hogy észlelje a szöveg kijelölését vagy a ⌘C kétszeri megnyomását, elolvassa a kijelölést és beillessze a fordítást. A lefordítandó szöveg az általad választott fordítószolgáltatáshoz kerül."
+            "value" : "1. Kattints a(z) „Hozzáférés engedélyezése” gombra.\n2. Kattints a + jelre, és add hozzá a Glance Translate appot.\n3. Válaszd az „Override System Protections” lehetőséget."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate memerlukannya untuk membaca teks yang Anda pilih dan menempelkan terjemahan. Klik tombol, lalu klik +, tambahkan Glance Translate, dan pilih “Override System Protections”. macOS akan menampilkan peringatan keras: ini memang akses yang luas. Glance Translate memakainya untuk mengetahui saat Anda memilih teks atau menekan ⌘C dua kali, membaca pilihan, dan menempelkan terjemahan. Teks yang akan diterjemahkan dikirim ke layanan terjemahan pilihan Anda."
+            "value" : "1. Klik “Berikan Akses”.\n2. Klik + lalu tambahkan Glance Translate.\n3. Pilih “Override System Protections”."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate ne ha bisogno per leggere il testo selezionato e incollare le traduzioni. Fai clic sul pulsante, poi su +, aggiungi Glance Translate e scegli “Override System Protections”. macOS mostrerà un avviso severo: si tratta davvero di un accesso ampio. Glance Translate lo usa per rilevare quando selezioni del testo o premi due volte ⌘C, leggere la selezione e incollare la traduzione. Il testo da tradurre viene inviato al servizio di traduzione che scegli."
+            "value" : "1. Fai clic su “Consenti accesso”.\n2. Fai clic su + e aggiungi Glance Translate.\n3. Scegli “Override System Protections”."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選択したテキストを読み取り、翻訳を貼り付けるために必要です。ボタンをクリックしてから「+」をクリックし、Glance Translateを追加して「Override System Protections」を選んでください。macOSは強い警告を表示します。実際に広範なアクセス権です。Glance Translateはこれを使って、テキストの選択や⌘Cの2回押しを検知し、選択内容を読み取って翻訳を貼り付けます。翻訳するテキストは、選択した翻訳サービスに送信されます。"
+            "value" : "1. 「アクセスを許可」をクリックします。\n2. 「+」をクリックしてGlance Translateを追加します。\n3. 「Override System Protections」を選びます。"
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate таңдалған мәтінді оқып, аудармасын кірістіру үшін осы рұқсатты қажет етеді. Батырманы, содан кейін + белгісін басып, Glance Translate қосыңыз да, «Override System Protections» таңдаңыз. macOS қатаң ескерту көрсетеді: бұл шынымен де кең рұқсат. Glance Translate оны мәтін таңдағаныңызды не ⌘C екі рет басылғанын байқау, таңдалған мәтінді оқу және аудармасын кірістіру үшін пайдаланады. Аударылатын мәтін өзіңіз таңдаған аударма қызметіне жіберіледі."
+            "value" : "1. «Рұқсат беру» батырмасын басыңыз.\n2. + белгісін басып, Glance Translate қосыңыз.\n3. «Override System Protections» таңдаңыз."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "선택한 텍스트를 읽고 번역을 붙여넣으려면 이 권한이 필요합니다. 버튼을 클릭한 다음 +를 클릭하여 Glance Translate를 추가하고 “Override System Protections”를 선택하세요. macOS에 강한 경고가 표시됩니다. 실제로 광범위한 권한이기 때문입니다. Glance Translate는 이 권한으로 텍스트 선택이나 ⌘C 두 번 누르기를 감지하고, 선택한 내용을 읽고 번역을 붙여넣습니다. 번역할 텍스트는 선택한 번역 서비스로 전송됩니다."
+            "value" : "1. “접근 허용”을 클릭하세요.\n2. +를 클릭하고 Glance Translate를 추가하세요.\n3. “Override System Protections”를 선택하세요."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate heeft dit nodig om de geselecteerde tekst te lezen en vertalingen terug te plakken. Klik op de knop, klik op +, voeg Glance Translate toe en kies “Override System Protections”. macOS toont een stevige waarschuwing: dit is echt ruime toegang. Glance Translate gebruikt die om te merken wanneer je tekst selecteert of twee keer op ⌘C drukt, de selectie te lezen en de vertaling te plakken. De te vertalen tekst gaat naar de vertaaldienst die je kiest."
+            "value" : "1. Klik op “Geef toegang”.\n2. Klik op + en voeg Glance Translate toe.\n3. Kies “Override System Protections”."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate potrzebuje tego, aby odczytywać zaznaczony tekst i wklejać tłumaczenia. Kliknij przycisk, potem +, dodaj Glance Translate i wybierz „Override System Protections”. macOS pokaże mocne ostrzeżenie: to naprawdę szeroki dostęp. Glance Translate używa go, aby wykryć zaznaczenie tekstu lub dwukrotne naciśnięcie ⌘C, odczytać zaznaczenie i wkleić tłumaczenie. Tekst do tłumaczenia trafia do wybranej przez Ciebie usługi."
+            "value" : "1. Kliknij „Przyznaj dostęp”.\n2. Kliknij + i dodaj Glance Translate.\n3. Wybierz „Override System Protections”."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Glance Translate precisa disso para ler o texto selecionado e colar as traduções. Clique no botão, depois em +, adicione o Glance Translate e escolha “Override System Protections”. O macOS mostrará um aviso forte: é mesmo um acesso amplo. O Glance Translate o usa para perceber quando você seleciona texto ou pressiona ⌘C duas vezes, ler a seleção e colar a tradução. O texto a traduzir é enviado ao serviço de tradução que você escolher."
+            "value" : "1. Clique em “Conceder acesso”.\n2. Clique em + e adicione o Glance Translate.\n3. Escolha “Override System Protections”."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Glance Translate precisa disto para ler o texto selecionado e colar as traduções. Clique no botão, depois em +, adicione o Glance Translate e escolha “Override System Protections”. O macOS vai mostrar um aviso forte: é de facto um acesso amplo. O Glance Translate usa-o para detetar quando seleciona texto ou prime ⌘C duas vezes, ler a seleção e colar a tradução. O texto a traduzir é enviado para o serviço de tradução que escolher."
+            "value" : "1. Clique em “Conceder acesso”.\n2. Clique em + e adicione o Glance Translate.\n3. Escolha “Override System Protections”."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate are nevoie de acces pentru a citi textul selectat și a lipi traducerile. Faceți clic pe buton, apoi pe +, adăugați Glance Translate și alegeți „Override System Protections”. macOS va afișa un avertisment sever: este într-adevăr un acces larg. Glance Translate îl folosește pentru a observa când selectați text sau apăsați ⌘C de două ori, a citi selecția și a lipi traducerea. Textul de tradus este trimis serviciului de traducere ales."
+            "value" : "1. Faceți clic pe „Acordă acces”.\n2. Faceți clic pe + și adăugați Glance Translate.\n3. Alegeți „Override System Protections”."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Доступ нужен, чтобы читать выделенный текст и вставлять перевод. Нажмите кнопку, затем «+», добавьте Glance Translate и выберите «Override System Protections». macOS покажет строгое предупреждение: это действительно широкий доступ. Glance Translate использует его, чтобы замечать выделение текста и двойное ⌘C, читать выделенное и вставлять перевод. Текст для перевода уходит в выбранный вами сервис перевода."
+            "value" : "1. Нажмите «Разрешить доступ».\n2. Нажмите «+» и добавьте Glance Translate.\n3. Выберите «Override System Protections»."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate behöver det för att läsa markerad text och klistra in översättningar. Klicka på knappen och sedan på +, lägg till Glance Translate och välj ”Override System Protections”. macOS visar en skarp varning: det är verkligen bred åtkomst. Glance Translate använder den för att märka när du markerar text eller trycker ⌘C två gånger, läsa markeringen och klistra in översättningen. Texten som ska översättas skickas till den översättningstjänst du väljer."
+            "value" : "1. Klicka på ”Ge åtkomst”.\n2. Klicka på + och lägg till Glance Translate.\n3. Välj ”Override System Protections”."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate ต้องใช้สิทธิ์นี้เพื่ออ่านข้อความที่คุณเลือกและวางคำแปลกลับ คลิกปุ่ม จากนั้นคลิก + เพิ่ม Glance Translate แล้วเลือก “Override System Protections” macOS จะแสดงคำเตือนที่จริงจัง เพราะเป็นสิทธิ์เข้าถึงที่กว้างจริง Glance Translate ใช้สิทธิ์นี้เพื่อรับรู้เมื่อคุณเลือกข้อความหรือกด ⌘C สองครั้ง อ่านข้อความที่เลือก และวางคำแปล ข้อความที่จะแปลจะถูกส่งไปยังบริการแปลที่คุณเลือก"
+            "value" : "1. คลิก “ให้สิทธิ์”\n2. คลิก + แล้วเพิ่ม Glance Translate\n3. เลือก “Override System Protections”"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate, seçtiğiniz metni okumak ve çevirileri yapıştırmak için buna ihtiyaç duyar. Düğmeye, ardından + simgesine tıklayın, Glance Translate’i ekleyin ve “Override System Protections” seçeneğini seçin. macOS güçlü bir uyarı gösterecek: bu gerçekten geniş bir erişimdir. Glance Translate bunu metin seçtiğinizi veya iki kez ⌘C’ye bastığınızı fark etmek, seçimi okumak ve çeviriyi yapıştırmak için kullanır. Çevrilecek metin, seçtiğiniz çeviri hizmetine gönderilir."
+            "value" : "1. “Erişim Ver” düğmesine tıklayın.\n2. + simgesine tıklayıp Glance Translate’i ekleyin.\n3. “Override System Protections” seçeneğini seçin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Доступ потрібен, щоб читати виділений текст і вставляти переклад. Натисніть кнопку, потім «+», додайте Glance Translate і виберіть «Override System Protections». macOS покаже суворе попередження: це справді широкий доступ. Glance Translate використовує його, щоб помічати виділення тексту й подвійне ⌘C, читати виділене та вставляти переклад. Текст для перекладу надсилається у вибраний вами сервіс перекладу."
+            "value" : "1. Натисніть «Надати доступ».\n2. Натисніть «+» і додайте Glance Translate.\n3. Виберіть «Override System Protections»."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate cần quyền này để đọc văn bản bạn chọn và dán lại bản dịch. Bấm nút, rồi bấm +, thêm Glance Translate và chọn “Override System Protections”. macOS sẽ hiện cảnh báo mạnh: đây đúng là quyền truy cập rộng. Glance Translate dùng quyền này để nhận biết khi bạn chọn văn bản hoặc bấm ⌘C hai lần, đọc phần đã chọn và dán bản dịch. Văn bản cần dịch được gửi đến dịch vụ dịch bạn chọn."
+            "value" : "1. Bấm “Cấp quyền”.\n2. Bấm + và thêm Glance Translate.\n3. Chọn “Override System Protections”."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate 需要此权限来读取你选中的文本并粘贴译文。点按按钮，然后点按“+”，添加 Glance Translate 并选择“Override System Protections”。macOS 会显示严重警告：这确实是一项范围很广的权限。Glance Translate 用它来检测你选中文本或连按两次 ⌘C，读取所选内容并粘贴译文。待翻译的文本会发送到你选择的翻译服务。"
+            "value" : "1. 点按“授予权限”。\n2. 点按“+”并添加 Glance Translate。\n3. 选择“Override System Protections”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glance Translate 需要此權限來讀取你選取的文字並貼上譯文。按一下按鈕，再按「+」，加入 Glance Translate 並選擇「Override System Protections」。macOS 會顯示嚴重警告：這確實是範圍很廣的權限。Glance Translate 用它來偵測你選取文字或按兩下 ⌘C，讀取所選內容並貼上譯文。要翻譯的文字會傳送到你選擇的翻譯服務。"
+            "value" : "1. 按一下「授予權限」。\n2. 按「+」並加入 Glance Translate。\n3. 選擇「Override System Protections」。"
+          }
+        }
+      }
+    },
+    "Needed to notice the text you select, read it and paste the translation back." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مطلوب لملاحظة النص الذي تحدده وقراءته ولصق الترجمة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potřebné k zaznamenání výběru, přečtení textu a vložení překladu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nötig, um die Textauswahl zu erkennen, zu lesen und die Übersetzung einzufügen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απαιτείται για να εντοπίζει την επιλογή σας, να τη διαβάζει και να επικολλά τη μετάφραση."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Necesario para detectar el texto que seleccionas, leerlo y pegar la traducción."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Necesario para detectar el texto que seleccionas, leerlo y pegar la traducción."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nécessaire pour détecter le texte sélectionné, le lire et coller la traduction."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נדרש כדי לזהות את הטקסט שנבחר, לקרוא אותו ולהדביק את התרגום."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका चुना टेक्स्ट पहचानने, पढ़ने और अनुवाद पेस्ट करने के लिए ज़रूरी।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kijelölt szöveg észleléséhez, elolvasásához és a fordítás beillesztéséhez kell."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diperlukan untuk mengenali teks yang Anda pilih, membacanya, dan menempelkan terjemahan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serve per rilevare il testo selezionato, leggerlo e incollare la traduzione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択したテキストを検知して読み取り、翻訳を貼り付けるために必要です。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таңдалған мәтінді байқау, оқу және аудармасын кірістіру үшін қажет."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 텍스트를 감지해 읽고 번역을 붙여넣는 데 필요합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nodig om je geselecteerde tekst op te merken, te lezen en de vertaling te plakken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potrzebne, aby wykryć zaznaczony tekst, odczytać go i wkleić tłumaczenie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Necessário para perceber o texto selecionado, lê-lo e colar a tradução."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Necessário para detetar o texto selecionado, lê-lo e colar a tradução."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Necesar pentru a observa textul selectat, a-l citi și a lipi traducerea."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нужен, чтобы замечать выделенный текст, читать его и вставлять перевод."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behövs för att märka vad du markerar, läsa det och klistra in översättningen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "จำเป็นสำหรับการรับรู้ข้อความที่คุณเลือก อ่าน และวางคำแปล"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçtiğiniz metni fark etmek, okumak ve çeviriyi yapıştırmak için gerekir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потрібен, щоб помічати виділений текст, читати його та вставляти переклад."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cần để nhận biết văn bản bạn chọn, đọc và dán bản dịch."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用于检测你选中的文本、读取内容并粘贴译文。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用於偵測你選取的文字、讀取內容並貼上譯文。"
+          }
+        }
+      }
+    },
+    "Or use “Choose Apps”: translation will work only in those apps." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أو استخدم «Choose Apps»: ستعمل الترجمة في تلك التطبيقات فقط."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nebo použijte „Choose Apps“: překlad bude fungovat jen v těchto aplikacích."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oder nutze „Choose Apps“: Die Übersetzung funktioniert dann nur in diesen Apps."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ή χρησιμοποιήστε το «Choose Apps»: η μετάφραση θα λειτουργεί μόνο σε αυτές τις εφαρμογές."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O usa «Choose Apps»: la traducción funcionará solo en esas apps."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O usa “Choose Apps”: la traducción funcionará solo en esas apps."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou utilisez « Choose Apps » : la traduction ne fonctionnera que dans ces apps."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "או השתמשו ב-“Choose Apps”: התרגום יעבוד רק באפליקציות האלה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "या “Choose Apps” चुनें: अनुवाद सिर्फ़ उन्हीं ऐप्स में काम करेगा।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vagy használd a „Choose Apps” lehetőséget: a fordítás csak azokban az appokban működik."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atau gunakan “Choose Apps”: terjemahan hanya berfungsi di aplikasi tersebut."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppure usa “Choose Apps”: la traduzione funzionerà solo in quelle app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "または「Choose Apps」を使います。翻訳は選んだアプリでのみ動作します。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немесе «Choose Apps» пайдаланыңыз: аударма тек сол қолданбаларда жұмыс істейді."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "또는 “Choose Apps”를 사용하세요. 번역은 해당 앱에서만 작동합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Of gebruik “Choose Apps”: vertalen werkt dan alleen in die apps."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Albo użyj „Choose Apps”: tłumaczenie będzie działać tylko w tych aplikacjach."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou use “Choose Apps”: a tradução funcionará apenas nesses apps."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou use “Choose Apps”: a tradução só funcionará nessas apps."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sau folosiți „Choose Apps”: traducerea va funcționa doar în acele aplicații."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Или выберите «Choose Apps»: перевод будет работать только в этих приложениях."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eller använd ”Choose Apps”: översättningen fungerar då bara i de apparna."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หรือใช้ “Choose Apps” การแปลจะใช้ได้เฉพาะในแอปเหล่านั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya da “Choose Apps” seçeneğini kullanın: çeviri yalnızca o uygulamalarda çalışır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Або виберіть «Choose Apps»: переклад працюватиме лише в цих програмах."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoặc dùng “Choose Apps”: tính năng dịch chỉ hoạt động trong các ứng dụng đó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也可以使用“Choose Apps”：翻译只在所选 App 中有效。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也可以使用「Choose Apps」：翻譯只在所選 App 中有效。"
+          }
+        }
+      }
+    },
+    "macOS will show a strong warning: this is broad access. The text you translate goes to the service you choose." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سيعرض macOS تحذيرًا شديدًا: هذا وصول واسع. يُرسل النص المترجَم إلى الخدمة التي تختارها."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS zobrazí důrazné varování: je to široký přístup. Překládaný text se odesílá zvolené službě."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS zeigt eine deutliche Warnung: Der Zugriff ist weitreichend. Dein Text geht an den gewählten Dienst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το macOS θα εμφανίσει έντονη προειδοποίηση: η πρόσβαση είναι ευρεία. Το κείμενο αποστέλλεται στην υπηρεσία που επιλέγετε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS mostrará una advertencia seria: es un acceso amplio. El texto se envía al servicio que elijas."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS mostrará una advertencia seria: es un acceso amplio. El texto se envía al servicio que elijas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS affichera un avertissement sévère : l’accès est étendu. Le texte est envoyé au service que vous choisissez."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS תציג אזהרה חמורה: זו גישה רחבה. הטקסט נשלח לשירות שבחרתם."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS कड़ी चेतावनी दिखाएगा: यह व्यापक पहुँच है। टेक्स्ट आपकी चुनी हुई सेवा को भेजा जाता है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A macOS erős figyelmeztetést mutat: ez széles körű hozzáférés. A szöveg a választott szolgáltatáshoz kerül."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS akan menampilkan peringatan keras: ini akses yang luas. Teks dikirim ke layanan pilihan Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS mostrerà un avviso severo: è un accesso ampio. Il testo viene inviato al servizio che scegli."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSは強い警告を表示します。広範なアクセス権です。テキストは選択したサービスに送信されます。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS қатаң ескерту көрсетеді: бұл кең рұқсат. Мәтін өзіңіз таңдаған қызметке жіберіледі."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS에 강한 경고가 표시됩니다. 광범위한 권한입니다. 텍스트는 선택한 서비스로 전송됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS toont een stevige waarschuwing: dit is ruime toegang. De tekst gaat naar de dienst die je kiest."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS pokaże mocne ostrzeżenie: to szeroki dostęp. Tekst trafia do wybranej przez Ciebie usługi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS mostrará um aviso forte: é um acesso amplo. O texto é enviado ao serviço que você escolher."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS vai mostrar um aviso forte: é um acesso amplo. O texto é enviado para o serviço que escolher."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS va afișa un avertisment sever: este un acces larg. Textul este trimis serviciului ales."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS покажет строгое предупреждение: доступ широкий. Переводимый текст уходит в выбранный вами сервис."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS visar en skarp varning: det är bred åtkomst. Texten skickas till den tjänst du väljer."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS จะแสดงคำเตือนที่จริงจัง เพราะเป็นสิทธิ์ที่กว้าง ข้อความจะถูกส่งไปยังบริการที่คุณเลือก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS güçlü bir uyarı gösterecek: bu geniş bir erişimdir. Metin seçtiğiniz hizmete gönderilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS покаже суворе попередження: доступ широкий. Текст надсилається у вибраний вами сервіс."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS sẽ hiện cảnh báo mạnh: đây là quyền truy cập rộng. Văn bản được gửi đến dịch vụ bạn chọn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 会显示严重警告：这是范围很广的权限。文本会发送到你选择的服务。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 會顯示嚴重警告：這是範圍很廣的權限。文字會傳送到你選擇的服務。"
           }
         }
       }
