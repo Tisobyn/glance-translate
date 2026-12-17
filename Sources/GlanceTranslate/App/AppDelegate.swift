@@ -5,16 +5,16 @@ import SwiftUI
 /// The AppKit shell: the menu bar icon, global shortcuts and windows.
 /// It has no logic of its own. It sends what happens to the store and shows what the store says.
 @MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPopoverDelegate {
     let store = Store(initialState: AppFeature.State()) { AppFeature() }
 
     private var statusItem: NSStatusItem!
-    private var translateItem: NSMenuItem!
-    private var screenshotItem: NSMenuItem!
-    private var updateItem: NSMenuItem!
     private let popup = PopupWindowController()
     private let triggers = SelectionTriggers()
     private let notice = NoticeWindowController()
+    private let panel = NSPopover()
+    /// The app that was in front before the panel opened. Translating reads its selection.
+    private var appBehindPanel: NSRunningApplication?
     private var settingsWindow: NSWindow?
     private var onboardingWindow: NSWindow?
     private var observations: [ObservationToken] = []
@@ -22,7 +22,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @Shared(.appSettings) private var settings = AppSettings.default
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        setupMenu()
+        setupStatusItem()
         setupMainMenu()
 
         // Right-click → Services → "Translate with Glance Translate" (works in browsers too).
@@ -50,7 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     /// Windows and menu items follow the state of the store.
     private func follow() {
-        // The shortcuts: register them and show them in the menu.
+        // The shortcuts.
         var registered: (translate: Shortcut, screenshot: Shortcut)?
         observations.append(observeChanges { [weak self] in
             guard let self else { return }
@@ -59,10 +59,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             guard registered?.translate != translate || registered?.screenshot != screenshot else { return }
             registered = (translate, screenshot)
             HotKeyManager.shared.register(translate)
-            self.translateItem.title = (Edition.isAppStore ? String(localized: "Translate Clipboard") : String(localized: "Translate Selection"))
-                + "  " + translate.display
             HotKeyManager.screenshot.register(screenshot)
-            self.screenshotItem.title = String(localized: "Translate Screenshot") + "  " + screenshot.display
         })
 
         // The popup: a new id is a new window.
@@ -72,6 +69,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let id = self.store.popup?.id
             guard id != shownPopup else { return }
             shownPopup = id
+            if id != nil { self.panel.close() }
             if let id, let popupStore = self.store.scope(state: \.popup, action: \.popup.presented), popupStore.id == id {
                 self.triggers.hideBubble()
                 self.popup.show(popupStore)
@@ -113,25 +111,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let count = self.store.settingsOpenCount
             guard count != openCount else { return }
             openCount = count
+            self.panel.close()
             self.showSettings()
         })
 
-        // The menu says when an update is waiting.
-        #if !APPSTORE
-        observations.append(observeChanges { [weak self] in
-            guard let self else { return }
-            if let release = self.store.settingsWindow.update.available {
-                self.updateItem.title = String(localized: "Update to \(release.version)…")
-            }
-        })
-        #endif
     }
 
-    // MARK: - Menu
+    // MARK: - Menu bar
 
-    private func setupMenu() {
+    private func setupStatusItem() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         statusItem.button?.image = NSImage(systemSymbolName: "character.bubble", accessibilityDescription: "Glance Translate")
+        statusItem.button?.target = self
+        statusItem.button?.action = #selector(togglePanel)
+        panel.behavior = .transient
+        panel.contentSize = MenuBarPanel.size
+        panel.delegate = self
         // Drop text or a file on the menu bar icon to translate it.
         if let button = statusItem.button {
             let drop = StatusDropView(frame: button.bounds)
@@ -139,36 +134,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             button.addSubview(drop)
         }
 
-        let menu = NSMenu()
-        func item(_ title: String, _ symbol: String, _ action: Selector, key: String = "") -> NSMenuItem {
-            let i = NSMenuItem(title: title, action: action, keyEquivalent: key)
-            i.target = self
-            i.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
-            return i
+    }
+
+    @objc private func togglePanel() {
+        guard !panel.isShown, let button = statusItem.button else { return panel.close() }
+        appBehindPanel = NSWorkspace.shared.frontmostApplication
+        // A new view each time, so the pages load fresh values.
+        panel.contentViewController = NSHostingController(rootView: MenuBarPanel(
+            store: store.scope(state: \.settingsWindow, action: \.settingsWindow),
+            onTranslate: { [weak self] in self?.translateFromPanel(.translateSelectionRequested) },
+            onScreenshot: { [weak self] in self?.translateFromPanel(.translateScreenshotRequested) },
+            onSettings: { [weak self] in self?.store.send(.openSettingsRequested(nil)) }))
+        NSApp.activate()
+        panel.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+        panel.contentViewController?.view.window?.makeKey()
+    }
+
+    /// Dropping the view stops the page's running tasks.
+    func popoverDidClose(_ notification: Notification) {
+        panel.contentViewController = nil
+    }
+
+    private func translateFromPanel(_ action: AppFeature.Action) {
+        panel.close()
+        appBehindPanel?.activate()
+        // Give the panel time to go and the other app time to get focus back.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
+            self?.store.send(action)
         }
-
-        // 1. Translate
-        translateItem = item(Edition.isAppStore ? String(localized: "Translate Clipboard") : String(localized: "Translate Selection"),
-                             "text.cursor", #selector(menuTranslate))
-        menu.addItem(translateItem)
-        screenshotItem = item(String(localized: "Translate Screenshot"), "viewfinder", #selector(menuScreenshot))
-        menu.addItem(screenshotItem)
-        menu.addItem(.separator())
-
-        // 2. Your stuff
-        menu.addItem(item(String(localized: "History…"), "clock.arrow.circlepath", #selector(openHistory)))
-        menu.addItem(item(String(localized: "Settings…"), "gearshape", #selector(openSettings), key: ","))
-        menu.addItem(.separator())
-
-        // 3. The app
-        #if !APPSTORE
-        updateItem = item(String(localized: "Check for Updates…"), "arrow.down.circle", #selector(checkForUpdates))
-        menu.addItem(updateItem)
-        #endif
-        let quit = NSMenuItem(title: String(localized: "Quit Glance Translate"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-        quit.image = NSImage(systemSymbolName: "power", accessibilityDescription: nil)
-        menu.addItem(quit)
-        statusItem.menu = menu
     }
 
     /// Menu-bar-only apps have no menu bar, so ⌘V/⌘C/⌘A do nothing in text fields
@@ -223,34 +216,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             store.send(.contentDropped(.failure(DropFailure(message: error.localizedDescription))))
         }
         return true
-    }
-
-    @objc private func openHistory() {
-        store.send(.historyRequested)
-    }
-
-    #if !APPSTORE
-    @objc private func checkForUpdates() {
-        store.send(.checkForUpdatesRequested)
-    }
-    #endif
-
-    @objc private func menuTranslate() {
-        // Give the menu time to close so the previous app is focused again.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
-            self?.store.send(.translateSelectionRequested)
-        }
-    }
-
-    @objc private func menuScreenshot() {
-        // Let the menu close first so it isn't in the picture.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
-            self?.store.send(.translateScreenshotRequested)
-        }
-    }
-
-    @objc private func openSettings() {
-        store.send(.openSettingsRequested(nil))
     }
 
     /// Opening the app again (Finder, Spotlight, Launchpad) shows Settings.

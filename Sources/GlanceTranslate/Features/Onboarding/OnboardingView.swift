@@ -73,7 +73,8 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: 18) {
                 FeatureRow(icon: "text.cursor", color: .blue,
                            title: "Translate text anywhere",
-                           detail: "Select text in any app and see the translation in a popup.")
+                           detail: Edition.isAppStore ? "Copy text in any app, press your shortcut, and read it in a popup."
+                                               : "Select text in any app and see the translation in a popup.")
                 FeatureRow(icon: "viewfinder", color: .teal,
                            title: "Translate a screenshot",
                            detail: "Drag a box around text in an image, video or PDF.")
@@ -94,7 +95,7 @@ struct OnboardingView: View {
             Text("How to translate").font(.system(size: 28, weight: .bold))
                 .padding(.top, 48)
             VStack(alignment: .leading, spacing: 20) {
-                OnboardingStep(number: 1, title: "Select text",
+                OnboardingStep(number: 1, title: Edition.isAppStore ? "Copy text" : "Select text",
                                detail: Text("In any app — Safari, Chrome, Notes, Mail, PDFs…"))
                 OnboardingStep(number: 2, title: "Start translating — any of these:", detail: Text(verbatim: ways))
                 OnboardingStep(number: 3, title: "Use the popup",

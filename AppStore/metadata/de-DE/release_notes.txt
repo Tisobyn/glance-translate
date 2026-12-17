@@ -1,1 +1,1 @@
-Willkommensbildschirm beim ersten Start. Übersichtlicheres Menü. Screenshot übersetzen mit ⇧⌥T. Die App gibt es jetzt in 29 Sprachen.
+Willkommensbildschirm beim ersten Start. Neues Panel in der Menüleiste. Screenshot übersetzen mit ⇧⌥T. Die App gibt es jetzt in 29 Sprachen.

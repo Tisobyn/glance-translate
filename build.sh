@@ -43,6 +43,8 @@ fi
 BUILT="$DD/Build/Products/Release/Glance Translate.app"
 rm -rf "$APP"
 cp -R "$BUILT" "$APP"
+# Remove debug symbols: the binary is less than half the size. The .dSYM in derived data keeps them for crash reports.
+strip -rSTx "$APP/Contents/MacOS/GlanceTranslate"
 
 if [[ "$MODE" == "appstore" && -n "${APPSTORE_SIGN_ID:-}" ]]; then
     TEAM_ID="${TEAM_ID:-T9ZCYF5F85}"

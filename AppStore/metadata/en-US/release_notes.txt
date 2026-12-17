@@ -1,1 +1,1 @@
-Welcome screen on the first launch. A tidier menu bar menu. Translate a screenshot with ⇧⌥T. The app now speaks 29 languages.
+Welcome screen on the first launch. A new menu bar panel. Translate a screenshot with ⇧⌥T. The app now speaks 29 languages.

@@ -38,7 +38,7 @@ struct GeneralPane: View {
             }
 
             Card(title: "How to translate") {
-                Step(number: 1, title: "Select text", detail: Text("In any app — Safari, Chrome, Notes, Mail, PDFs…"))
+                Step(number: 1, title: Edition.isAppStore ? "Copy text" : "Select text", detail: Text("In any app — Safari, Chrome, Notes, Mail, PDFs…"))
                 Step(number: 2, title: "Start translating — any of these:",
                      detail: Text(verbatim: howToDetail))
                 Step(number: 3, title: "Use the popup",
@@ -125,8 +125,10 @@ struct GeneralPane: View {
 
             Card(title: "About") {
                 HStack(spacing: 16) {
-                    Link("Privacy Policy", destination: URL(string: "https://github.com/Tisobyn/glance-translate/blob/main/PRIVACY.md")!)
-                    Link("Terms of Use", destination: URL(string: "https://github.com/Tisobyn/glance-translate/blob/main/TERMS.md")!)
+                    ForEach(LegalDocument.allCases, id: \.self) { document in
+                        Button(document.title) { store.send(.documentSelected(document)) }
+                            .buttonStyle(.link)
+                    }
                     Spacer()
                     Text(String(localized: "Version \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")"))
                         .font(.system(size: 11)).foregroundStyle(.secondary)
@@ -176,5 +178,67 @@ extension GeneralPane {
         ways.append(String(localized: "press \(settings.shortcut.display)"))
         ways.append(String(localized: "right-click → Services → Translate with Glance Translate"))
         return ways.joined(separator: " · ")
+    }
+}
+
+// MARK: - Privacy Policy and Terms of Use
+
+extension LegalDocument {
+    var title: String {
+        switch self {
+        case .privacy: return String(localized: "Privacy Policy")
+        case .terms: return String(localized: "Terms of Use")
+        }
+    }
+
+    /// The paragraphs of the bundled file. The text is in English only.
+    var blocks: [String] {
+        guard let url = Bundle.main.url(forResource: rawValue, withExtension: "md"),
+              let text = try? String(contentsOf: url, encoding: .utf8) else { return [] }
+        // Headings and list items are one line each, so a line is a block.
+        // Lines marked like this are about the GitHub download, so the App Store edition leaves them out.
+        let direct = " <!-- direct -->"
+        return text.split(separator: "\n").map(String.init)
+            .filter { !Edition.isAppStore || !$0.hasSuffix(direct) }
+            .map { $0.replacingOccurrences(of: direct, with: "") }
+    }
+}
+
+/// Shows one of the documents inside the app, with a way back.
+struct LegalView: View {
+    let document: LegalDocument
+    let back: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Button(action: back) { Label(document.title, systemImage: "chevron.left") }
+                .padding(.bottom, 6)
+            ForEach(Array(document.blocks.enumerated()), id: \.offset) { _, line in
+                block(line)
+            }
+        }
+        .textSelection(.enabled)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder private func block(_ line: String) -> some View {
+        if line.hasPrefix("## ") {
+            Text(line.dropFirst(3)).font(.system(size: 14, weight: .semibold)).padding(.top, 8)
+        } else if line.hasPrefix("# ") {
+            Text(line.dropFirst(2)).font(.system(size: 22, weight: .bold))
+        } else if line.hasPrefix("- ") {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(verbatim: "•")
+                paragraph(String(line.dropFirst(2)))
+            }
+        } else {
+            paragraph(line)
+        }
+    }
+
+    private func paragraph(_ markdown: String) -> some View {
+        Text((try? AttributedString(markdown: markdown)) ?? AttributedString(markdown))
+            .font(.system(size: 12))
+            .fixedSize(horizontal: false, vertical: true)
     }
 }

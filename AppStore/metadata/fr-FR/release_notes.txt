@@ -1,1 +1,1 @@
-Écran d'accueil au premier lancement. Un menu plus clair. Traduction de capture avec ⇧⌥T. L'app parle maintenant 29 langues.
+Écran d'accueil au premier lancement. Un nouveau panneau dans la barre des menus. Traduction de capture avec ⇧⌥T. L'app parle maintenant 29 langues.

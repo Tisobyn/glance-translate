@@ -70,7 +70,6 @@ struct AppFeature {
         Reduce { state, action in
             switch action {
             case .appLaunched:
-                screenOCR.warmUp()
                 var effects: [Effect<Action>] = []
                 #if !APPSTORE
                 effects.append(.send(.settingsWindow(.update(.onLaunch))))
@@ -124,6 +123,8 @@ struct AppFeature {
                                           button: String(localized: "Open Settings"), action: .openScreenRecordingSettings)
                     return .none
                 }
+                // Load the text reader while the user drags the box. Not at launch: it costs memory.
+                screenOCR.warmUp()
                 return .run { send in
                     // Set once a popup is open for this screenshot, so the results only go to that popup.
                     var shot: UUID?

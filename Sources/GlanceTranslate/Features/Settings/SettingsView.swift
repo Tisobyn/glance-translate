@@ -46,20 +46,13 @@ struct SettingsView: View {
             sidebar
             Divider()
             ScrollView {
-                Group {
-                    switch store.pane {
-                    case .ai: AIPane(store: store)
-                    case .languages: LanguagesPane()
-                    case .prompts: PromptsPane()
-                    case .history: HistoryPane(store: store)
-                    case .general: GeneralPane(store: store)
-                    }
-                }
-                .padding(.horizontal, 28)
-                .padding(.top, 44)
-                .padding(.bottom, 28)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                PaneContent(store: store)
+                    .padding(.horizontal, 28)
+                    .padding(.top, 44)
+                    .padding(.bottom, 28)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .id(store.document) // a document opens at its top
             .background(Color(nsColor: .windowBackgroundColor))
         }
         .frame(width: Self.size.width, height: Self.size.height)
@@ -86,6 +79,132 @@ struct SettingsView: View {
         .padding(.horizontal, 10)
         .frame(width: 200)
         .background(VisualEffectSidebar())
+    }
+}
+
+/// The page that is open, shared by the Settings window and the menu bar panel.
+private struct PaneContent: View {
+    let store: StoreOf<SettingsFeature>
+
+    var body: some View {
+        if store.pane == .general, let document = store.document {
+            LegalView(document: document) { store.send(.documentSelected(nil)) }
+        } else {
+            page
+        }
+    }
+
+    @ViewBuilder private var page: some View {
+        switch store.pane {
+        case .ai: AIPane(store: store)
+        case .languages: LanguagesPane()
+        case .prompts: PromptsPane()
+        case .history: HistoryPane(store: store)
+        case .general: GeneralPane(store: store)
+        }
+    }
+}
+
+// MARK: - Menu bar panel
+
+/// What opens under the menu bar icon: the two translate actions and every page of Settings as a tab.
+struct MenuBarPanel: View {
+    /// As wide as the text column of the Settings window, so the pages fit unchanged.
+    static let size = NSSize(width: 540, height: 620)
+
+    let store: StoreOf<SettingsFeature>
+    let onTranslate: () -> Void
+    let onScreenshot: () -> Void
+    let onSettings: () -> Void
+    @Shared(.appSettings) private var settings = AppSettings.default
+
+    var body: some View {
+        VStack(spacing: 0) {
+            VStack(spacing: 10) {
+                HStack(spacing: 10) {
+                    actionButton(Edition.isAppStore ? String(localized: "Translate Clipboard") : String(localized: "Translate Selection"),
+                                 icon: "text.cursor", shortcut: settings.shortcut.display, action: onTranslate)
+                    actionButton(String(localized: "Translate Screenshot"),
+                                 icon: "viewfinder", shortcut: settings.screenshotShortcut.display, action: onScreenshot)
+                }
+                HStack(spacing: 4) {
+                    ForEach(SettingsPane.allCases) { pane in
+                        PanelTab(pane: pane, selected: store.pane == pane) { store.send(.paneSelected(pane)) }
+                    }
+                }
+                .padding(4)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Color.primary.opacity(0.05)))
+            }
+            .padding([.horizontal, .top], 18)
+            .padding(.bottom, 12)
+            Divider()
+            ScrollView {
+                PaneContent(store: store)
+                    .padding(18)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .id("\(store.pane) \(store.document?.rawValue ?? "")") // each page starts at the top
+            Divider()
+            footer
+        }
+        .frame(width: Self.size.width, height: Self.size.height)
+    }
+
+    private var footer: some View {
+        HStack(spacing: 10) {
+            footerButton(String(localized: "Settings…"), icon: "gearshape", action: onSettings)
+            #if !APPSTORE
+            if let release = store.update.available {
+                footerButton(String(localized: "Update to \(release.version)…"), icon: "arrow.down.circle") {
+                    store.send(.paneSelected(.general))
+                }
+            }
+            #endif
+            footerButton(String(localized: "Quit Glance Translate"), icon: "power") { NSApp.terminate(nil) }
+        }
+        .padding(.horizontal, 18)
+        .padding(.vertical, 12)
+    }
+
+    private func actionButton(_ title: String, icon: String, shortcut: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Image(systemName: icon)
+                Text(title).lineLimit(1).minimumScaleFactor(0.8)
+                Spacer(minLength: 4)
+                Text(shortcut).foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .controlSize(.large)
+    }
+
+    private func footerButton(_ title: String, icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(title, systemImage: icon).lineLimit(1).frame(maxWidth: .infinity)
+        }
+        .controlSize(.large)
+    }
+}
+
+private struct PanelTab: View {
+    let pane: SettingsPane
+    let selected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 3) {
+                Image(systemName: pane.icon).font(.system(size: 15, weight: .medium))
+                Text(pane.title).font(.system(size: 10)).lineLimit(1).minimumScaleFactor(0.8)
+            }
+            .foregroundStyle(selected ? Color.accentColor : Color.secondary)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 6)
+            .background(RoundedRectangle(cornerRadius: 9).fill(selected ? Color.accentColor.opacity(0.18) : .clear))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
 

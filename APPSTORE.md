@@ -73,6 +73,7 @@ Checked against the App Review Guidelines (2.1, 2.3, 2.4.5, 2.5, 4.1, 4.2, 5.1.1
 | 5.1.2(i) permission before sharing text with third-party AI | Done. An Allow / Don't Allow prompt names the cloud engine before the first send. |
 | 2.1 demo and review notes, working URLs | Notes written. Replace the phone number in `review_information/phone_number.txt`. |
 | 2.3 accurate metadata | Listing matches the App Store edition. Screenshots must show it too, so do not use the old ones with the Gemini screen. |
+| 3.1.1 no outside purchases | Done. The App Store build has no price labels and no links to get API keys or other apps. |
 | 4.2 minimum functionality | Fine: popup, screenshot OCR, drag and drop, history, reader view. |
 
 Risks to know about:

@@ -1,6 +1,6 @@
 # Terms of Use
 
-Last updated: 15 December 2026
+Last updated: 17 December 2026
 
 By using Glance Translate you agree to these terms.
 
@@ -22,7 +22,7 @@ Translations and rewrites are made by software and may be wrong, incomplete or u
 
 ## Permissions
 
-The app asks for Accessibility and Screen Recording access so it can work. You can turn them off in System Settings at any time. Some features then stop working.
+The app asks for a macOS permission only when a feature needs it, such as Screen Recording to translate a screenshot. You can turn it off in System Settings at any time. That feature then stops working.
 
 ## Your content
 

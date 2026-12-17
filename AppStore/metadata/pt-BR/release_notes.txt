@@ -1,1 +1,1 @@
-Tela de boas-vindas na primeira abertura. Um menu mais organizado. Traduza uma captura com ⇧⌥T. O app agora fala 29 idiomas.
+Tela de boas-vindas na primeira abertura. Um novo painel na barra de menus. Traduza uma captura com ⇧⌥T. O app agora fala 29 idiomas.

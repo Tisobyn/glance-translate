@@ -1,7 +1,7 @@
 Glance Translate is a menu bar app. After launch, a welcome window appears and the app icon is in the menu bar. It needs no account and no sign-in.
 
 How to test without an API key:
-1. Open Settings from the menu bar icon, then Translation. Choose "Apple Translation" (needs macOS 15). If asked, open Languages and download the language pair (for example English to Spanish).
+1. Click the menu bar icon, then "Settings…", then Translation. Choose "Apple Translation" (needs macOS 15). If asked, open Languages and download the language pair (for example English to Spanish).
 2. Copy any text in any app (⌘C), then press ⌥T. A popup shows the translation. You can also right-click selected text, choose Services, then "Translate with Glance Translate".
 3. To translate a screenshot, press ⇧⌥T and allow Screen Recording when asked. Then drag a box around text on the screen. The text is read on the Mac with Apple's Vision framework and is not uploaded.
 4. Rewrite buttons (Shorter, Simpler, Formal) need an AI engine: Apple Intelligence on a supported Mac, or an optional API key. They are not needed to review the app.

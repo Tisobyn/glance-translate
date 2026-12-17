@@ -144,11 +144,13 @@ struct ProviderCard: View {
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 6) {
                         Text(provider.shortName).font(.system(size: 13, weight: .semibold))
-                        switch provider {
-                        case .gemini: Badge(text: "FREE + $", color: .green)
-                        case .claude: Badge(text: "$", color: .orange)
-                        case .openai: Badge(text: "$", color: .orange)
-                        case .apple, .appleTranslate, .local: Badge(text: "FREE", color: .green)
+                        if !Edition.isAppStore { // no price labels in the App Store (3.1.1)
+                            switch provider {
+                            case .gemini: Badge(text: "FREE + $", color: .green)
+                            case .claude: Badge(text: "$", color: .orange)
+                            case .openai: Badge(text: "$", color: .orange)
+                            case .apple, .appleTranslate, .local: Badge(text: "FREE", color: .green)
+                            }
                         }
                     }
                     Text(tagline).font(.system(size: 11)).foregroundStyle(.secondary)
@@ -217,7 +219,7 @@ struct CloudSetup: View {
                     .font(.system(size: 11))
                     .foregroundStyle(.orange)
             }
-            if let url = provider.keyURL {
+            if !Edition.isAppStore, let url = provider.keyURL {
                 Link("Get a \(provider.shortName) API key →", destination: url).font(.system(size: 11))
             }
         }
@@ -228,12 +230,16 @@ struct CloudSetup: View {
             Text("Model").font(.system(size: 12, weight: .medium))
             HStack {
                 Picker(selection: pickerBinding) {
-                    let free = provider.models.filter(\.free)
-                    let paid = provider.models.filter { !$0.free }
-                    if !free.isEmpty {
-                        Section("Free tier") { ForEach(free) { Text($0.label).tag($0.id) } }
+                    if Edition.isAppStore {
+                        ForEach(provider.models) { Text($0.label).tag($0.id) }
+                    } else {
+                        let free = provider.models.filter(\.free)
+                        let paid = provider.models.filter { !$0.free }
+                        if !free.isEmpty {
+                            Section("Free tier") { ForEach(free) { Text($0.label).tag($0.id) } }
+                        }
+                        Section("Paid") { ForEach(paid) { Text($0.label).tag($0.id) } }
                     }
-                    Section("Paid") { ForEach(paid) { Text($0.label).tag($0.id) } }
                     Divider()
                     Text("Custom model ID…").tag(Self.customTag)
                 } label: { EmptyView() }
@@ -247,13 +253,15 @@ struct CloudSetup: View {
                     .textFieldStyle(.roundedBorder)
                     .frame(maxWidth: 320)
             }
-            Text(provider == .gemini
-                 ? String(localized: "(free) works with a free AI Studio key, within daily limits. ($) needs billing on.")
-                 : provider == .openai
-                 ? String(localized: "OpenAI is paid per use. Pick “Custom” to type any model ID.")
-                 : String(localized: "Claude is paid per use. Haiku is the cheapest and fastest."))
-                .font(.system(size: 11))
-                .foregroundStyle(.secondary)
+            if !Edition.isAppStore {
+                Text(provider == .gemini
+                     ? String(localized: "(free) works with a free AI Studio key, within daily limits. ($) needs billing on.")
+                     : provider == .openai
+                     ? String(localized: "OpenAI is paid per use. Pick “Custom” to type any model ID.")
+                     : String(localized: "Claude is paid per use. Haiku is the cheapest and fastest."))
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 
@@ -482,7 +490,9 @@ struct LocalSetup: View {
             if let status = store.local.status {
                 Text(status).font(.system(size: 11)).foregroundStyle(.orange)
             }
-            Link("Get Ollama →", destination: URL(string: "https://ollama.com")!).font(.system(size: 11))
+            if !Edition.isAppStore {
+                Link("Get Ollama →", destination: URL(string: "https://ollama.com")!).font(.system(size: 11))
+            }
         }
         .onAppear(perform: reload)
     }

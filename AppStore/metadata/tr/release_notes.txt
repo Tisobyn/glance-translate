@@ -1,1 +1,1 @@
-İlk açılışta karşılama ekranı. Daha derli toplu menü. ⇧⌥T ile ekran görüntüsü çevirisi. Uygulama artık 29 dilde.
+İlk açılışta karşılama ekranı. Yeni menü çubuğu paneli. ⇧⌥T ile ekran görüntüsü çevirisi. Uygulama artık 29 dilde.

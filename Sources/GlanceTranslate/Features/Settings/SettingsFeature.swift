@@ -7,6 +7,11 @@ enum SettingsPane: String, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
 }
 
+/// The texts shown on the General page. The raw value is the name of the bundled Markdown file.
+enum LegalDocument: String, CaseIterable, Sendable {
+    case privacy = "PRIVACY", terms = "TERMS"
+}
+
 /// The Settings window: which page is open, API keys, the connection test and permissions.
 /// The settings themselves are `@Shared(.appSettings)`, so the pages edit them directly.
 @Reducer
@@ -14,6 +19,8 @@ struct SettingsFeature {
     @ObservableState
     struct State: Equatable {
         var pane: SettingsPane = .ai
+        /// The policy or terms that are open over the General page.
+        var document: LegalDocument?
         /// Saved API keys. Read from the key store the first time the Translation page needs them.
         var apiKeys: [Provider: String] = [:]
         var keysLoaded = false
@@ -48,6 +55,7 @@ struct SettingsFeature {
 
     enum Action: Equatable {
         case paneSelected(SettingsPane)
+        case documentSelected(LegalDocument?)
         // Translation page
         case providerSelected(Provider)
         case keysRequested
@@ -102,6 +110,11 @@ struct SettingsFeature {
             switch action {
             case .paneSelected(let pane):
                 state.pane = pane
+                state.document = nil
+                return .none
+
+            case .documentSelected(let document):
+                state.document = document
                 return .none
 
             // MARK: Translation page

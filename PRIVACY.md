@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 15 December 2026
+Last updated: 17 December 2026
 
 Glance Translate does not collect your data. It has no account, no server of its own and no analytics. This page says what the app does with your text.
 
@@ -19,7 +19,9 @@ When you translate a screenshot, the text is read on your Mac. The image is not 
 
 ## API keys
 
-Your keys are stored on your Mac. The App Store version keeps them in the Keychain. The download from GitHub keeps them in a private file only your user can read. They are sent only to the provider they belong to.
+Your keys are stored on your Mac and are sent only to the provider they belong to.
+The App Store version keeps them in the Keychain.
+The download from GitHub keeps them in a private file only your user can read. <!-- direct -->
 
 ## History
 
@@ -36,12 +38,13 @@ We keep nothing, because we receive nothing. On your Mac:
 
 ## Permissions
 
-- **Accessibility (download version only):** to read the text you selected and to paste a result back. Nothing is recorded. The App Store version does not use it.
+- **Accessibility (download version only):** to read the text you selected and to paste a result back. Nothing is recorded. The App Store version does not use it. <!-- direct -->
 - **Screen Recording:** only to translate a screenshot, only for the area you choose.
 
 ## Updates
 
-The download version checks GitHub for a new version. That request carries no personal data, but GitHub sees your IP address like any website. The App Store version has no update check; the App Store updates it.
+The download version checks GitHub for a new version. That request carries no personal data, but GitHub sees your IP address like any website. <!-- direct -->
+The App Store version has no update check; the App Store updates it.
 
 ## Tracking and children
 

@@ -1,1 +1,1 @@
-Pantalla de bienvenida en el primer inicio. Un menú más ordenado. Traduce una captura con ⇧⌥T. La app ya habla 29 idiomas.
+Pantalla de bienvenida en el primer inicio. Un nuevo panel en la barra de menús. Traduce una captura con ⇧⌥T. La app ya habla 29 idiomas.
