@@ -46,8 +46,10 @@ struct AppFeature {
         case checkForUpdatesRequested
         // Steps
         case selectionRead(Selection, SourceApp?)
-        case screenshotCaptured
-        case screenshotFailed(String, popupShown: Bool)
+        case screenshotCaptured(UUID)
+        case screenshotRead(UUID, String)
+        /// `shot` is nil when it failed before a popup was opened for it.
+        case screenshotFailed(String, shot: UUID?)
         // Notice
         case noticeButtonTapped
         case noticeDismissed
@@ -123,16 +125,17 @@ struct AppFeature {
                     return .none
                 }
                 return .run { send in
-                    // Only an error after this point belongs to the popup opened for this screenshot.
-                    var popupShown = false
+                    // Set once a popup is open for this screenshot, so the results only go to that popup.
+                    var shot: UUID?
                     do {
                         guard let image = try await screenOCR.selectImage() else { return } // Esc
-                        await send(.screenshotCaptured) // the popup opens at once, with a loader
-                        popupShown = true
+                        let id = UUID()
+                        shot = id
+                        await send(.screenshotCaptured(id)) // the popup opens at once, with a loader
                         let text = try await screenOCR.recognize(image)
-                        await send(.popup(.presented(.textRead(text))))
+                        await send(.screenshotRead(id, text))
                     } catch {
-                        await send(.screenshotFailed(error.localizedDescription, popupShown: popupShown))
+                        await send(.screenshotFailed(error.localizedDescription, shot: shot))
                     }
                 }
 
@@ -162,14 +165,17 @@ struct AppFeature {
                 showPopup(&state, selection, sourceApp: sourceApp, start: .translate)
                 return .none
 
-            case .screenshotCaptured:
-                showPopup(&state, Selection(text: "", rect: nil), sourceApp: nil, start: .reading)
+            case .screenshotCaptured(let shot):
+                showPopup(&state, Selection(text: "", rect: nil), sourceApp: nil, start: .reading(shot))
                 return .none
 
-            case .screenshotFailed(let message, let popupShown):
-                if popupShown {
-                    // The user may have closed it already.
-                    guard state.popup != nil else { return .none }
+            case .screenshotRead(let shot, let text):
+                guard isWaiting(state, for: shot) else { return .none }
+                return .send(.popup(.presented(.textRead(text))))
+
+            case .screenshotFailed(let message, let shot):
+                if let shot {
+                    guard isWaiting(state, for: shot) else { return .none }
                     return .send(.popup(.presented(.readFailed(message))))
                 }
                 state.notice = Notice(title: String(localized: "Can't read the screen"), message: message,
@@ -235,6 +241,11 @@ struct AppFeature {
     }
 
     // MARK: Helpers
+
+    /// False when the popup of this screenshot was closed, replaced, or got dropped text meanwhile.
+    private func isWaiting(_ state: State, for shot: UUID) -> Bool {
+        state.popup?.start == .reading(shot) && state.popup?.source.isEmpty == true
+    }
 
     /// Reads the selection of the app in front, then shows it.
     private func translateSelection(_ state: inout State) -> Effect<Action> {

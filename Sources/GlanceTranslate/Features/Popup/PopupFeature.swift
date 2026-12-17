@@ -48,7 +48,7 @@ struct PopupFeature {
         enum Start: Equatable {
             case translate
             /// A screenshot was taken and its text is being read. Show a loader.
-            case reading
+            case reading(UUID)
             /// Show this saved translation without a new request.
             case saved(HistoryEntry)
         }

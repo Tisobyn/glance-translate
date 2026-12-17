@@ -74,15 +74,15 @@ struct HistoryRow: View {
                     .font(.system(size: 11))
                     .foregroundStyle(.tertiary)
                 Spacer()
-                IconButton(systemName: copied ? "checkmark" : "doc.on.doc", help: "Copy translation") {
+                IconButton(systemName: copied ? "checkmark" : "doc.on.doc", help: String(localized: "Copy translation")) {
                     store.send(.historyEntryCopied(entry))
                     copied = true
                     Task { try? await Task.sleep(nanoseconds: 1_200_000_000); copied = false }
                 }
-                IconButton(systemName: "arrow.up.forward.square", help: "Open in popup") {
+                IconButton(systemName: "arrow.up.forward.square", help: String(localized: "Open in popup")) {
                     store.send(.historyEntryOpened(entry))
                 }
-                IconButton(systemName: "trash", help: "Delete") {
+                IconButton(systemName: "trash", help: String(localized: "Delete")) {
                     store.send(.historyEntryDeleted(entry.id))
                 }
             }
