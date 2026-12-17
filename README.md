@@ -41,9 +41,16 @@
   <img src="docs/screenshots/popup-dark.png" width="560" alt="Popup in dark mode">
 </p>
 
+## What's new in 1.5
+
+- **Rebuilt with The Composable Architecture (TCA).** Same features, cleaner code split into folders.
+- **Standard localization.** Strings live in Xcode String Catalogs. The Python generator is gone.
+- **Fix:** History → Open now shows the saved result instead of translating again.
+- **Fix:** the right-click Services menu title is now translated.
+
 ## What's new in 1.4
 
-- **28 languages.** The app follows your Mac's language: Arabic, Chinese (Simplified and Traditional), Czech, Dutch, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Kazakh, Korean, Polish, Portuguese (Brazil and Portugal), Romanian, Russian, Spanish (Spain and Latin America), Swedish, Thai, Turkish, Ukrainian and Vietnamese. The translations were written by an AI and may need a native check. To fix one, edit its file in `Localization/translations/`.
+- **28 languages.** The app follows your Mac's language: Arabic, Chinese (Simplified and Traditional), Czech, Dutch, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Kazakh, Korean, Polish, Portuguese (Brazil and Portugal), Romanian, Russian, Spanish (Spain and Latin America), Swedish, Thai, Turkish, Ukrainian and Vietnamese. The translations were written by an AI and may need a native check. To fix one, edit `Localizable.xcstrings` in Xcode.
 - **Apple Translation is separate from AI models.** The new **Translation** page in Settings has two choices. You pick the languages to download, and nothing downloads on its own.
 - **Faster screenshot translate.** The popup opens at once with a loader while the text is read.
 
@@ -70,7 +77,7 @@
 
 - macOS 14 or later.
 - Apple Intelligence needs macOS 26 on an Apple silicon Mac.
-- Swift 5.10+ (Xcode or the Command Line Tools) to build.
+- Xcode 16 or later and [xcodegen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`) to build. Swift packages (TCA) are fetched on the first build.
 
 ## Build and run
 
@@ -116,18 +123,21 @@ Then pick an AI in **Settings → Translation**. For Gemini or Claude, paste you
 
 ```
 Sources/GlanceTranslate/
-  AppDelegate.swift        menu bar, shortcut, Services menu
-  SelectionTriggers.swift  Translate button and ⌘C twice
-  TextIO.swift             reads the selection, pastes results
-  RichText.swift           keeps bold/italic/links (Markdown ⇄ rich text)
-  AIClient.swift           Gemini, Claude, Apple and local models
-  AIStream.swift           live (streaming) answers
-  Popup.swift              the translation popup
-  LanguageDetector.swift   finds the language of the text
-  DroppedContent.swift     reads dropped text, files and PDFs
-  History.swift            saved translations
-  Settings*.swift          settings data and window
-  HotKey.swift             global keyboard shortcut
+  App/           app start, AppDelegate (menu bar shell), AppFeature (root reducer)
+  Features/      one folder per screen, each with a Feature (reducer) and a View
+    Popup/       the translation popup
+    Settings/    settings window and its panes
+    History/     saved translations
+    Updates/     update check (direct edition only)
+    Onboarding/  first launch
+    Notice/      small alert windows
+    Triggers/    Translate button, copy twice, global shortcut
+  Clients/       the outside world as TCA dependencies: AI, keys, text, OCR, updater…
+  Models/        plain data types
+  Persistence/   @Shared storage for settings and history
+  Utilities/     rich text, language detection, dropped content
+  Resources/     Localizable.xcstrings, ServicesMenu.xcstrings
+Tests/           unit tests
 ```
 
 ## More

@@ -8,11 +8,16 @@ options:
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
+  developmentLanguage: en
+packages:
+  ComposableArchitecture:
+    url: https://github.com/pointfreeco/swift-composable-architecture
+    from: 1.25.0
 settings:
   base:
     SWIFT_VERSION: "5.10"
-    MARKETING_VERSION: "1.4"
-    CURRENT_PROJECT_VERSION: "5"
+    MARKETING_VERSION: "1.5.0"
+    CURRENT_PROJECT_VERSION: "6"
     DEVELOPMENT_TEAM: T9ZCYF5F85
     CODE_SIGN_STYLE: Automatic
     INFOPLIST_FILE: Info.plist
@@ -25,6 +30,8 @@ targets:
   GlanceTranslate:
     type: application
     platform: macOS
+    dependencies:
+      - package: ComposableArchitecture
     sources:
       - path: Sources/GlanceTranslate
       - path: Icon/AppIcon.icns
@@ -32,25 +39,14 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.glancetranslate.app
+        PRODUCT_MODULE_NAME: GlanceTranslate
         ENABLE_HARDENED_RUNTIME: NO
-    preBuildScripts:
-      - name: Generate translations
-        script: python3 "$SRCROOT/Localization/generate.py"
-        basedOnDependencyAnalysis: false
-    postBuildScripts:
-      - name: Copy translations
-        script: |
-          cp -R "$SRCROOT"/Localization/lproj/*.lproj "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/"
-          PLIST="$TARGET_BUILD_DIR/$INFOPLIST_PATH"
-          /usr/libexec/PlistBuddy -c "Delete :CFBundleLocalizations" "$PLIST" 2>/dev/null || true
-          /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations array" "$PLIST"
-          i=0
-          while read -r lang; do /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:$i string $lang" "$PLIST"; i=$((i+1)); done < "$SRCROOT/Localization/languages.txt"
-        basedOnDependencyAnalysis: false
 
   GlanceTranslateAppStore:
     type: application
     platform: macOS
+    dependencies:
+      - package: ComposableArchitecture
     sources:
       - path: Sources/GlanceTranslate
       - path: Icon/AppIcon.icns
@@ -60,24 +56,29 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: tisobyn.GlanceTranslate
+        PRODUCT_MODULE_NAME: GlanceTranslate
         PRODUCT_NAME: "Glance Translate"
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) APPSTORE"
         CODE_SIGN_ENTITLEMENTS: AppStore.entitlements
         ENABLE_HARDENED_RUNTIME: YES
-    preBuildScripts:
-      - name: Generate translations
-        script: python3 "$SRCROOT/Localization/generate.py"
-        basedOnDependencyAnalysis: false
-    postBuildScripts:
-      - name: Copy translations
-        script: |
-          cp -R "$SRCROOT"/Localization/lproj/*.lproj "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/"
-          PLIST="$TARGET_BUILD_DIR/$INFOPLIST_PATH"
-          /usr/libexec/PlistBuddy -c "Delete :CFBundleLocalizations" "$PLIST" 2>/dev/null || true
-          /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations array" "$PLIST"
-          i=0
-          while read -r lang; do /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:$i string $lang" "$PLIST"; i=$((i+1)); done < "$SRCROOT/Localization/languages.txt"
-        basedOnDependencyAnalysis: false
+
+  GlanceTranslateTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/GlanceTranslateTests
+    dependencies:
+      - target: GlanceTranslate
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.glancetranslate.tests
+        PRODUCT_NAME: GlanceTranslateTests
+        EXECUTABLE_NAME: GlanceTranslateTests
+        INFOPLIST_FILE: ""
+        CODE_SIGN_STYLE: Automatic
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Glance Translate.app/Contents/MacOS/GlanceTranslate"
+        BUNDLE_LOADER: "$(TEST_HOST)"
 
 schemes:
   Glance Translate:
@@ -86,6 +87,10 @@ schemes:
         GlanceTranslate: all
     run:
       config: Debug
+    test:
+      config: Debug
+      targets:
+        - GlanceTranslateTests
   Glance Translate (App Store):
     build:
       targets:

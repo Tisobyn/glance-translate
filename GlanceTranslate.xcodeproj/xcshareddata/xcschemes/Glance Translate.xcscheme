@@ -38,6 +38,17 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "C7C1E260367961B34DD0BC70"
+               BuildableName = "GlanceTranslateTests.xctest"
+               BlueprintName = "GlanceTranslateTests"
+               ReferencedContainer = "container:GlanceTranslate.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

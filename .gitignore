@@ -1,13 +1,9 @@
-.build/
 build.noindex/
 .swiftpm/
 .DS_Store
 Icon/AppIcon.iconset/
 dist/
 
-Localization/lproj/
-Localization/languages.txt
-.build-appstore
 
 xcuserdata/
 *.xcworkspace/xcuserdata

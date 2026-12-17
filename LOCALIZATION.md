@@ -38,17 +38,20 @@ Glance Translate is available in 29 languages (English plus 28). The app follows
 
 ## How it works
 
-- The English text is the key and also the fallback. A missing string shows in English.
-- `Localization/keys.txt` lists every English string, numbered.
-- `Localization/translations/<code>.txt` has one line per string: `N|translation`.
-- `python3 Localization/generate.py` checks that placeholders (`%@`, `%lld`) match, then writes the `.lproj` folders. `./build.sh` runs it for you.
+It is a normal Xcode String Catalog.
+
+- `Sources/GlanceTranslate/Resources/Localizable.xcstrings` holds all app strings.
+- `Sources/GlanceTranslate/Resources/ServicesMenu.xcstrings` holds the right-click Services menu title.
+- The English text is the key. A missing string shows in English.
+- Xcode compiles the catalogs into the `.lproj` folders when you build.
 
 ## Fix or add a language
 
-1. Edit `Localization/translations/<code>.txt`, or copy `en` to a new code and translate each line.
+1. Open `Localizable.xcstrings` in Xcode. Pick a language in the list, or press `+` to add one.
 2. Keep placeholders such as `%@`, `%lld` and `%1$@` exactly as they are.
-3. Run `python3 Localization/generate.py`. It prints a warning if a placeholder is wrong.
-4. Run `./build.sh build` and open the app with `-AppleLanguages "(<code>)"` to see it.
+3. Run `./build.sh build` and open the app with `-AppleLanguages "(<code>)"` to see it.
+
+New strings in code are picked up by Xcode (Product → Export Localizations, or open the catalog).
 
 ## Not translated
 

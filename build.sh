@@ -10,59 +10,52 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-EXTRA=()
-APP="build.noindex/Glance Translate.app"
-if [[ "${1:-}" == "appstore" ]]; then
-    EXTRA=(-Xswiftc -DAPPSTORE --scratch-path .build-appstore)
-    APP="build.noindex/appstore/Glance Translate.app"
-fi
-
-if [[ "${1:-}" == "dmg" || "${1:-}" == "appstore" ]]; then
-    # Universal binary so the download runs on every Mac.
-    ARCHS=(--arch arm64 --arch x86_64)
+MODE="${1:-run}"
+if [[ "$MODE" == "appstore" ]]; then
+    SCHEME="Glance Translate (App Store)"; OUT="build.noindex/appstore"
 else
-    ARCHS=()
+    SCHEME="Glance Translate"; OUT="build.noindex"
 fi
-swift build -c release ${ARCHS[@]+"${ARCHS[@]}"} ${EXTRA[@]+"${EXTRA[@]}"}
-BIN="$(swift build -c release ${ARCHS[@]+"${ARCHS[@]}"} ${EXTRA[@]+"${EXTRA[@]}"} --show-bin-path)/GlanceTranslate"
+DD="$OUT/derived"
+APP="$OUT/Glance Translate.app"
 
-rm -rf "$APP"
-mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$BIN" "$APP/Contents/MacOS/"
-cp Info.plist "$APP/Contents/"
-cp Icon/AppIcon.icns "$APP/Contents/Resources/"
-[[ "${1:-}" == "appstore" ]] && cp PrivacyInfo.xcprivacy "$APP/Contents/Resources/"
-# Translations: Localization/translations/*.txt -> .lproj folders (see Localization/generate.py)
-python3 Localization/generate.py
-cp -R Localization/lproj/*.lproj "$APP/Contents/Resources/"
-# Tell macOS which languages the app has.
-PB=/usr/libexec/PlistBuddy
-"$PB" -c "Add :CFBundleLocalizations array" "$APP/Contents/Info.plist"
-i=0
-while read -r lang; do "$PB" -c "Add :CFBundleLocalizations:$i string $lang" "$APP/Contents/Info.plist"; i=$((i+1)); done < Localization/languages.txt
-
-"$PB" -c "Set :CFBundleIdentifier com.glancetranslate.app" "$APP/Contents/Info.plist"   # Info.plist holds an Xcode variable
-if [[ "${1:-}" == "appstore" ]]; then
+ARGS=(-project GlanceTranslate.xcodeproj -scheme "$SCHEME" -configuration Release -derivedDataPath "$DD"
+      CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" -skipMacroValidation -skipPackagePluginValidation)
+if [[ "$MODE" == "dmg" || "$MODE" == "appstore" ]]; then
+    # Universal binary so the download runs on every Mac.
+    ARGS+=(ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO)
+fi
+if [[ "$MODE" == "appstore" ]]; then
     # Own bundle id, so the App Store app and the direct app never share settings.
     BUNDLE_ID="${BUNDLE_ID:-tisobyn.GlanceTranslate}"
-    "$PB" -c "Set :CFBundleIdentifier $BUNDLE_ID" "$APP/Contents/Info.plist"
+    ARGS+=(PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID")
 fi
+PB=/usr/libexec/PlistBuddy
 
-if [[ "${1:-}" == "appstore" && -n "${APPSTORE_SIGN_ID:-}" ]]; then
+# Strings come from Sources/GlanceTranslate/Resources/*.xcstrings; Xcode compiles them into the .lproj folders.
+mkdir -p "$OUT"
+LOG="$OUT/build.log"
+if ! xcodebuild "${ARGS[@]}" build > "$LOG" 2>&1; then
+    grep -E "error:" "$LOG" || tail -n 30 "$LOG"
+    echo "Build failed. Full log: $LOG"
+    exit 1
+fi
+BUILT="$DD/Build/Products/Release/Glance Translate.app"
+rm -rf "$APP"
+cp -R "$BUILT" "$APP"
+
+if [[ "$MODE" == "appstore" && -n "${APPSTORE_SIGN_ID:-}" ]]; then
     TEAM_ID="${TEAM_ID:-T9ZCYF5F85}"
     # Real upload build: distribution certificate, provisioning profile, team id in the entitlements.
     [[ -n "${PROFILE:-}" ]] && cp "$PROFILE" "$APP/Contents/embedded.provisionprofile"
-    ENT="build.noindex/appstore/AppStore.entitlements"
+    ENT="$OUT/AppStore.entitlements"
     cp AppStore.entitlements "$ENT"
-    if [[ -n "${TEAM_ID:-}" ]]; then
-        BID="$BUNDLE_ID"
-        "$PB" -c "Add :com.apple.application-identifier string $TEAM_ID.$BID" "$ENT"
-        "$PB" -c "Add :com.apple.developer.team-identifier string $TEAM_ID" "$ENT"
-    fi
+    "$PB" -c "Add :com.apple.application-identifier string $TEAM_ID.$BUNDLE_ID" "$ENT"
+    "$PB" -c "Add :com.apple.developer.team-identifier string $TEAM_ID" "$ENT"
     codesign --force --options runtime --entitlements "$ENT" --sign "$APPSTORE_SIGN_ID" "$APP"
     echo "Built $APP"
     if [[ -n "${INSTALLER_ID:-}" ]]; then
-        VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" Info.plist)
+        VERSION=$("$PB" -c "Print :CFBundleShortVersionString" "$APP/Contents/Info.plist")
         mkdir -p dist
         productbuild --component "$APP" /Applications --sign "$INSTALLER_ID" "dist/GlanceTranslate-$VERSION-appstore.pkg"
         echo "Made dist/GlanceTranslate-$VERSION-appstore.pkg  (upload it with Transporter)"
@@ -80,7 +73,7 @@ if [[ -z "${SIGN_ID:-}" ]]; then
         echo "Note: no \"Glance Translate\" signing certificate; signing ad-hoc (Accessibility resets on each build)."
     fi
 fi
-if [[ "${1:-}" == "appstore" ]]; then
+if [[ "$MODE" == "appstore" ]]; then
     # Local test copy: same sandbox, but not signed for upload.
     codesign --force --entitlements AppStore.entitlements --sign "$SIGN_ID" "$APP"
 else
@@ -96,7 +89,7 @@ if [[ "${1:-}" == "install" ]]; then
     open "/Applications/Glance Translate.app"
     echo "Installed to /Applications"
 elif [[ "${1:-}" == "dmg" ]]; then
-    VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" Info.plist)
+    VERSION=$("$PB" -c "Print :CFBundleShortVersionString" "$APP/Contents/Info.plist")
     DMG="dist/GlanceTranslate-$VERSION.dmg"
     STAGE="build.noindex/dmg"
     rm -rf "$STAGE" "$DMG"
