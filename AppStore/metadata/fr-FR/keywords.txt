@@ -1,1 +1,1 @@
-traduire,traducteur,capture,OCR,popup,IA,langue,presse-papiers,hors ligne,barre des menus,texte
+traduire,traduction,anglais,français,OCR,langue,image,photo,pdf,hors,ligne,instantanée

@@ -1,1 +1,1 @@
-Glance: Instant Translate
+Translate Glance: Screen OCR

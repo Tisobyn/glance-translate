@@ -1,1 +1,1 @@
-traducir,traductor,captura,OCR,ventana,IA,idioma,portapapeles,sin conexión,barra de menús,texto
+traducir,traducción,ingles,español,OCR,idioma,imagen,foto,pdf,sin,conexión,portapapeles

@@ -1,1 +1,1 @@
-tradurre,traduttore,screenshot,OCR,popup,IA,lingua,appunti,offline,barra dei menu,testo
+tradurre,traduzione,traduci,inglese,italiano,OCR,lingua,immagine,foto,pdf,offline,appunti

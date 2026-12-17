@@ -1,1 +1,1 @@
-Metin ve ekran görüntüsü çevir
+Metin, ekran görüntüsü, OCR

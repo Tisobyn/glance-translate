@@ -1,1 +1,1 @@
-çeviri,çevirmen,ekran görüntüsü,OCR,açılır pencere,yapay zeka,dil,pano,çevrimdışı,menü çubuğu,metin
+çevirmen,çevirici,programı,uygulaması,ingilizce,türkçe,yapay,zeka,resim,fotoğraf,pdf

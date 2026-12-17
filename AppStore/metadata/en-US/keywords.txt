@@ -1,1 +1,1 @@
-translate,translator,screenshot,OCR,popup,rewrite,AI,language,clipboard,on-device,menu bar,offline
+translator,translation,language,image,photo,pdf,offline,popup,clipboard,reader,instant,menu,bar
