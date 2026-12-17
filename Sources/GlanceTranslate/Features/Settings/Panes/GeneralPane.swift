@@ -24,7 +24,7 @@ struct GeneralPane: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("One step left: allow Accessibility")
                             .font(.system(size: 14, weight: .semibold))
-                        Text("Glance Translate needs it to read the text you select and paste translations back. Click the button, then turn on Glance Translate in the list.")
+                        Text(AccessibilityHint.text)
                             .font(.system(size: 12))
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)

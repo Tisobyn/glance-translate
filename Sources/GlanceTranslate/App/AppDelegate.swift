@@ -271,6 +271,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.titleVisibility = .hidden
         window.isReleasedWhenClosed = false
         window.delegate = self
+        window.setContentSize(OnboardingView.size)
         window.center()
         onboardingWindow = window
         NSApp.activate()
@@ -293,6 +294,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             window.titlebarAppearsTransparent = true
             window.titleVisibility = .hidden
             window.isReleasedWhenClosed = false
+            window.setContentSize(SettingsView.size)
             window.center()
             settingsWindow = window
         }

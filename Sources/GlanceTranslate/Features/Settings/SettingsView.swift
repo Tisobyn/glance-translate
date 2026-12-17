@@ -37,6 +37,8 @@ extension SettingsPane {
 }
 
 struct SettingsView: View {
+    static let size = NSSize(width: 760, height: 580)
+
     @Bindable var store: StoreOf<SettingsFeature>
 
     var body: some View {
@@ -60,7 +62,7 @@ struct SettingsView: View {
             }
             .background(Color(nsColor: .windowBackgroundColor))
         }
-        .frame(width: 760, height: 580)
+        .frame(width: Self.size.width, height: Self.size.height)
         .ignoresSafeArea()
     }
 

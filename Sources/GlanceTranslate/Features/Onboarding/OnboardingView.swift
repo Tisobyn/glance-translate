@@ -4,6 +4,8 @@ import SwiftUI
 
 /// Shown once, the first time the app is opened: what it does, how to use it, what to allow.
 struct OnboardingView: View {
+    static let size = NSSize(width: 600, height: 560)
+
     let store: StoreOf<OnboardingFeature>
     @Shared(.appSettings) private var settings = AppSettings.default
 
@@ -46,7 +48,7 @@ struct OnboardingView: View {
             .padding(.horizontal, 32)
             .padding(.vertical, 20)
         }
-        .frame(width: 600, height: 560)
+        .frame(width: Self.size.width, height: Self.size.height)
         .task { await store.send(.task).finish() }
     }
 
@@ -127,7 +129,7 @@ struct OnboardingView: View {
                         .background(RoundedRectangle(cornerRadius: 10).fill(Color.orange.gradient))
                     VStack(alignment: .leading, spacing: 3) {
                         Text("One step left: allow Accessibility").font(.system(size: 13, weight: .semibold))
-                        Text("Glance Translate needs it to read the text you select and paste translations back. Click the button, then turn on Glance Translate in the list.")
+                        Text(AccessibilityHint.text)
                             .font(.system(size: 11)).foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -199,5 +201,15 @@ private struct OnboardingStep: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
+    }
+}
+
+/// How to allow access. macOS 27.3 no longer lists the app by itself: the user adds it by hand.
+enum AccessibilityHint {
+    static var text: String {
+        if #available(macOS 27.3, *) {
+            return String(localized: "Glance Translate needs it to read the text you select and paste translations back. Click the button, click +, add Glance Translate and choose “Override System Protections”. macOS will show a strong warning: this really is broad access. Glance Translate uses it to notice when you select text or press ⌘C twice, read the selection and paste the translation. The text to translate goes to the translation service you choose.")
+        }
+        return String(localized: "Glance Translate needs it to read the text you select and paste translations back. Click the button, then turn on Glance Translate in the list.")
     }
 }
