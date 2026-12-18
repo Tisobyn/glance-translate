@@ -21,9 +21,9 @@ The edition is chosen at compile time with `-DAPPSTORE`. The App Store binary ha
 open GlanceTranslate.xcodeproj
 ```
 
-Two schemes: **Glance Translate** (direct) and **Glance Translate (App Store)**. To upload, pick the App Store scheme, then Product → Archive → Distribute App → App Store Connect. Xcode handles the certificates and the profile for team `T9ZCYF5F85`.
+One target and one scheme, **Glance Translate**. To upload, pick it, then Product → Archive → Distribute App → App Store Connect. Xcode handles the certificates and the profile for team `T9ZCYF5F85`.
 
-The project is generated from `project.yml`. After you add or remove a source file, run `xcodegen generate` (`brew install xcodegen`).
+The Xcode project is edited directly in Xcode (display name, category, version and build number are in the target settings).
 
 ## What you still need to do
 

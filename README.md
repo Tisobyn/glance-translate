@@ -77,7 +77,7 @@
 
 - macOS 14 or later.
 - Apple Intelligence needs macOS 26 on an Apple silicon Mac.
-- Xcode 16 or later and [xcodegen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`) to build. Swift packages (TCA) are fetched on the first build.
+- Xcode 16 or later to build. Swift packages (TCA) are fetched on the first build.
 
 ## Build and run
 
@@ -85,18 +85,8 @@
 ./build.sh            # build and run from the project folder
 ./build.sh build      # build only
 ./build.sh install    # copy to /Applications (needed for the right-click Services menu)
-./build.sh dmg        # make dist/GlanceTranslate-<version>.dmg for Apple silicon and Intel Macs
 ```
 
-### Installing from the DMG
-
-Open the DMG and drag **Glance Translate** onto **Applications**.
-
-The app is not notarized by Apple, so the first time you open it macOS says it can't check it.
-Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only need to do this once.
-(Notarizing needs a paid Apple Developer account. With one, set `SIGN_ID` to your Developer ID and notarize the DMG with `xcrun notarytool`.)
-
-The app lives in the menu bar. On first launch, open **Settings → General** and click **Grant Access**. The app needs Accessibility permission to read the text you select and paste the result back.
 
 ### Updates
 
@@ -106,12 +96,7 @@ The update is installed only if it's signed by that same certificate.
 
 ### Signing
 
-`build.sh` signs with a self-signed certificate named **Glance Translate** from your login keychain, if it's there. Otherwise it signs ad-hoc, and macOS asks for Accessibility again after every build.
-Keep this certificate (export it from Keychain Access as a backup). Releases signed with a different certificate can't update older ones in place.
-
-To publish an update: raise `CFBundleShortVersionString` in `Info.plist`, run `./build.sh dmg`, and create a GitHub release with a tag like `v1.1` that includes the DMG.
-
-Then pick an AI in **Settings → Translation**. For Gemini or Claude, paste your own API key.
+`build.sh` signs local copies with a certificate named **Glance Translate** if it is in your keychain, otherwise ad-hoc. Store builds are signed with `./build.sh appstore` (see APPSTORE.md).
 
 ## Notes
 
