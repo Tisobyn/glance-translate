@@ -148,14 +148,7 @@ struct AppFeature {
                 return .none
 
             case .screenRecordingMissing:
-                // The first time, macOS shows its own dialog. Our notice would be a second window on top of it.
-                guard state.didAskScreenRecording else {
-                    state.$didAskScreenRecording.withLock { $0 = true }
-                    return .run { _ in await screenOCR.requestPermission() }
-                }
-                state.notice = Notice(title: String(localized: "Allow Screen Recording"),
-                                      message: String(localized: "Glance Translate needs it to read text from the screen. Turn it on, then quit and open the app again."),
-                                      button: String(localized: "Open Settings"), action: .openScreenRecordingSettings)
+                // macOS shows its own Screen Recording dialog. We show nothing on top of it.
                 return .none
 
             case .screenshotCaptured(let shot):
