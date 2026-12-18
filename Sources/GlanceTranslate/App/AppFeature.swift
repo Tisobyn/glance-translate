@@ -31,6 +31,7 @@ struct AppFeature {
 
         @Shared(.appSettings) var settings = AppSettings.default
         @Shared(.appStorage("didFirstLaunch")) var didFirstLaunch = false
+        @Shared(.appStorage("didAskScreenRecording")) var didAskScreenRecording = false
     }
 
     enum Action {
@@ -104,6 +105,11 @@ struct AppFeature {
                 guard ready(&state) else { return .none }
                 guard screenOCR.hasPermission() else {
                     screenOCR.requestPermission()
+                    // The first time, macOS shows its own dialog. Our notice would be a second window on top of it.
+                    if !state.didAskScreenRecording {
+                        state.$didAskScreenRecording.withLock { $0 = true }
+                        return .none
+                    }
                     state.notice = Notice(title: String(localized: "Allow Screen Recording"),
                                           message: String(localized: "Glance Translate needs it to read text from the screen. Turn it on, then quit and open the app again."),
                                           button: String(localized: "Open Settings"), action: .openScreenRecordingSettings)
