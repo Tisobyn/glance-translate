@@ -191,10 +191,10 @@ private struct PanelTab: View {
                 Image(systemName: pane.icon).font(.system(size: 15, weight: .medium))
                 Text(pane.title).font(.system(size: 10)).lineLimit(1).minimumScaleFactor(0.8)
             }
-            .foregroundStyle(selected ? Color.accentColor : Color.secondary)
+            .foregroundStyle(selected ? Color.primary : Color.secondary)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 6)
-            .background(RoundedRectangle(cornerRadius: 9).fill(selected ? Color.accentColor.opacity(0.18) : .clear))
+            .background(RoundedRectangle(cornerRadius: 9).fill(selected ? Color.primary.opacity(0.16) : .clear))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
