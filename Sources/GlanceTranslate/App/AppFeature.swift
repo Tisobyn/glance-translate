@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import ScreenCaptureKit
 import Foundation
 
 /// A small message near the mouse that says what is missing, with a button that fixes it.
@@ -117,8 +118,10 @@ struct AppFeature {
                         let text = try await screenOCR.recognize(image)
                         await send(.screenshotRead(id, text))
                     } catch {
-                        // Only now do we know access is really missing: ask, don't ask earlier.
-                        if shot == nil, !(await screenOCR.hasPermission()) {
+                        // Access is missing. macOS already showed its own dialog; checking again would show a second one.
+                        let nsError = error as NSError
+                        if shot == nil, nsError.domain == SCStreamErrorDomain,
+                           nsError.code == SCStreamError.userDeclined.rawValue {
                             await send(.screenRecordingMissing)
                             return
                         }
