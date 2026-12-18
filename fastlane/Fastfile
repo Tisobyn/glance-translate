@@ -1,3 +1,6 @@
+require "shellwords"
+require "fileutils"
+
 default_platform(:mac)
 
 # Glance Translate: build the App Store package, send the listing, upload the build.
@@ -86,11 +89,30 @@ platform :mac do
     )
   end
 
-  desc "Build the .pkg and upload it"
+  desc "Archive with Xcode's automatic signing and upload to App Store Connect (TestFlight)"
   lane :upload do
     api_key
-    pkg = build
-    upload_to_app_store(platform: "osx", pkg: pkg, skip_metadata: true, skip_screenshots: true, force: true, submit_for_review: false, run_precheck_before_submit: false)
+    key_path = File.expand_path(ENV["ASC_KEY_PATH"])
+    out = File.join(ROOT, "build.noindex", "testflight")
+    archive = File.join(out, "GlanceTranslate.xcarchive")
+    plist = File.join(out, "export.plist")
+    auth = "-authenticationKeyPath #{key_path.shellescape} -authenticationKeyID #{ENV["ASC_KEY_ID"]} -authenticationKeyIssuerID #{ENV["ASC_ISSUER_ID"]}"
+    FileUtils.mkdir_p(out)
+    FileUtils.rm_rf(archive)
+    File.write(plist, <<~PLIST)
+      <?xml version="1.0" encoding="UTF-8"?>
+      <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+      <plist version="1.0"><dict>
+      <key>method</key><string>app-store-connect</string>
+      <key>destination</key><string>upload</string>
+      <key>teamID</key><string>T9ZCYF5F85</string>
+      <key>signingStyle</key><string>automatic</string>
+      <key>manageAppVersionAndBuildNumber</key><false/>
+      </dict></plist>
+    PLIST
+    sh("cd #{ROOT} && xcodebuild -project GlanceTranslate.xcodeproj -scheme 'Glance Translate' -configuration Release -destination generic/platform=macOS -archivePath #{archive.shellescape} -derivedDataPath #{File.join(out, 'dd').shellescape} -skipMacroValidation -skipPackagePluginValidation -allowProvisioningUpdates #{auth} archive")
+    sh("cd #{ROOT} && xcodebuild -exportArchive -archivePath #{archive.shellescape} -exportOptionsPlist #{plist.shellescape} -allowProvisioningUpdates #{auth}")
+    UI.success("Uploaded. Wait for Apple to process the build, then it shows in TestFlight.")
   end
 
   desc "Listing and build in one go"

@@ -45,7 +45,7 @@ Send listing text, screenshots and review info
 [bundle exec] fastlane mac upload
 ```
 
-Build the .pkg and upload it
+Archive with Xcode's automatic signing and upload to App Store Connect (TestFlight)
 
 ### mac release
 
