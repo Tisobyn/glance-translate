@@ -46,6 +46,7 @@ struct AppFeature {
         case checkForUpdatesRequested
         // Steps
         case selectionRead(Selection)
+        case screenRecordingMissing
         case screenshotCaptured(UUID)
         case screenshotRead(UUID, String)
         /// `shot` is nil when it failed before a popup was opened for it.
@@ -103,21 +104,14 @@ struct AppFeature {
             case .translateScreenshotRequested:
                 // Drag a rectangle on the screen, read the text in it, translate it.
                 guard ready(&state) else { return .none }
-                guard screenOCR.hasPermission() else {
-                    screenOCR.requestPermission()
-                    // The first time, macOS shows its own dialog. Our notice would be a second window on top of it.
-                    if !state.didAskScreenRecording {
-                        state.$didAskScreenRecording.withLock { $0 = true }
-                        return .none
-                    }
-                    state.notice = Notice(title: String(localized: "Allow Screen Recording"),
-                                          message: String(localized: "Glance Translate needs it to read text from the screen. Turn it on, then quit and open the app again."),
-                                          button: String(localized: "Open Settings"), action: .openScreenRecordingSettings)
-                    return .none
-                }
                 // Load the text reader while the user drags the box. Not at launch: it costs memory.
                 screenOCR.warmUp()
                 return .run { send in
+                    guard await screenOCR.hasPermission() else {
+                        screenOCR.requestPermission()
+                        await send(.screenRecordingMissing)
+                        return
+                    }
                     // Set once a popup is open for this screenshot, so the results only go to that popup.
                     var shot: UUID?
                     do {
@@ -151,6 +145,17 @@ struct AppFeature {
 
             case .selectionRead(let selection):
                 showPopup(&state, selection, start: .translate)
+                return .none
+
+            case .screenRecordingMissing:
+                // The first time, macOS shows its own dialog. Our notice would be a second window on top of it.
+                guard state.didAskScreenRecording else {
+                    state.$didAskScreenRecording.withLock { $0 = true }
+                    return .none
+                }
+                state.notice = Notice(title: String(localized: "Allow Screen Recording"),
+                                      message: String(localized: "Glance Translate needs it to read text from the screen. Turn it on, then quit and open the app again."),
+                                      button: String(localized: "Open Settings"), action: .openScreenRecordingSettings)
                 return .none
 
             case .screenshotCaptured(let shot):

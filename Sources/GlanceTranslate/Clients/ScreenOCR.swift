@@ -5,7 +5,12 @@ import Vision
 /// Screenshot translate: drag a rectangle on the screen, read the text in it on this Mac (Apple Vision).
 @MainActor
 enum ScreenOCR {
-    static func hasPermission() -> Bool { CGPreflightScreenCaptureAccess() }
+    /// CGPreflightScreenCaptureAccess can say "no" for an app that already has access.
+    /// So when it says no, ask ScreenCaptureKit: it only fails when access is really missing.
+    static func hasPermission() async -> Bool {
+        if CGPreflightScreenCaptureAccess() { return true }
+        return (try? await SCShareableContent.current) != nil
+    }
 
     /// Shows the system prompt the first time. macOS needs the app restarted after the user allows it.
     static func requestPermission() { _ = CGRequestScreenCaptureAccess() }
