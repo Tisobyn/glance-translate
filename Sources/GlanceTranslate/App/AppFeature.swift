@@ -107,11 +107,6 @@ struct AppFeature {
                 // Load the text reader while the user drags the box. Not at launch: it costs memory.
                 screenOCR.warmUp()
                 return .run { send in
-                    guard await screenOCR.hasPermission() else {
-                        await screenOCR.requestPermission()
-                        await send(.screenRecordingMissing)
-                        return
-                    }
                     // Set once a popup is open for this screenshot, so the results only go to that popup.
                     var shot: UUID?
                     do {
@@ -122,6 +117,11 @@ struct AppFeature {
                         let text = try await screenOCR.recognize(image)
                         await send(.screenshotRead(id, text))
                     } catch {
+                        // Only now do we know access is really missing: ask, don't ask earlier.
+                        if shot == nil, !(await screenOCR.hasPermission()) {
+                            await send(.screenRecordingMissing)
+                            return
+                        }
                         await send(.screenshotFailed(error.localizedDescription, shot: shot))
                     }
                 }
@@ -151,7 +151,7 @@ struct AppFeature {
                 // The first time, macOS shows its own dialog. Our notice would be a second window on top of it.
                 guard state.didAskScreenRecording else {
                     state.$didAskScreenRecording.withLock { $0 = true }
-                    return .none
+                    return .run { _ in await screenOCR.requestPermission() }
                 }
                 state.notice = Notice(title: String(localized: "Allow Screen Recording"),
                                       message: String(localized: "Glance Translate needs it to read text from the screen. Turn it on, then quit and open the app again."),
