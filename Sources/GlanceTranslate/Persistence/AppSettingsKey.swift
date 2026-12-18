@@ -40,8 +40,6 @@ struct AppSettingsKey: SharedKey {
         s.shortcut = d.data(forKey: "shortcut").flatMap { try? JSONDecoder().decode(Shortcut.self, from: $0) } ?? base.shortcut
         s.screenshotShortcut = d.data(forKey: "screenshotShortcut")
             .flatMap { try? JSONDecoder().decode(Shortcut.self, from: $0) } ?? base.screenshotShortcut
-        s.doubleCopy = d.object(forKey: "doubleCopy") as? Bool ?? base.doubleCopy
-        s.selectionButton = d.object(forKey: "selectionButton") as? Bool ?? base.selectionButton
         s.saveHistory = d.object(forKey: "saveHistory") as? Bool ?? base.saveHistory
         let savedGemini = d.string(forKey: "geminiModel")
         // Old builds defaulted to an alias; move those users to the new default.
@@ -72,8 +70,6 @@ struct AppSettingsKey: SharedKey {
         put(\.prompts, "prompts") { $0 }
         put(\.shortcut, "shortcut") { try? JSONEncoder().encode($0) }
         put(\.screenshotShortcut, "screenshotShortcut") { try? JSONEncoder().encode($0) }
-        put(\.doubleCopy, "doubleCopy") { $0 }
-        put(\.selectionButton, "selectionButton") { $0 }
         put(\.saveHistory, "saveHistory") { $0 }
         put(\.geminiModel, "geminiModel") { $0 }
         put(\.claudeModel, "claudeModel") { $0 }

@@ -10,7 +10,6 @@ struct OnboardingView: View {
     @Shared(.appSettings) private var settings = AppSettings.default
 
     private var page: Int { store.page }
-    private var trusted: Bool { store.trusted }
     private let lastPage = OnboardingFeature.lastPage
 
     var body: some View {
@@ -49,7 +48,6 @@ struct OnboardingView: View {
             .padding(.vertical, 20)
         }
         .frame(width: Self.size.width, height: Self.size.height)
-        .task { await store.send(.task).finish() }
     }
 
     private var slide: AnyTransition {
@@ -174,28 +172,3 @@ private struct OnboardingStep: View {
     }
 }
 
-/// How to allow access. macOS 27.3 no longer lists the app by itself: the user adds it by hand.
-struct AccessibilityHint: View {
-    let size: CGFloat
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            if #available(macOS 27.3, *) {
-                Text("Needed to notice the text you select, read it and paste the translation back.")
-                    .foregroundStyle(.secondary)
-                Text("1. Click “Grant Access”.\n2. Click + and add Glance Translate.\n3. Choose “Override System Protections”.")
-                    .lineSpacing(4)
-                Text("Or use “Choose Apps”: translation will work only in those apps.")
-                    .foregroundStyle(.secondary)
-                Text("macOS will show a strong warning: this is broad access. The text you translate goes to the service you choose.")
-                    .font(.system(size: size - 1))
-                    .foregroundStyle(.secondary)
-            } else {
-                Text("Glance Translate needs it to read the text you select and paste translations back. Click the button, then turn on Glance Translate in the list.")
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .font(.system(size: size))
-        .fixedSize(horizontal: false, vertical: true)
-    }
-}

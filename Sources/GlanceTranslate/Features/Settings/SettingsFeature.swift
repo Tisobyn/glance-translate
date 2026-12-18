@@ -26,8 +26,6 @@ struct SettingsFeature {
         var keysLoaded = false
         var test: TestStatus = .idle
         var local = LocalServer()
-        /// Is Accessibility allowed? Checked again every second while the General page is open.
-        var trusted = true
         var launchAtLogin = false
         var translation = TranslationLanguagesFeature.State()
 
@@ -71,8 +69,6 @@ struct SettingsFeature {
         case historyEntryOpened(HistoryEntry)
         // General page
         case generalAppeared
-        case trustedChecked(Bool)
-        case grantAccessTapped
         case launchAtLoginChanged(Bool)
         // Children
         case translation(TranslationLanguagesFeature.Action)
@@ -83,7 +79,7 @@ struct SettingsFeature {
         }
     }
 
-    private enum CancelID { case test, localModels, trusted }
+    private enum CancelID { case test, localModels }
 
     @Dependency(\.aiClient) var aiClient
     @Dependency(\.appleTranslation) var appleTranslation
@@ -223,25 +219,6 @@ struct SettingsFeature {
 
             case .generalAppeared:
                 state.launchAtLogin = system.launchAtLogin()
-                state.trusted = text.isTrusted(false)
-                // Look again every second, so the page changes as soon as the user allows Accessibility.
-                return .run { send in
-                    for await _ in clock.timer(interval: .seconds(1)) {
-                        await send(.trustedChecked(text.isTrusted(false)))
-                    }
-                }
-                .cancellable(id: CancelID.trusted, cancelInFlight: true)
-
-            case .trustedChecked(let trusted):
-                state.trusted = trusted
-                return .none
-
-            case .grantAccessTapped:
-                // The only place the app asks macOS for Accessibility, and only when the user clicks.
-                _ = text.isTrusted(true)
-                if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
-                    system.open(url)
-                }
                 return .none
 
             case .launchAtLoginChanged(let on):

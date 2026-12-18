@@ -18,10 +18,6 @@ struct AppSettings: Equatable, Sendable {
     var shortcut: Shortcut
     /// Shortcut for "Translate Screenshot" (drag a rectangle, read the text in it).
     var screenshotShortcut: Shortcut
-    /// Press ⌘C twice quickly to translate what was copied.
-    var doubleCopy: Bool
-    /// Show a small Translate button after selecting text with the mouse.
-    var selectionButton: Bool
     /// Keep past translations on this Mac.
     var saveHistory: Bool
     var geminiModel: String
@@ -53,8 +49,6 @@ struct AppSettings: Equatable, Sendable {
             prompts: [:],
             shortcut: .optT,
             screenshotShortcut: .optShiftT,
-            doubleCopy: true,
-            selectionButton: true,
             saveHistory: true,
             geminiModel: Provider.gemini.defaultModel,
             claudeModel: Provider.claude.defaultModel,

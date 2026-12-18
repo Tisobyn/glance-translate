@@ -6,8 +6,3 @@ struct Selection: Equatable, Sendable {
     /// Selection bounds in Cocoa screen coordinates (bottom-left origin), if the app exposes them.
     let rect: CGRect?
 }
-
-/// The app the text came from, so "Replace" can paste back into it.
-struct SourceApp: Equatable, Sendable {
-    let pid: pid_t
-}

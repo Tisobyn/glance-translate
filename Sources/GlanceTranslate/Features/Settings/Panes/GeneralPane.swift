@@ -8,34 +8,10 @@ import SwiftUI
 struct GeneralPane: View {
     let store: StoreOf<SettingsFeature>
     @Shared(.appSettings) private var settings = AppSettings.default
-    private var trusted: Bool { store.trusted }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             PaneHeader(title: "General", subtitle: "How to use the app, shortcut and permissions.")
-
-            if !trusted {
-                HStack(spacing: 14) {
-                    Image(systemName: "hand.raised.fill")
-                        .font(.system(size: 22))
-                        .foregroundStyle(.white)
-                        .frame(width: 44, height: 44)
-                        .background(RoundedRectangle(cornerRadius: 10).fill(Color.orange.gradient))
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("One step left: allow Accessibility")
-                            .font(.system(size: 14, weight: .semibold))
-                        AccessibilityHint(size: 12)
-                    }
-                    Spacer(minLength: 8)
-                    Button("Grant Access") { store.send(.grantAccessTapped) }
-                        .buttonStyle(.borderedProminent)
-                        .controlSize(.large)
-                }
-                .padding(16)
-                .background(RoundedRectangle(cornerRadius: 12).fill(Color.orange.opacity(0.1)))
-                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.orange.opacity(0.35)))
-                .padding(.bottom, 20)
-            }
 
             Card(title: "How to translate") {
                 Step(number: 1, title: "Copy text", detail: Text("In any app — Safari, Chrome, Notes, Mail, PDFs…"))

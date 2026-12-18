@@ -270,37 +270,15 @@ struct PopupView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
-            if store.canReplace {
-                Button { store.send(.copyTapped) } label: {
-                    Label(store.copied ? String(localized: "Copied") : String(localized: "Copy"),
-                          systemImage: store.copied ? "checkmark" : "doc.on.doc")
-                }
-                .controlSize(.regular)
-                .disabled(store.result.isEmpty)
-                .fixedSize()
-
-                Button { store.send(.replaceTapped) } label: {
-                    Label("Replace", systemImage: "text.insert")
-                }
-                .keyboardShortcut(.return, modifiers: .command)
-                .buttonStyle(.borderedProminent)
-                .controlSize(.regular)
-                .disabled(store.result.isEmpty || store.isLoading)
-                .help("Paste over the selected text (⌘↩)")
-                .fixedSize()
-                .padding(.leading, 4)
-            } else {
-                // Nothing to replace here (a book, a web page, a dropped file): Copy is the main action.
-                Button { store.send(.copyTapped) } label: {
-                    Label(store.copied ? String(localized: "Copied") : String(localized: "Copy"),
-                          systemImage: store.copied ? "checkmark" : "doc.on.doc")
-                }
-                .keyboardShortcut(.return, modifiers: .command)
-                .buttonStyle(.borderedProminent)
-                .controlSize(.regular)
-                .disabled(store.result.isEmpty)
-                .fixedSize()
+            Button { store.send(.copyTapped) } label: {
+                Label(store.copied ? String(localized: "Copied") : String(localized: "Copy"),
+                      systemImage: store.copied ? "checkmark" : "doc.on.doc")
             }
+            .keyboardShortcut(.return, modifiers: .command)
+            .buttonStyle(.borderedProminent)
+            .controlSize(.regular)
+            .disabled(store.result.isEmpty)
+            .fixedSize()
         }
     }
 }

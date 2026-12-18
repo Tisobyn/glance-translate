@@ -11,10 +11,6 @@ struct PopupFeature {
         let id = UUID()
         /// The original text. Changes when you drop other text or a file on the popup.
         var source: String
-        /// The app the text came from. nil after a drop: there is nothing to paste back into.
-        var sourceApp: SourceApp?
-        /// False after a drop: the text did not come from the app that was in front, so Replace makes no sense.
-        var canReplace: Bool
         /// True while something is dragged over the popup.
         var dropTargeted = false
         let placement: PopupPlacement
@@ -53,11 +49,9 @@ struct PopupFeature {
             case saved(HistoryEntry)
         }
 
-        init(source: String, sourceApp: SourceApp?, canReplace: Bool, placement: PopupPlacement, start: Start) {
+        init(source: String, placement: PopupPlacement, start: Start) {
             @Shared(.appSettings) var settings = AppSettings.default
             self.source = source
-            self.sourceApp = sourceApp
-            self.canReplace = canReplace
             self.placement = placement
             self.language = settings.targetLanguage
             self.resultLanguage = settings.targetLanguage
@@ -79,7 +73,6 @@ struct PopupFeature {
         case expandToggled
         case biggerTextTapped
         case smallerTextTapped
-        case replaceTapped
         case settingsTapped
         case closeTapped
         // From the window
@@ -100,7 +93,6 @@ struct PopupFeature {
         enum Delegate: Equatable {
             case close
             case openSettings
-            case replace(String, SourceApp?)
         }
     }
 
@@ -124,7 +116,6 @@ struct PopupFeature {
                 case .translate:
                     return run(.translate, state: &state)
                 case .reading:
-                    state.canReplace = false
                     state.result = ""
                     state.isLoading = true
                     state.waitingForFirstChunk = true
@@ -192,9 +183,6 @@ struct PopupFeature {
                 state.$settings.withLock { $0.popupFontSize = size }
                 return .none
 
-            case .replaceTapped:
-                return .send(.delegate(.replace(state.result, state.sourceApp)))
-
             case .settingsTapped:
                 return .send(.delegate(.openSettings))
 
@@ -208,8 +196,6 @@ struct PopupFeature {
             case .dropped(let text), .textRead(let text):
                 // Translates text (or a file's text) that was dropped on the popup, or read from a screenshot.
                 state.source = text
-                state.sourceApp = nil
-                state.canReplace = false
                 state.result = ""
                 state.versions.removeAll()
                 state.showOriginal = false

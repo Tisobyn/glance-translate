@@ -4,7 +4,6 @@ import ServiceManagement
 
 /// Small things the app asks the Mac to do.
 struct SystemClient {
-    var frontmostApp: @Sendable () -> SourceApp?
     var beep: @Sendable () -> Void
     var open: @Sendable (URL) -> Void
     /// Writes Markdown text to the clipboard as formatted text and plain text.
@@ -19,9 +18,6 @@ struct SystemClient {
 
 extension SystemClient: DependencyKey {
     static let liveValue = SystemClient(
-        frontmostApp: {
-            NSWorkspace.shared.frontmostApplication.map { SourceApp(pid: $0.processIdentifier) }
-        },
         beep: { NSSound.beep() },
         open: { NSWorkspace.shared.open($0) },
         copyToClipboard: { markdown in
@@ -35,7 +31,6 @@ extension SystemClient: DependencyKey {
         appVersion: { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "" }
     )
     static let testValue = SystemClient(
-        frontmostApp: unimplemented("SystemClient.frontmostApp", placeholder: nil),
         beep: unimplemented("SystemClient.beep"),
         open: unimplemented("SystemClient.open"),
         copyToClipboard: unimplemented("SystemClient.copyToClipboard"),

@@ -38,14 +38,13 @@ struct AppFeature {
         // Ways to start
         case translateSelectionRequested
         case translateScreenshotRequested
-        case selectionTriggered(text: String?, anchor: CGRect?)
         case serviceInvoked(text: String)
         case contentDropped(Result<String, DropFailure>)
         case historyRequested
         case openSettingsRequested(SettingsPane?)
         case checkForUpdatesRequested
         // Steps
-        case selectionRead(Selection, SourceApp?)
+        case selectionRead(Selection)
         case screenshotCaptured(UUID)
         case screenshotRead(UUID, String)
         /// `shot` is nil when it failed before a popup was opened for it.
@@ -83,26 +82,17 @@ struct AppFeature {
             case .translateSelectionRequested:
                 return translateSelection(&state)
 
-            case .selectionTriggered(let text, let anchor):
-                // The Translate button after selecting, and ⌘C twice.
-                guard ready(&state) else { return .none }
-                if let text {
-                    showPopup(&state, Selection(text: text, rect: anchor), sourceApp: system.frontmostApp(), start: .translate)
-                    return .none
-                }
-                return translateSelection(&state)
-
             case .serviceInvoked(let text):
                 // Right-click → Services → "Translate with Glance Translate" (works in browsers too).
-                guard ready(&state, needsAccessibility: false) else { return .none }
-                showPopup(&state, Selection(text: text, rect: nil), sourceApp: system.frontmostApp(), start: .translate)
+                guard ready(&state) else { return .none }
+                showPopup(&state, Selection(text: text, rect: nil), start: .translate)
                 return .none
 
             case .contentDropped(let result):
                 switch result {
                 case .success(let text):
-                    guard ready(&state, needsAccessibility: false) else { return .none }
-                    showPopup(&state, Selection(text: text, rect: nil), sourceApp: nil, start: .translate)
+                    guard ready(&state) else { return .none }
+                    showPopup(&state, Selection(text: text, rect: nil), start: .translate)
                 case .failure(let failure):
                     state.notice = Notice(title: String(localized: "Can't translate this"), message: failure.message,
                                           button: String(localized: "OK"), action: .dismissOnly)
@@ -111,7 +101,7 @@ struct AppFeature {
 
             case .translateScreenshotRequested:
                 // Drag a rectangle on the screen, read the text in it, translate it.
-                guard ready(&state, needsAccessibility: false) else { return .none }
+                guard ready(&state) else { return .none }
                 guard screenOCR.hasPermission() else {
                     screenOCR.requestPermission()
                     state.notice = Notice(title: String(localized: "Allow Screen Recording"),
@@ -153,12 +143,12 @@ struct AppFeature {
 
             // MARK: Steps
 
-            case .selectionRead(let selection, let sourceApp):
-                showPopup(&state, selection, sourceApp: sourceApp, start: .translate)
+            case .selectionRead(let selection):
+                showPopup(&state, selection, start: .translate)
                 return .none
 
             case .screenshotCaptured(let shot):
-                showPopup(&state, Selection(text: "", rect: nil), sourceApp: nil, start: .reading(shot))
+                showPopup(&state, Selection(text: "", rect: nil), start: .reading(shot))
                 return .none
 
             case .screenshotRead(let shot, let text):
@@ -201,9 +191,6 @@ struct AppFeature {
                 case .openSettings:
                     state.popup = nil
                     return .send(.openSettingsRequested(nil))
-                case .replace(let result, let app):
-                    state.popup = nil
-                    return .run { _ in await text.paste(result, app) }
                 }
 
             case .popup:
@@ -221,7 +208,7 @@ struct AppFeature {
             // MARK: Settings
 
             case .settingsWindow(.delegate(.openHistoryEntry(let entry))):
-                showPopup(&state, Selection(text: entry.source, rect: nil), sourceApp: nil, start: .saved(entry))
+                showPopup(&state, Selection(text: entry.source, rect: nil), start: .saved(entry))
                 return .none
 
             case .settingsWindow:
@@ -242,25 +229,17 @@ struct AppFeature {
     /// Reads the selection of the app in front, then shows it.
     private func translateSelection(_ state: inout State) -> Effect<Action> {
         guard ready(&state) else { return .none }
-        // Remember which app the text came from, so Replace can paste back into it.
-        let sourceApp = system.frontmostApp()
         return .run { send in
             guard let selection = await text.readSelection() else {
                 system.beep()
                 return
             }
-            await send(.selectionRead(selection, sourceApp))
+            await send(.selectionRead(selection))
         }
     }
 
     /// Shows a small notice (not the Settings window) when something is missing.
-    private func ready(_ state: inout State, needsAccessibility: Bool = true) -> Bool {
-        if needsAccessibility && !text.isTrusted(false) {
-            state.notice = Notice(title: String(localized: "Allow Accessibility"),
-                                  message: String(localized: "Glance Translate needs it to read the selected text."),
-                                  button: String(localized: "Open Settings"), action: .openSettings(.general))
-            return false
-        }
+    private func ready(_ state: inout State) -> Bool {
         let provider = state.settings.provider
         if provider.needsKey && !keyStore.exists(provider) {
             state.notice = Notice(title: String(localized: "Set up an AI provider"),
@@ -271,12 +250,9 @@ struct AppFeature {
         return true
     }
 
-    private func showPopup(_ state: inout State, _ selection: Selection, sourceApp: SourceApp?, start: PopupFeature.State.Start) {
-        // No source app (text came from a drop or the menu bar icon) → nothing to paste back into.
-        let canReplace = sourceApp != nil && !text.focusedTextIsReadOnly()
+    private func showPopup(_ state: inout State, _ selection: Selection, start: PopupFeature.State.Start) {
         state.popup = PopupFeature.State(
-            source: selection.text, sourceApp: sourceApp, canReplace: canReplace,
-            placement: system.placement(selection.rect), start: start
+            source: selection.text, placement: system.placement(selection.rect), start: start
         )
     }
 }
