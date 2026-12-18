@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import ScreenCaptureKit
+import AppKit
 import Foundation
 
 /// A small message near the mouse that says what is missing, with a button that fixes it.
@@ -8,6 +9,7 @@ struct Notice: Equatable, Identifiable {
         case dismissOnly
         case openSettings(SettingsPane)
         case openScreenRecordingSettings
+        case restartApp
     }
 
     let id = UUID()
@@ -21,6 +23,8 @@ struct Notice: Equatable, Identifiable {
 /// The windows themselves are AppKit (`AppDelegate`); they follow this state.
 @Reducer
 struct AppFeature {
+    private enum CancelID { case screenRecordingWatch }
+
     @ObservableState
     struct State: Equatable {
         @Presents var popup: PopupFeature.State?
@@ -48,6 +52,7 @@ struct AppFeature {
         // Steps
         case selectionRead(Selection)
         case screenRecordingMissing
+        case screenRecordingGranted
         case screenshotCaptured(UUID)
         case screenshotRead(UUID, String)
         /// `shot` is nil when it failed before a popup was opened for it.
@@ -152,6 +157,22 @@ struct AppFeature {
 
             case .screenRecordingMissing:
                 // macOS shows its own Screen Recording dialog. We show nothing on top of it.
+                // Once the user turns access on, macOS needs the app restarted: offer that, once.
+                return .run { send in
+                    for _ in 0..<300 { // up to 5 minutes
+                        try await Task.sleep(for: .seconds(1))
+                        if CGPreflightScreenCaptureAccess() {
+                            await send(.screenRecordingGranted)
+                            return
+                        }
+                    }
+                }
+                .cancellable(id: CancelID.screenRecordingWatch, cancelInFlight: true)
+
+            case .screenRecordingGranted:
+                state.notice = Notice(title: String(localized: "Screen Recording is on"),
+                                      message: String(localized: "Restart Glance Translate to start reading text from the screen."),
+                                      button: String(localized: "Restart"), action: .restartApp)
                 return .none
 
             case .screenshotCaptured(let shot):
@@ -181,6 +202,13 @@ struct AppFeature {
                 case .openSettings(let pane): return .send(.openSettingsRequested(pane))
                 case .openScreenRecordingSettings:
                     screenOCR.openPermissionSettings()
+                    return .none
+                case .restartApp:
+                    let configuration = NSWorkspace.OpenConfiguration()
+                    configuration.createsNewApplicationInstance = true
+                    NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: configuration) { _, _ in
+                        DispatchQueue.main.async { NSApp.terminate(nil) }
+                    }
                     return .none
                 }
 
