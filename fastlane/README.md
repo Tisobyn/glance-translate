@@ -23,6 +23,14 @@ For _fastlane_ installation instructions, see [Installing _fastlane_](https://do
 
 Make the signed App Store .pkg
 
+### mac screenshots
+
+```sh
+[bundle exec] fastlane mac screenshots
+```
+
+Send only the screenshots
+
 ### mac metadata
 
 ```sh

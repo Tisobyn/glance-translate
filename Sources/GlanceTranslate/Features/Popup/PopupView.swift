@@ -126,12 +126,10 @@ struct PopupView: View {
             .frame(maxHeight: .infinity)
 
             Divider().opacity(0.6)
-            HStack {
-                chips
-                Spacer()
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
+            chips
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
             Divider().opacity(0.6)
             footer
                 .padding(.horizontal, 12)
@@ -233,7 +231,7 @@ struct PopupView: View {
 
     @ViewBuilder private var chips: some View {
         if store.settings.provider.canRewrite {
-            HStack(spacing: 6) {
+            FlowLayout(spacing: 6) {
                 ForEach(PromptAction.allCases.filter { $0 != .translate }) { action in
                     ChipButton(title: action.title, systemName: action.icon) { store.send(.runTapped(action)) }
                 }
@@ -259,14 +257,18 @@ struct PopupView: View {
                 IconButton(systemName: "arrow.clockwise", help: String(localized: "Translate again")) { store.send(.runTapped(.translate)) }
             }
 
-            if !store.result.isEmpty {
-                Text(String(localized: "\(RichText.plain(store.result).count) characters"))
-                    .font(.system(size: 10.5))
-                    .foregroundStyle(.tertiary)
-                    .padding(.leading, 6)
+            // The count gives way to the buttons: it's left out when there is no room for all of it.
+            ViewThatFits(in: .horizontal) {
+                if !store.result.isEmpty {
+                    Text(String(localized: "\(RichText.plain(store.result).count) characters"))
+                        .font(.system(size: 10.5))
+                        .foregroundStyle(.tertiary)
+                        .lineLimit(1)
+                        .padding(.leading, 6)
+                }
+                Color.clear.frame(width: 0, height: 0)
             }
-
-            Spacer()
+            .frame(maxWidth: .infinity, alignment: .leading)
 
             if store.canReplace {
                 Button { store.send(.copyTapped) } label: {
@@ -275,6 +277,7 @@ struct PopupView: View {
                 }
                 .controlSize(.regular)
                 .disabled(store.result.isEmpty)
+                .fixedSize()
 
                 Button { store.send(.replaceTapped) } label: {
                     Label("Replace", systemImage: "text.insert")
@@ -284,6 +287,7 @@ struct PopupView: View {
                 .controlSize(.regular)
                 .disabled(store.result.isEmpty || store.isLoading)
                 .help("Paste over the selected text (⌘↩)")
+                .fixedSize()
                 .padding(.leading, 4)
             } else {
                 // Nothing to replace here (a book, a web page, a dropped file): Copy is the main action.
@@ -295,6 +299,7 @@ struct PopupView: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.regular)
                 .disabled(store.result.isEmpty)
+                .fixedSize()
             }
         }
     }
