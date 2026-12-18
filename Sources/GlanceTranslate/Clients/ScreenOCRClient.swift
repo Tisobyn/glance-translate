@@ -9,7 +9,7 @@ struct OCRImage: @unchecked Sendable {
 /// Reads text from a rectangle the user drags on the screen.
 struct ScreenOCRClient {
     var hasPermission: @Sendable () async -> Bool
-    var requestPermission: @Sendable () -> Void
+    var requestPermission: @Sendable () async -> Void
     var openPermissionSettings: @Sendable () -> Void
     /// Lets the user drag a rectangle. nil when they press Esc.
     var selectImage: @Sendable () async throws -> OCRImage?
@@ -21,7 +21,7 @@ struct ScreenOCRClient {
 extension ScreenOCRClient: DependencyKey {
     static let liveValue = ScreenOCRClient(
         hasPermission: { await ScreenOCR.hasPermission() },
-        requestPermission: { MainActor.assumeIsolated { ScreenOCR.requestPermission() } },
+        requestPermission: { await ScreenOCR.requestPermission() },
         openPermissionSettings: { MainActor.assumeIsolated { ScreenOCR.openPermissionSettings() } },
         selectImage: { try await ScreenOCR.selectImage().map(OCRImage.init) },
         recognize: { try await ScreenOCR.recognize($0.image) },

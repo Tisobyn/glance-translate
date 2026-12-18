@@ -108,7 +108,7 @@ struct AppFeature {
                 screenOCR.warmUp()
                 return .run { send in
                     guard await screenOCR.hasPermission() else {
-                        screenOCR.requestPermission()
+                        await screenOCR.requestPermission()
                         await send(.screenRecordingMissing)
                         return
                     }
