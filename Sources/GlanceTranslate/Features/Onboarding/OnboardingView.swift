@@ -73,8 +73,7 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: 18) {
                 FeatureRow(icon: "text.cursor", color: .blue,
                            title: "Translate text anywhere",
-                           detail: Edition.isAppStore ? "Copy text in any app, press your shortcut, and read it in a popup."
-                                               : "Select text in any app and see the translation in a popup.")
+                           detail: "Copy text in any app, press your shortcut, and read it in a popup.")
                 FeatureRow(icon: "viewfinder", color: .teal,
                            title: "Translate a screenshot",
                            detail: "Drag a box around text in an image, video or PDF.")
@@ -95,12 +94,11 @@ struct OnboardingView: View {
             Text("How to translate").font(.system(size: 28, weight: .bold))
                 .padding(.top, 48)
             VStack(alignment: .leading, spacing: 20) {
-                OnboardingStep(number: 1, title: Edition.isAppStore ? "Copy text" : "Select text",
+                OnboardingStep(number: 1, title: "Copy text",
                                detail: Text("In any app — Safari, Chrome, Notes, Mail, PDFs…"))
                 OnboardingStep(number: 2, title: "Start translating — any of these:", detail: Text(verbatim: ways))
                 OnboardingStep(number: 3, title: "Use the popup",
-                               detail: Edition.isAppStore ? Text("Shorter, Simpler, Formal… · Esc closes.")
-                                                          : Text("Shorter, Simpler, Formal… · ⌘↩ replaces the selected text · Esc closes."))
+                               detail: Text("Shorter, Simpler, Formal… · Esc closes."))
             }
             .padding(20)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -122,41 +120,14 @@ struct OnboardingView: View {
                 .font(.system(size: 14)).foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 380)
-            if !Edition.isAppStore && !trusted {
-                HStack(spacing: 14) {
-                    Image(systemName: "hand.raised.fill")
-                        .font(.system(size: 20)).foregroundStyle(.white)
-                        .frame(width: 40, height: 40)
-                        .background(RoundedRectangle(cornerRadius: 10).fill(Color.orange.gradient))
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("One step left: allow Accessibility").font(.system(size: 13, weight: .semibold))
-                        AccessibilityHint(size: 12)
-                    }
-                    Button("Grant Access") { store.send(.grantAccessTapped) }
-                    .buttonStyle(.borderedProminent)
-                }
-                .padding(14)
-                .background(RoundedRectangle(cornerRadius: 12).fill(Color.orange.opacity(0.1)))
-                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.orange.opacity(0.35)))
-                .padding(.horizontal, 40)
-                .padding(.top, 6)
-            }
             Spacer(minLength: 0)
         }
     }
 
     private var ways: String {
         let shortcut = settings.shortcut.display
-        var list: [String] = []
-        if Edition.isAppStore {
-            list.append(String(localized: "copy the text, then press \(shortcut)"))
-        } else {
-            list.append(String(localized: "click the Translate button"))
-            list.append(String(localized: "press ⌘C twice"))
-            list.append(String(localized: "press \(shortcut)"))
-        }
-        list.append(String(localized: "right-click → Services → Translate with Glance Translate"))
-        return list.joined(separator: " · ")
+        return [String(localized: "copy the text, then press \(shortcut)"),
+                String(localized: "right-click → Services → Translate with Glance Translate")].joined(separator: " · ")
     }
 }
 

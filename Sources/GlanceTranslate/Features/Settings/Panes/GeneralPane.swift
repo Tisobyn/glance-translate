@@ -38,27 +38,14 @@ struct GeneralPane: View {
             }
 
             Card(title: "How to translate") {
-                Step(number: 1, title: Edition.isAppStore ? "Copy text" : "Select text", detail: Text("In any app — Safari, Chrome, Notes, Mail, PDFs…"))
+                Step(number: 1, title: "Copy text", detail: Text("In any app — Safari, Chrome, Notes, Mail, PDFs…"))
                 Step(number: 2, title: "Start translating — any of these:",
                      detail: Text(verbatim: howToDetail))
                 Step(number: 3, title: "Use the popup",
-                     detail: Edition.isAppStore ? Text("Shorter, Simpler, Formal… · Esc closes.")
-                                                : Text("Shorter, Simpler, Formal… · ⌘↩ replaces the selected text · Esc closes."))
+                     detail: Text("Shorter, Simpler, Formal… · Esc closes."))
             }
 
             Card(title: "Ways to translate") {
-                if !Edition.isAppStore {
-                OptionRow(icon: "cursorarrow.click.2", color: .blue,
-                          title: "Translate button after selecting",
-                          detail: "A small button appears next to selected text. Click it to translate.",
-                          isOn: Binding($settings.selectionButton))
-                Divider()
-                OptionRow(icon: "command", color: .purple,
-                          title: "Press ⌘C twice",
-                          detail: "Copy the text, then press ⌘C again quickly.",
-                          isOn: Binding($settings.doubleCopy))
-                Divider()
-                }
                 HStack(spacing: 12) {
                     OptionIcon(icon: "keyboard", color: .orange)
                     VStack(alignment: .leading, spacing: 2) {
@@ -136,29 +123,6 @@ struct GeneralPane: View {
                 .font(.system(size: 12))
             }
 
-            #if !APPSTORE
-            UpdatesCard(store: store.scope(state: \.update, action: \.update))
-
-            Card(title: "Permissions") {
-                HStack(spacing: 10) {
-                    Image(systemName: trusted ? "checkmark.shield.fill" : "exclamationmark.shield.fill")
-                        .font(.system(size: 20))
-                        .foregroundStyle(trusted ? .green : .orange)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(trusted ? String(localized: "Accessibility access granted") : String(localized: "Accessibility access needed"))
-                            .font(.system(size: 13, weight: .medium))
-                        Text("Lets the app read your selected text and paste the result back.")
-                            .font(.system(size: 11))
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    if !trusted {
-                        Button("Grant Access") { store.send(.grantAccessTapped) }
-                        .buttonStyle(.borderedProminent)
-                    }
-                }
-            }
-            #endif
         }
         .task { await store.send(.generalAppeared).finish() }
     }
@@ -167,17 +131,8 @@ struct GeneralPane: View {
 
 extension GeneralPane {
     var howToDetail: String {
-        var ways: [String] = []
-        if Edition.isAppStore {
-            ways.append(String(localized: "copy the text, then press \(settings.shortcut.display)"))
-            ways.append(String(localized: "right-click → Services → Translate with Glance Translate"))
-            return ways.joined(separator: " · ")
-        }
-        if settings.selectionButton { ways.append(String(localized: "click the Translate button")) }
-        if settings.doubleCopy { ways.append(String(localized: "press ⌘C twice")) }
-        ways.append(String(localized: "press \(settings.shortcut.display)"))
-        ways.append(String(localized: "right-click → Services → Translate with Glance Translate"))
-        return ways.joined(separator: " · ")
+        [String(localized: "copy the text, then press \(settings.shortcut.display)"),
+         String(localized: "right-click → Services → Translate with Glance Translate")].joined(separator: " · ")
     }
 }
 
@@ -196,11 +151,7 @@ extension LegalDocument {
         guard let url = Bundle.main.url(forResource: rawValue, withExtension: "md"),
               let text = try? String(contentsOf: url, encoding: .utf8) else { return [] }
         // Headings and list items are one line each, so a line is a block.
-        // Lines marked like this are about the GitHub download, so the App Store edition leaves them out.
-        let direct = " <!-- direct -->"
         return text.split(separator: "\n").map(String.init)
-            .filter { !Edition.isAppStore || !$0.hasSuffix(direct) }
-            .map { $0.replacingOccurrences(of: direct, with: "") }
     }
 }
 

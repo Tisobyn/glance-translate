@@ -70,17 +70,13 @@ struct AppFeature {
         Reduce { state, action in
             switch action {
             case .appLaunched:
-                var effects: [Effect<Action>] = []
-                #if !APPSTORE
-                effects.append(.send(.settingsWindow(.update(.onLaunch))))
-                #endif
                 // The welcome window opens by itself only on the very first launch. After that, a missing
                 // permission or API key shows a small notice when you try to translate.
                 if !state.didFirstLaunch {
                     state.$didFirstLaunch.withLock { $0 = true }
                     state.onboarding = OnboardingFeature.State()
                 }
-                return .merge(effects)
+                return .none
 
             // MARK: Ways to start
 
@@ -153,11 +149,6 @@ struct AppFeature {
             case .checkForUpdatesRequested:
                 state.settingsWindow.pane = .general
                 state.settingsOpenCount += 1
-                #if !APPSTORE
-                if state.settingsWindow.update.available == nil {
-                    return .send(.settingsWindow(.update(.checkTapped)))
-                }
-                #endif
                 return .none
 
             // MARK: Steps

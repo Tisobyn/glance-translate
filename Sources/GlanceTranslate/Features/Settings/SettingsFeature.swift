@@ -30,9 +30,6 @@ struct SettingsFeature {
         var trusted = true
         var launchAtLogin = false
         var translation = TranslationLanguagesFeature.State()
-        #if !APPSTORE
-        var update = UpdateFeature.State()
-        #endif
 
         @Shared(.appSettings) var settings = AppSettings.default
         @Shared(.history) var history: [HistoryEntry] = []
@@ -79,9 +76,6 @@ struct SettingsFeature {
         case launchAtLoginChanged(Bool)
         // Children
         case translation(TranslationLanguagesFeature.Action)
-        #if !APPSTORE
-        case update(UpdateFeature.Action)
-        #endif
         case delegate(Delegate)
 
         enum Delegate: Equatable {
@@ -102,9 +96,6 @@ struct SettingsFeature {
 
     var body: some ReducerOf<Self> {
         Scope(state: \.translation, action: \.translation) { TranslationLanguagesFeature() }
-        #if !APPSTORE
-        Scope(state: \.update, action: \.update) { UpdateFeature() }
-        #endif
 
         Reduce { state, action in
             switch action {
@@ -262,10 +253,6 @@ struct SettingsFeature {
 
             case .translation, .delegate:
                 return .none
-            #if !APPSTORE
-            case .update:
-                return .none
-            #endif
             }
         }
     }

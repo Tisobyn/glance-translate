@@ -10,7 +10,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
     private var statusItem: NSStatusItem!
     private let popup = PopupWindowController()
-    private let triggers = SelectionTriggers()
     private let notice = NoticeWindowController()
     private let panel = NSPopover()
     /// The app that was in front before the panel opened. Translating reads its selection.
@@ -35,12 +34,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
         HotKeyManager.screenshot.onPress = { [weak self] in
             MainActor.assumeIsolated { _ = self?.store.send(.translateScreenshotRequested) }
         }
-
-        // Translate button after selecting, and ⌘C twice.
-        triggers.onTranslate = { [weak self] text, anchor in
-            self?.store.send(.selectionTriggered(text: text, anchor: anchor))
-        }
-        if !Edition.isAppStore { triggers.start() } // needs Accessibility, so not in the sandbox
 
         follow()
         store.send(.appLaunched)
@@ -71,7 +64,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
             shownPopup = id
             if id != nil { self.panel.close() }
             if let id, let popupStore = self.store.scope(state: \.popup, action: \.popup.presented), popupStore.id == id {
-                self.triggers.hideBubble()
                 self.popup.show(popupStore)
             } else {
                 self.popup.close()

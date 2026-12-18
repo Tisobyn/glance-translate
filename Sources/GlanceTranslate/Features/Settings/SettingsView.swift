@@ -122,7 +122,7 @@ struct MenuBarPanel: View {
         VStack(spacing: 0) {
             VStack(spacing: 10) {
                 HStack(spacing: 10) {
-                    actionButton(Edition.isAppStore ? String(localized: "Translate Clipboard") : String(localized: "Translate Selection"),
+                    actionButton(String(localized: "Translate Clipboard"),
                                  icon: "text.cursor", shortcut: settings.shortcut.display, action: onTranslate)
                     actionButton(String(localized: "Translate Screenshot"),
                                  icon: "viewfinder", shortcut: settings.screenshotShortcut.display, action: onScreenshot)
@@ -153,13 +153,6 @@ struct MenuBarPanel: View {
     private var footer: some View {
         HStack(spacing: 10) {
             footerButton(String(localized: "Settings…"), icon: "gearshape", action: onSettings)
-            #if !APPSTORE
-            if let release = store.update.available {
-                footerButton(String(localized: "Update to \(release.version)…"), icon: "arrow.down.circle") {
-                    store.send(.paneSelected(.general))
-                }
-            }
-            #endif
             footerButton(String(localized: "Quit Glance Translate"), icon: "power") { NSApp.terminate(nil) }
         }
         .padding(.horizontal, 18)
